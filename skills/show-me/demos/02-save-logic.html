@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>保存与缓存命中</title><link rel="stylesheet" href="common.css"><script src="common.js" defer></script></head>
+<body><main>
+  <span class="eyebrow">自建示意 · 伪代码</span><h1>保存时是否需要写入？</h1>
+  <p class="intro">这是根据官方伪代码整理的虚构示例。选择一个条件查看结果。</p>
+  <pre>on(save)
+  if content is unchanged
+    return cached result
+  write new content
+  return fresh result</pre>
+  <div class="choices">
+    <button class="step" aria-pressed="true" data-detail="内容没有变化：不写入，直接返回缓存结果。"><strong>内容没有变化</strong><small>返回已有结果</small></button>
+    <button class="step" aria-pressed="false" data-detail="内容发生变化：写入新内容，然后返回新结果。"><strong>内容发生变化</strong><small>写入并返回新结果</small></button>
+  </div><div id="detail" class="detail" role="status">内容没有变化：不写入，直接返回缓存结果。</div>
+</main></body></html>

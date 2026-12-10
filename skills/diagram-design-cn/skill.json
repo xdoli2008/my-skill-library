@@ -1,0 +1,1691 @@
+{
+  "name": "diagram-design-cn · 中文图表",
+  "sourceLanguage": "zh-CN",
+  "summary": "按中文排版规范绘制、重绘和导出架构、流程与数据图表",
+  "category": "文档与图表",
+  "tags": [
+    "diagram-design-cn",
+    "中文图表",
+    "架构图",
+    "流程图",
+    "时序图",
+    "数据可视化",
+    "HTML",
+    "SVG"
+  ],
+  "source": {
+    "repository": "https://github.com/Inupedia/diagram-design-cn",
+    "directory": "skills/diagram-design-cn",
+    "verifiedCommit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+    "skillVersion": "2.6.210-cn.1",
+    "commitUrl": "https://github.com/Inupedia/diagram-design-cn/commit/823b968c809cbf4fe431c1f14390af3aa479cdfb",
+    "verifiedAt": "2026-12-09"
+  },
+  "attribution": {
+    "name": "Inupedia 及上游贡献者",
+    "url": "https://github.com/Inupedia/diagram-design-cn",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Inupedia/diagram-design-cn/blob/823b968c809cbf4fe431c1f14390af3aa479cdfb/LICENSE"
+  },
+  "officialGuide": {
+    "file": "official-guide/index.html",
+    "url": "https://inupedia.github.io/diagram-design-cn/",
+    "label": "官方作品画廊",
+    "heading": "浏览官方作品",
+    "linkLabel": "在线画廊"
+  },
+  "officialCases": {
+    "architecture": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-full.html"
+    },
+    "architecture-delta": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#architecture-delta",
+      "type": "架构变更对比",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-delta.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-delta-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-delta-full.html"
+    },
+    "data-flow": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#data-flow",
+      "type": "数据流",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-data-flow.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-data-flow-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-data-flow-full.html"
+    },
+    "db-schema": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#db-schema",
+      "type": "数据库 schema",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-db-schema.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-db-schema-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-db-schema-full.html"
+    },
+    "dependency": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#dependency",
+      "type": "依赖图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dependency.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dependency-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dependency-full.html"
+    },
+    "deployment": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#deployment",
+      "type": "部署图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-deployment.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-deployment-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-deployment-full.html"
+    },
+    "er": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#er",
+      "type": "实体关系 / 数据模型",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-er.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-er-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-er-full.html"
+    },
+    "event-modeling": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#event-modeling",
+      "type": "事件建模",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-event-modeling.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-event-modeling-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-event-modeling-full.html"
+    },
+    "fishbone": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#fishbone",
+      "type": "鱼骨图 / 石川图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-fishbone.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-fishbone-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-fishbone-full.html"
+    },
+    "flowchart": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#flowchart",
+      "type": "流程图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-flowchart.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-flowchart-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-flowchart-full.html"
+    },
+    "git-graph": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#git-graph",
+      "type": "Git 分支图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-git-graph.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-git-graph-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-git-graph-full.html"
+    },
+    "kanban": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#kanban",
+      "type": "看板",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-kanban.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-kanban-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-kanban-full.html"
+    },
+    "layers": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#layers",
+      "type": "层级堆叠",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-layers.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-layers-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-layers-full.html"
+    },
+    "mindmap": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#mindmap",
+      "type": "思维导图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-mindmap.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-mindmap-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-mindmap-full.html"
+    },
+    "nested": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#nested",
+      "type": "嵌套图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-nested.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-nested-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-nested-full.html"
+    },
+    "org-chart": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#org-chart",
+      "type": "组织架构图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-org-chart.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-org-chart-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-org-chart-full.html"
+    },
+    "packet-structure": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#packet-structure",
+      "type": "数据包结构图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-packet-structure.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-packet-structure-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-packet-structure-full.html"
+    },
+    "procedure-chart": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#procedure-chart",
+      "type": "办事流程图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-procedure-chart.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-procedure-chart-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-procedure-chart-full.html"
+    },
+    "process": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#process",
+      "type": "流程",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-process.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-process-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-process-full.html"
+    },
+    "requirement-traceability": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#requirement-traceability",
+      "type": "需求追溯",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-requirement-traceability.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-requirement-traceability-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-requirement-traceability-full.html"
+    },
+    "sbgn": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#sbgn",
+      "type": "SBGN 生物过程图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sbgn.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sbgn-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sbgn-full.html"
+    },
+    "sequence": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#sequence",
+      "type": "时序图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sequence.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sequence-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sequence-full.html"
+    },
+    "service-blueprint": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#service-blueprint",
+      "type": "服务蓝图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-service-blueprint.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-service-blueprint-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-service-blueprint-full.html"
+    },
+    "state": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#state",
+      "type": "状态机",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-state.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-state-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-state-full.html"
+    },
+    "swimlane": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#swimlane",
+      "type": "泳道图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-swimlane.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-swimlane-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-swimlane-full.html"
+    },
+    "tree": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#tree",
+      "type": "树形图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-tree.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-tree-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-tree-full.html"
+    },
+    "uml-class": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#uml-class",
+      "type": "UML 类图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-uml-class.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-uml-class-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-uml-class-full.html"
+    },
+    "wardley": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#wardley",
+      "type": "Wardley 地图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-wardley.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-wardley-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-wardley-full.html"
+    },
+    "gantt": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#gantt",
+      "type": "甘特图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-gantt.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-gantt-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-gantt-full.html"
+    },
+    "journey": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#journey",
+      "type": "用户旅程 / 体验地图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-journey.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-journey-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-journey-full.html"
+    },
+    "loop": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#loop",
+      "type": "飞轮 / 循环",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-loop.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-loop-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-loop-full.html"
+    },
+    "pyramid": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#pyramid",
+      "type": "金字塔 / 漏斗",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-pyramid.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-pyramid-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-pyramid-full.html"
+    },
+    "quadrant": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#quadrant",
+      "type": "象限图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-quadrant.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-quadrant-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-quadrant-full.html"
+    },
+    "schedule-network": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#schedule-network",
+      "type": "进度网络图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-schedule-network.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-schedule-network-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-schedule-network-full.html"
+    },
+    "steps": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#steps",
+      "type": "步骤图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-steps.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-steps-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-steps-full.html"
+    },
+    "story-map": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#story-map",
+      "type": "用户故事地图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-story-map.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-story-map-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-story-map-full.html"
+    },
+    "timeline": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#timeline",
+      "type": "时间线",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-timeline.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-timeline-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-timeline-full.html"
+    },
+    "venn": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#venn",
+      "type": "维恩图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-venn.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-venn-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-venn-full.html"
+    },
+    "axonometric-plan": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan",
+      "type": "轴测平面图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-full.html"
+    },
+    "bar": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#bar",
+      "type": "柱状图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bar.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bar-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bar-full.html"
+    },
+    "dumbbell": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#dumbbell",
+      "type": "哑铃图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dumbbell.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dumbbell-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dumbbell-full.html"
+    },
+    "exploded": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded",
+      "type": "爆炸轴测图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-full.html"
+    },
+    "heatmap": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#heatmap",
+      "type": "热力图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-heatmap.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-heatmap-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-heatmap-full.html"
+    },
+    "line": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#line",
+      "type": "折线图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-line.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-line-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-line-full.html"
+    },
+    "polar": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#polar",
+      "type": "极坐标图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-polar.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-polar-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-polar-full.html"
+    },
+    "radar": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#radar",
+      "type": "雷达图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-radar.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-radar-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-radar-full.html"
+    },
+    "sankey": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#sankey",
+      "type": "桑基图 / 流量分配图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sankey.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sankey-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sankey-full.html"
+    },
+    "scatter": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#scatter",
+      "type": "散点图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-scatter.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-scatter-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-scatter-full.html"
+    },
+    "treemap": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#treemap",
+      "type": "矩形树图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-treemap.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-treemap-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-treemap-full.html"
+    },
+    "unit-grid": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#unit-grid",
+      "type": "单元格图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-unit-grid.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-unit-grid-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-unit-grid-full.html"
+    },
+    "waterfall": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#waterfall",
+      "type": "瀑布图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-waterfall.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-waterfall-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-waterfall-full.html"
+    },
+    "dp-integration": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#dp-integration",
+      "type": "数据平台集成图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dp-integration.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dp-integration-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dp-integration-full.html"
+    },
+    "dp-security-matrix": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#dp-security-matrix",
+      "type": "数据平台安全矩阵",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dp-security-matrix.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dp-security-matrix-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-dp-security-matrix-full.html"
+    },
+    "high-level": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#high-level",
+      "type": "数据栈全景图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-high-level.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-high-level-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-high-level-full.html"
+    },
+    "it-state": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#it-state",
+      "type": "IT 现状图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-it-state.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-it-state-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-it-state-full.html"
+    },
+    "medallion": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#medallion",
+      "type": "奖章架构",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-medallion.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-medallion-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-medallion-full.html"
+    },
+    "arc-diagram": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#arc-diagram",
+      "type": "依赖图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-arc-diagram.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-arc-diagram-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-arc-diagram-full.html"
+    },
+    "architecture-containment": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#architecture-containment",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-containment.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-containment-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-containment-full.html"
+    },
+    "architecture-modular": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#architecture-modular",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-modular.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-modular-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-modular-full.html"
+    },
+    "architecture-spatial": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#architecture-spatial",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-spatial.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-spatial-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-architecture-spatial-full.html"
+    },
+    "axonometric-plan-campus": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan-campus",
+      "type": "轴测平面图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-campus.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-campus-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-campus-full.html"
+    },
+    "axonometric-plan-coffee-shop": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan-coffee-shop",
+      "type": "轴测平面图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-coffee-shop.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-coffee-shop-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-coffee-shop-full.html"
+    },
+    "axonometric-plan-warehouse": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse",
+      "type": "轴测平面图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-warehouse.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-warehouse-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-warehouse-full.html"
+    },
+    "beeswarm": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#beeswarm",
+      "type": "散点图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-beeswarm.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-beeswarm-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-beeswarm-full.html"
+    },
+    "box-plot": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#box-plot",
+      "type": "散点图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-box-plot.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-box-plot-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-box-plot-full.html"
+    },
+    "bubble": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#bubble",
+      "type": "散点图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bubble.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bubble-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bubble-full.html"
+    },
+    "bump": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#bump",
+      "type": "折线图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bump.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bump-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-bump-full.html"
+    },
+    "datalake": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#datalake",
+      "type": "数据栈全景图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-datalake.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-datalake-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-datalake-full.html"
+    },
+    "exploded-ai-stack": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack",
+      "type": "爆炸轴测图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-ai-stack.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-ai-stack-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-ai-stack-full.html"
+    },
+    "exploded-keyboard": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-keyboard",
+      "type": "爆炸轴测图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-keyboard.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-keyboard-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-keyboard-full.html"
+    },
+    "exploded-phone": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-phone",
+      "type": "爆炸轴测图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-phone.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-phone-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-phone-full.html"
+    },
+    "exploded-unboxing": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-unboxing",
+      "type": "爆炸轴测图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-unboxing.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-unboxing-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-unboxing-full.html"
+    },
+    "high-level-vertical": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#high-level-vertical",
+      "type": "数据栈全景图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-high-level-vertical.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-high-level-vertical-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-high-level-vertical-full.html"
+    },
+    "import-drawio": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#import-drawio",
+      "type": "导入重绘",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-drawio.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-drawio-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-drawio-full.html"
+    },
+    "import-excalidraw": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#import-excalidraw",
+      "type": "导入重绘",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-excalidraw.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "import-mermaid": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#import-mermaid",
+      "type": "导入重绘",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-mermaid.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-mermaid-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-mermaid-full.html"
+    },
+    "import-plantuml": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#import-plantuml",
+      "type": "导入重绘",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-import-plantuml.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "infographic-retro": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#infographic-retro",
+      "type": "信息图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-infographic-retro.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-infographic-retro-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-infographic-retro-full.html"
+    },
+    "loop-terminal": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#loop-terminal",
+      "type": "飞轮图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-loop-terminal.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "marimekko": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#marimekko",
+      "type": "矩形树图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-marimekko.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-marimekko-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-marimekko-full.html"
+    },
+    "preset-blueprint": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#preset-blueprint",
+      "type": "流程图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-blueprint.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-blueprint-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-blueprint-full.html"
+    },
+    "preset-graphite": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#preset-graphite",
+      "type": "流程图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-graphite.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-graphite-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-graphite-full.html"
+    },
+    "preset-mono-print": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#preset-mono-print",
+      "type": "流程图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-mono-print.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-mono-print-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-preset-mono-print-full.html"
+    },
+    "quadrant-consultant": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#quadrant-consultant",
+      "type": "象限图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-quadrant-consultant.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-quadrant-consultant-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-quadrant-consultant-full.html"
+    },
+    "ridgeline": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#ridgeline",
+      "type": "折线图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-ridgeline.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-ridgeline-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-ridgeline-full.html"
+    },
+    "sequence-oauth": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#sequence-oauth",
+      "type": "时序图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sequence-oauth.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sequence-oauth-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-sequence-oauth-full.html"
+    },
+    "slopegraph": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#slopegraph",
+      "type": "折线图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-slopegraph.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-slopegraph-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-slopegraph-full.html"
+    },
+    "state-lifecycle": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#state-lifecycle",
+      "type": "状态机",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-state-lifecycle.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-state-lifecycle-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-state-lifecycle-full.html"
+    },
+    "streamgraph": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#streamgraph",
+      "type": "折线图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-streamgraph.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-streamgraph-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-streamgraph-full.html"
+    },
+    "tree-block-decomposition": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#tree-block-decomposition",
+      "type": "树形图",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-tree-block-decomposition.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb",
+      "darkSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-tree-block-decomposition-dark.html",
+      "fullSource": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-tree-block-decomposition-full.html"
+    },
+    "axonometric-plan-campus-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan-campus-animated",
+      "type": "轴测平面图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-campus-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "axonometric-plan-coffee-shop-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan-coffee-shop-animated",
+      "type": "轴测平面图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-coffee-shop-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "axonometric-plan-warehouse-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#axonometric-plan-warehouse-animated",
+      "type": "轴测平面图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-axonometric-plan-warehouse-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "exploded-ai-stack-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-ai-stack-animated",
+      "type": "爆炸轴测图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-ai-stack-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "exploded-keyboard-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-keyboard-animated",
+      "type": "爆炸轴测图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-keyboard-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "exploded-phone-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-phone-animated",
+      "type": "爆炸轴测图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-phone-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "exploded-unboxing-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#exploded-unboxing-animated",
+      "type": "爆炸轴测图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-exploded-unboxing-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "paved-road-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#paved-road-animated",
+      "type": "架构图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-paved-road-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "policy-trace-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#policy-trace-animated",
+      "type": "流程图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-policy-trace-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    },
+    "queue-animated": {
+      "url": "https://inupedia.github.io/diagram-design-cn/#queue-animated",
+      "type": "数据流图（动效）",
+      "source": "https://raw.githubusercontent.com/Inupedia/diagram-design-cn/823b968c809cbf4fe431c1f14390af3aa479cdfb/skills/diagram-design-cn/assets/example-queue-animated.html",
+      "commit": "823b968c809cbf4fe431c1f14390af3aa479cdfb"
+    }
+  },
+  "caseDemos": {
+    "architecture": [
+      {
+        "file": "official-guide/example-architecture-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-architecture-full.html",
+        "label": "讲解"
+      }
+    ],
+    "architecture-delta": [
+      {
+        "file": "official-guide/example-architecture-delta-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-architecture-delta-full.html",
+        "label": "讲解"
+      }
+    ],
+    "data-flow": [
+      {
+        "file": "official-guide/example-data-flow-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-data-flow-full.html",
+        "label": "讲解"
+      }
+    ],
+    "db-schema": [
+      {
+        "file": "official-guide/example-db-schema-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-db-schema-full.html",
+        "label": "讲解"
+      }
+    ],
+    "dependency": [
+      {
+        "file": "official-guide/example-dependency-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-dependency-full.html",
+        "label": "讲解"
+      }
+    ],
+    "deployment": [
+      {
+        "file": "official-guide/example-deployment-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-deployment-full.html",
+        "label": "讲解"
+      }
+    ],
+    "er": [
+      {
+        "file": "official-guide/example-er-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-er-full.html",
+        "label": "讲解"
+      }
+    ],
+    "event-modeling": [
+      {
+        "file": "official-guide/example-event-modeling-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-event-modeling-full.html",
+        "label": "讲解"
+      }
+    ],
+    "fishbone": [
+      {
+        "file": "official-guide/example-fishbone-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-fishbone-full.html",
+        "label": "讲解"
+      }
+    ],
+    "flowchart": [
+      {
+        "file": "official-guide/example-flowchart-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-flowchart-full.html",
+        "label": "讲解"
+      }
+    ],
+    "git-graph": [
+      {
+        "file": "official-guide/example-git-graph-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-git-graph-full.html",
+        "label": "讲解"
+      }
+    ],
+    "kanban": [
+      {
+        "file": "official-guide/example-kanban-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-kanban-full.html",
+        "label": "讲解"
+      }
+    ],
+    "layers": [
+      {
+        "file": "official-guide/example-layers-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-layers-full.html",
+        "label": "讲解"
+      }
+    ],
+    "mindmap": [
+      {
+        "file": "official-guide/example-mindmap-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-mindmap-full.html",
+        "label": "讲解"
+      }
+    ],
+    "nested": [
+      {
+        "file": "official-guide/example-nested-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-nested-full.html",
+        "label": "讲解"
+      }
+    ],
+    "org-chart": [
+      {
+        "file": "official-guide/example-org-chart-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-org-chart-full.html",
+        "label": "讲解"
+      }
+    ],
+    "packet-structure": [
+      {
+        "file": "official-guide/example-packet-structure-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-packet-structure-full.html",
+        "label": "讲解"
+      }
+    ],
+    "procedure-chart": [
+      {
+        "file": "official-guide/example-procedure-chart-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-procedure-chart-full.html",
+        "label": "讲解"
+      }
+    ],
+    "process": [
+      {
+        "file": "official-guide/example-process-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-process-full.html",
+        "label": "讲解"
+      }
+    ],
+    "requirement-traceability": [
+      {
+        "file": "official-guide/example-requirement-traceability-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-requirement-traceability-full.html",
+        "label": "讲解"
+      }
+    ],
+    "sbgn": [
+      {
+        "file": "official-guide/example-sbgn-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-sbgn-full.html",
+        "label": "讲解"
+      }
+    ],
+    "sequence": [
+      {
+        "file": "official-guide/example-sequence-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-sequence-full.html",
+        "label": "讲解"
+      }
+    ],
+    "service-blueprint": [
+      {
+        "file": "official-guide/example-service-blueprint-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-service-blueprint-full.html",
+        "label": "讲解"
+      }
+    ],
+    "state": [
+      {
+        "file": "official-guide/example-state-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-state-full.html",
+        "label": "讲解"
+      }
+    ],
+    "swimlane": [
+      {
+        "file": "official-guide/example-swimlane-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-swimlane-full.html",
+        "label": "讲解"
+      }
+    ],
+    "tree": [
+      {
+        "file": "official-guide/example-tree-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-tree-full.html",
+        "label": "讲解"
+      }
+    ],
+    "uml-class": [
+      {
+        "file": "official-guide/example-uml-class-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-uml-class-full.html",
+        "label": "讲解"
+      }
+    ],
+    "wardley": [
+      {
+        "file": "official-guide/example-wardley-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-wardley-full.html",
+        "label": "讲解"
+      }
+    ],
+    "gantt": [
+      {
+        "file": "official-guide/example-gantt-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-gantt-full.html",
+        "label": "讲解"
+      }
+    ],
+    "journey": [
+      {
+        "file": "official-guide/example-journey-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-journey-full.html",
+        "label": "讲解"
+      }
+    ],
+    "loop": [
+      {
+        "file": "official-guide/example-loop-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-loop-full.html",
+        "label": "讲解"
+      }
+    ],
+    "pyramid": [
+      {
+        "file": "official-guide/example-pyramid-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-pyramid-full.html",
+        "label": "讲解"
+      }
+    ],
+    "quadrant": [
+      {
+        "file": "official-guide/example-quadrant-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-quadrant-full.html",
+        "label": "讲解"
+      }
+    ],
+    "schedule-network": [
+      {
+        "file": "official-guide/example-schedule-network-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-schedule-network-full.html",
+        "label": "讲解"
+      }
+    ],
+    "steps": [
+      {
+        "file": "official-guide/example-steps-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-steps-full.html",
+        "label": "讲解"
+      }
+    ],
+    "story-map": [
+      {
+        "file": "official-guide/example-story-map-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-story-map-full.html",
+        "label": "讲解"
+      }
+    ],
+    "timeline": [
+      {
+        "file": "official-guide/example-timeline-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-timeline-full.html",
+        "label": "讲解"
+      }
+    ],
+    "venn": [
+      {
+        "file": "official-guide/example-venn-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-venn-full.html",
+        "label": "讲解"
+      }
+    ],
+    "axonometric-plan": [
+      {
+        "file": "official-guide/example-axonometric-plan-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-axonometric-plan-full.html",
+        "label": "讲解"
+      }
+    ],
+    "bar": [
+      {
+        "file": "official-guide/example-bar-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-bar-full.html",
+        "label": "讲解"
+      }
+    ],
+    "dumbbell": [
+      {
+        "file": "official-guide/example-dumbbell-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-dumbbell-full.html",
+        "label": "讲解"
+      }
+    ],
+    "exploded": [
+      {
+        "file": "official-guide/example-exploded-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-exploded-full.html",
+        "label": "讲解"
+      }
+    ],
+    "heatmap": [
+      {
+        "file": "official-guide/example-heatmap-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-heatmap-full.html",
+        "label": "讲解"
+      }
+    ],
+    "line": [
+      {
+        "file": "official-guide/example-line-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-line-full.html",
+        "label": "讲解"
+      }
+    ],
+    "polar": [
+      {
+        "file": "official-guide/example-polar-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-polar-full.html",
+        "label": "讲解"
+      }
+    ],
+    "radar": [
+      {
+        "file": "official-guide/example-radar-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-radar-full.html",
+        "label": "讲解"
+      }
+    ],
+    "sankey": [
+      {
+        "file": "official-guide/example-sankey-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-sankey-full.html",
+        "label": "讲解"
+      }
+    ],
+    "scatter": [
+      {
+        "file": "official-guide/example-scatter-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-scatter-full.html",
+        "label": "讲解"
+      }
+    ],
+    "treemap": [
+      {
+        "file": "official-guide/example-treemap-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-treemap-full.html",
+        "label": "讲解"
+      }
+    ],
+    "unit-grid": [
+      {
+        "file": "official-guide/example-unit-grid-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-unit-grid-full.html",
+        "label": "讲解"
+      }
+    ],
+    "waterfall": [
+      {
+        "file": "official-guide/example-waterfall-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-waterfall-full.html",
+        "label": "讲解"
+      }
+    ],
+    "dp-integration": [
+      {
+        "file": "official-guide/example-dp-integration-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-dp-integration-full.html",
+        "label": "讲解"
+      }
+    ],
+    "dp-security-matrix": [
+      {
+        "file": "official-guide/example-dp-security-matrix-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-dp-security-matrix-full.html",
+        "label": "讲解"
+      }
+    ],
+    "high-level": [
+      {
+        "file": "official-guide/example-high-level-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-high-level-full.html",
+        "label": "讲解"
+      }
+    ],
+    "it-state": [
+      {
+        "file": "official-guide/example-it-state-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-it-state-full.html",
+        "label": "讲解"
+      }
+    ],
+    "medallion": [
+      {
+        "file": "official-guide/example-medallion-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-medallion-full.html",
+        "label": "讲解"
+      }
+    ],
+    "arc-diagram": [
+      {
+        "file": "official-guide/example-arc-diagram-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-arc-diagram-full.html",
+        "label": "讲解"
+      }
+    ],
+    "architecture-containment": [
+      {
+        "file": "official-guide/example-architecture-containment-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-architecture-containment-full.html",
+        "label": "讲解"
+      }
+    ],
+    "architecture-modular": [
+      {
+        "file": "official-guide/example-architecture-modular-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-architecture-modular-full.html",
+        "label": "讲解"
+      }
+    ],
+    "architecture-spatial": [
+      {
+        "file": "official-guide/example-architecture-spatial-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-architecture-spatial-full.html",
+        "label": "讲解"
+      }
+    ],
+    "axonometric-plan-campus": [
+      {
+        "file": "official-guide/example-axonometric-plan-campus-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-axonometric-plan-campus-full.html",
+        "label": "讲解"
+      }
+    ],
+    "axonometric-plan-coffee-shop": [
+      {
+        "file": "official-guide/example-axonometric-plan-coffee-shop-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-axonometric-plan-coffee-shop-full.html",
+        "label": "讲解"
+      }
+    ],
+    "axonometric-plan-warehouse": [
+      {
+        "file": "official-guide/example-axonometric-plan-warehouse-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-axonometric-plan-warehouse-full.html",
+        "label": "讲解"
+      }
+    ],
+    "beeswarm": [
+      {
+        "file": "official-guide/example-beeswarm-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-beeswarm-full.html",
+        "label": "讲解"
+      }
+    ],
+    "box-plot": [
+      {
+        "file": "official-guide/example-box-plot-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-box-plot-full.html",
+        "label": "讲解"
+      }
+    ],
+    "bubble": [
+      {
+        "file": "official-guide/example-bubble-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-bubble-full.html",
+        "label": "讲解"
+      }
+    ],
+    "bump": [
+      {
+        "file": "official-guide/example-bump-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-bump-full.html",
+        "label": "讲解"
+      }
+    ],
+    "datalake": [
+      {
+        "file": "official-guide/example-datalake-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-datalake-full.html",
+        "label": "讲解"
+      }
+    ],
+    "exploded-ai-stack": [
+      {
+        "file": "official-guide/example-exploded-ai-stack-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-exploded-ai-stack-full.html",
+        "label": "讲解"
+      }
+    ],
+    "exploded-keyboard": [
+      {
+        "file": "official-guide/example-exploded-keyboard-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-exploded-keyboard-full.html",
+        "label": "讲解"
+      }
+    ],
+    "exploded-phone": [
+      {
+        "file": "official-guide/example-exploded-phone-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-exploded-phone-full.html",
+        "label": "讲解"
+      }
+    ],
+    "exploded-unboxing": [
+      {
+        "file": "official-guide/example-exploded-unboxing-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-exploded-unboxing-full.html",
+        "label": "讲解"
+      }
+    ],
+    "high-level-vertical": [
+      {
+        "file": "official-guide/example-high-level-vertical-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-high-level-vertical-full.html",
+        "label": "讲解"
+      }
+    ],
+    "import-drawio": [
+      {
+        "file": "official-guide/example-import-drawio-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-import-drawio-full.html",
+        "label": "讲解"
+      }
+    ],
+    "import-mermaid": [
+      {
+        "file": "official-guide/example-import-mermaid-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-import-mermaid-full.html",
+        "label": "讲解"
+      }
+    ],
+    "infographic-retro": [
+      {
+        "file": "official-guide/example-infographic-retro-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-infographic-retro-full.html",
+        "label": "讲解"
+      }
+    ],
+    "marimekko": [
+      {
+        "file": "official-guide/example-marimekko-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-marimekko-full.html",
+        "label": "讲解"
+      }
+    ],
+    "preset-blueprint": [
+      {
+        "file": "official-guide/example-preset-blueprint-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-preset-blueprint-full.html",
+        "label": "讲解"
+      }
+    ],
+    "preset-graphite": [
+      {
+        "file": "official-guide/example-preset-graphite-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-preset-graphite-full.html",
+        "label": "讲解"
+      }
+    ],
+    "preset-mono-print": [
+      {
+        "file": "official-guide/example-preset-mono-print-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-preset-mono-print-full.html",
+        "label": "讲解"
+      }
+    ],
+    "quadrant-consultant": [
+      {
+        "file": "official-guide/example-quadrant-consultant-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-quadrant-consultant-full.html",
+        "label": "讲解"
+      }
+    ],
+    "ridgeline": [
+      {
+        "file": "official-guide/example-ridgeline-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-ridgeline-full.html",
+        "label": "讲解"
+      }
+    ],
+    "sequence-oauth": [
+      {
+        "file": "official-guide/example-sequence-oauth-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-sequence-oauth-full.html",
+        "label": "讲解"
+      }
+    ],
+    "slopegraph": [
+      {
+        "file": "official-guide/example-slopegraph-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-slopegraph-full.html",
+        "label": "讲解"
+      }
+    ],
+    "state-lifecycle": [
+      {
+        "file": "official-guide/example-state-lifecycle-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-state-lifecycle-full.html",
+        "label": "讲解"
+      }
+    ],
+    "streamgraph": [
+      {
+        "file": "official-guide/example-streamgraph-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-streamgraph-full.html",
+        "label": "讲解"
+      }
+    ],
+    "tree-block-decomposition": [
+      {
+        "file": "official-guide/example-tree-block-decomposition-dark.html",
+        "label": "深色"
+      },
+      {
+        "file": "official-guide/example-tree-block-decomposition-full.html",
+        "label": "讲解"
+      }
+    ]
+  },
+  "caseInputs": {
+    "import-drawio": "official-guide/import-sources/sample-architecture.drawio",
+    "import-excalidraw": "official-guide/import-sources/sample-whiteboard.excalidraw",
+    "import-mermaid": "official-guide/import-sources/sample-flowchart.mmd",
+    "import-plantuml": "official-guide/import-sources/sample-sequence.puml"
+  }
+}

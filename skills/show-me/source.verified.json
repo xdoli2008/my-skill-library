@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/humanlayer/skills",
+  "directory": "plugins/show-me/skills/show-me",
+  "commit": "bba9d13ab34f0a87f1cc33df4dd196372393ddfc",
+  "files": {
+    "SKILL.md": "f0ccd047c136d7b702b385e0ecad775ccb773eae",
+    "agents/openai.yaml": "5b1f887a9138416870f64ba2fe21602e4a59cfa7"
+  }
+}

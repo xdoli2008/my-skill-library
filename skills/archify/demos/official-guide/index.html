@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Guide from https://archify.si/zh/guide, adapted for an offline local iframe. -->
+  <title>Archify 场景指南 — 十种原生图型，从生活到系统都能画</title>
+  <meta name="description" content="不知道该用哪种图来解释手头的问题？按生活规划、知识拆解和软件工程场景选择图型，了解架构、工作流、时序、数据流、状态、ER、类图、树图、时间线和瀑布图各自适合表达什么。复制入门提示词交给 Agent，再对照已校验的交互成品，判断它能否讲清你关心的步骤、关系或时间顺序。">
+  <meta name="theme-color" content="#07080a">
+  <link rel="canonical" href="https://archify.si/zh/guide">
+  <link rel="alternate" hreflang="en" href="https://archify.si/guide">
+  <link rel="alternate" hreflang="zh-Hans" href="https://archify.si/zh/guide">
+  <link rel="alternate" hreflang="x-default" href="https://archify.si/guide">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Archify">
+  <meta property="og:title" content="Archify 场景指南 — 十种原生图型，从生活到系统都能画">
+  <meta property="og:description" content="不知道该用哪种图来解释手头的问题？按生活规划、知识拆解和软件工程场景选择图型，了解架构、工作流、时序、数据流、状态、ER、类图、树图、时间线和瀑布图各自适合表达什么。复制入门提示词交给 Agent，再对照已校验的交互成品，判断它能否讲清你关心的步骤、关系或时间顺序。">
+  <meta property="og:url" content="https://archify.si/zh/guide">
+  <meta property="og:image" content="https://archify.si/assets/archify-social-preview.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Archify 场景指南 — 十种原生图型，从生活到系统都能画">
+  <meta name="twitter:description" content="不知道该用哪种图来解释手头的问题？按生活规划、知识拆解和软件工程场景选择图型，了解架构、工作流、时序、数据流、状态、ER、类图、树图、时间线和瀑布图各自适合表达什么。复制入门提示词交给 Agent，再对照已校验的交互成品，判断它能否讲清你关心的步骤、关系或时间顺序。">
+  <meta name="twitter:image" content="https://archify.si/assets/archify-social-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://archify.si/#website","url":"https://archify.si/","name":"Archify","inLanguage":["en","zh-Hans"]},{"@type":"SoftwareSourceCode","@id":"https://archify.si/#source","name":"Archify","codeRepository":"https://github.com/tt-a1i/archify","url":"https://github.com/tt-a1i/archify","license":"https://github.com/tt-a1i/archify/blob/main/LICENSE","version":"3.3.5","programmingLanguage":"JavaScript","description":"开源免费（Apache-2.0）的 AI Agent 技能，无需画图语法即可把生活规划、复杂知识、旅行攻略或代码仓库变成独立可交互 HTML：覆盖 10 种原生图型、4 套风格一页式解答、内置架构诊断、Story 1080p 演练视频与 PR 变更可视化。","targetProduct":{"@id":"https://archify.si/#software"}},{"@type":"SoftwareApplication","@id":"https://archify.si/#software","name":"Archify","url":"https://archify.si/","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","softwareVersion":"3.3.5","description":"开源免费（Apache-2.0）的 AI Agent 技能，无需画图语法即可把生活规划、复杂知识、旅行攻略或代码仓库变成独立可交互 HTML：覆盖 10 种原生图型、4 套风格一页式解答、内置架构诊断、Story 1080p 演练视频与 PR 变更可视化。","featureList":["10 种可离线交互的原生 HTML 图型","四种排版风格的一页式解答","通过架构诊断检查仓库依赖、循环和热点","导出 1080p Story 演练视频","GitHub PR 变更讲解与 GitLab MR 变更图"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/tt-a1i/archify","https://skills.sh/tt-a1i/archify/archify"],"subjectOf":[{"@type":"NewsArticle","name":"GitHub最热架构图Agent，开发者故事看哭了","url":"https://www.qbitai.com/2026/09/482469.html","datePublished":"2026-09-01","inLanguage":"zh-Hans","publisher":{"@type":"Organization","name":"QbitAI (量子位)"}},{"@type":"NewsArticle","name":"GitHub三榜第一背后，一个“专升本”工程师的十年","url":"https://www.qbitai.com/2026/09/488519.html","datePublished":"2026-09-13","inLanguage":"zh-Hans","publisher":{"@type":"Organization","name":"QbitAI (量子位)"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://archify.si/zh"},{"@type":"ListItem","position":2,"name":"场景指南","item":"https://archify.si/zh/guide"}]}]}</script>
+  
+  
+  
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="assets/archify-mark.svg">
+  
+
+  <script id="site-route" type="application/json">{"page":"guide","lang":"zh","cloudflare":true}</script><script id="site-copy" type="application/json">{"en":{"navGuide":"Guide","navProof":"Proof Lab","navStart":"Get started","navCommunity":"Community","navInstall":"Install","versionLabel":"Scenario guide / stable / v3.3.5","eyebrow":"Question-first diagramming","headline":"Choose the question.\u003cbr\u003eGet the \u003cem\u003eright diagram.\u003c/em\u003e","lede":"Describe what your audience needs to understand. Archify recommends one bounded visual recipe—plus the evidence it must contain, when not to use it, and a prompt you can copy.","metricRecipes":"real-world\u003cbr\u003erecipes","metricModes":"diagram modes\u003cbr\u003ewith recipes","metricRuntime":"runtime\u003cbr\u003edependencies","chooserTitle":"What must the diagram explain?","chooserBody":"Write a situation, not a diagram type. Specific system facts produce a stronger recommendation.","placeholder":"Example: Show an API request with JWT auth, a Redis cache miss, database fallback, and async tracing.","recommend":"Recommend a recipe →","clear":"Clear","libraryEyebrow":"Recipe library","libraryTitle":"17 small, opinionated starting points.","libraryBody":"Each recipe answers one technical question. That boundary keeps the result legible, reviewable, and honest about missing evidence.","footerLeft":"Generated from the same recipe source as the Archify CLI.","all":"All recipes","recommended":"Recommended recipe","use":"Use when","avoid":"Avoid when","must":"Evidence to include","presentation":"Presentation","prompt":"Copy-ready prompt","copyPrompt":"Copy prompt","copied":"Copied","copySuccess":"Copied to clipboard.","copyFailure":"Copy failed. Select the text manually.","alternatives":"Other possible fits:","confidence":"confidence","open":"Open recipe","proofReady":"Verified proof","proofLink":"Open verified example ↗","samples":[["API + cache miss","Show an API request with JWT auth, a Redis cache miss, database fallback, and async tracing."],["Kafka + DLQ","Map Kafka topics, ordered processors, consumer groups, replay, state stores, and the dead-letter queue."],["Incident response","Show how responders detect, triage, mitigate, escalate, communicate, and verify recovery."]]},"zh":{"navGuide":"场景指南","navProof":"验证作品集","navStart":"开始使用","navCommunity":"社区包","navInstall":"安装","versionLabel":"场景指南 / 稳定版 / v3.3.5","eyebrow":"先问题，后图表","headline":"先选对问题，\u003cbr\u003e再得到\u003cem\u003e对的图。\u003c/em\u003e","lede":"描述受众真正需要理解的内容。Archify 会推荐一个有边界的视觉配方，同时给出证据清单、禁用条件和可复制提示词。","metricRecipes":"个真实场景\u003cbr\u003e配方","metricModes":"种图表模式\u003cbr\u003e有入门配方","metricRuntime":"个运行时\u003cbr\u003e依赖","chooserTitle":"这张图必须解释什么？","chooserBody":"写清场景，不要只写图表类型。系统事实越具体，推荐越可靠。","placeholder":"例如：展示带 JWT 鉴权、Redis 缓存未命中、数据库回退和异步追踪的 API 请求。","recommend":"推荐配方 →","clear":"清空","libraryEyebrow":"配方库","libraryTitle":"17 个小而专的起点。","libraryBody":"每个配方只回答一个技术问题。清晰的边界让图更易读、可评审，也不会掩盖证据缺口。","footerLeft":"网页与 Archify CLI 使用同一份配方数据生成。","all":"全部配方","recommended":"推荐配方","use":"适合","avoid":"不要这样用","must":"必须包含的证据","presentation":"表现建议","prompt":"可直接复制的提示词","copyPrompt":"复制提示词","copied":"已复制","copySuccess":"已复制到剪贴板。","copyFailure":"复制失败，请手动选择文本。","alternatives":"其他可能：","confidence":"置信度","open":"打开配方","proofReady":"已验证成品","proofLink":"打开验证成品 ↗","samples":[["API + 缓存未命中","展示带 JWT 鉴权、Redis 缓存未命中、数据库回退和异步追踪的 API 请求。"],["Kafka + 死信","梳理 Kafka Topic、有序处理器、消费者组、重放、状态存储和死信队列。"],["事故处置","展示响应者如何发现、分诊、缓解、升级、沟通并验证恢复。"]]}}</script>
+  <script>(function (global) {
+  'use strict';
+  var config = JSON.parse(document.getElementById('site-route').textContent);
+  var language = config.lang;
+  var normalize = function (value) { return value === 'en' || value === 'zh' ? value : null; };
+  function pagePath(page, lang) {
+    if (page === 'index') return lang === 'zh' ? 'zh' + (config.cloudflare ? '' : '.html') : './';
+    return (lang === 'zh' ? 'zh/' : '') + page + (config.cloudflare ? '' : '.html');
+  }
+  function destination(lang) {
+    var current = new URL(global.location.href);
+    var next = new URL(pagePath(config.page, lang), document.baseURI);
+    current.searchParams.delete('lang');
+    next.search = current.search;
+    next.hash = current.hash;
+    return next;
+  }
+  // An explicit legacy query requests a route. Stored preferences never override a URL.
+  var current = new URL(global.location.href);
+  if (current.searchParams.has('lang')) {
+    var requested = normalize(current.searchParams.get('lang'));
+    current.searchParams.delete('lang');
+    if (requested && requested !== language) {
+      global.location.replace(destination(requested).href);
+    } else {
+      try { global.history.replaceState(global.history.state, '', current.href); } catch (_) {}
+    }
+  }
+  function localizeLinks() {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      if (link.hasAttribute('data-language-switch')) return;
+      var match = link.getAttribute('href').match(/^(index|guide|start|gallery|community|contributors|agent-diagrams|compare|cases\/[a-z0-9]+(?:-[a-z0-9]+)*)\.html([?#].*)?$/);
+      if (match) link.setAttribute('href', pagePath(match[1], language) + (match[2] || ''));
+    });
+  }
+  global.ArchifySiteLanguage = Object.freeze({
+    key: 'archify-lang',
+    read: function () { return language; },
+    write: function () {
+      try { global.localStorage.setItem('archify-lang', language); } catch (_) {}
+      return language;
+    },
+    page: function (page, suffix) { return pagePath(page, language) + (suffix || ''); },
+    localizeLinks: localizeLinks,
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    localizeLinks();
+    document.querySelectorAll('[data-language-switch]').forEach(function (link) {
+      function sync() { link.href = destination(language === 'zh' ? 'en' : 'zh').href; }
+      sync();
+      link.addEventListener('pointerdown', sync);
+      link.addEventListener('focus', sync);
+      link.addEventListener('click', sync);
+    });
+  });
+}(window));
+</script><script>(function () { var t = 'light'; try { t = localStorage.getItem('archify-site-theme') || 'light'; } catch (_) {} document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();</script><style>
+    /* ══════════════════════════════════════
+       ARCHIFY SITE SYSTEM — shared by every page (prepended by SiteLayout).
+       Night-plate tokens; legacy token names stay so page sheets map onto them.
+    ══════════════════════════════════════ */
+    :root {
+      /* PALETTE — one design, two colour sets. Light is the default;
+         [data-theme="dark"] on <html> swaps every value below. Components only
+         read these tokens (rgb channels feed the translucent variants). */
+      --fg-rgb:18,20,23; --bg-rgb:245,246,243; --accent-rgb:226,80,14; --emerald-rgb:5,150,105; --signal-rgb:13,148,136; --glow-rgb:226,80,14;
+      --shadow-rgb:24,28,34; --shadow-k:.16;
+      --bg:#f5f6f3; --bg-2:#eef0ec; --surface:#ffffff; --surface-2:#f0f2ee; --sunken:#eceee9; --plate:#fbfbf9;
+      --text:#121417; --text-2:rgba(18,20,23,.68); --text-3:rgba(18,20,23,.62);
+      --line:rgba(18,20,23,.09); --line-hi:rgba(18,20,23,.16); --line-strong:rgba(18,20,23,.4);
+      --accent:#e2500e; --accent-text:#b83e08; --signal-text:#0f766e; --accent-hover:#c94408; --accent-soft:rgba(226,80,14,.09); --on-accent:#fff;
+      --btn-bg:#121417; --btn-fg:#ffffff; --btn-hover:#000000;
+      --title-top:#0b0c0e; --title-end:rgba(18,20,23,.72); --grad-a:#f08a4b; --grad-c:#d6264f; --glint:#e2500e;
+      --emerald:#059669; --signal:#0d9488; --rose:#e11d48; --violet:#7c3aed;
+      --hue-cyan:#0891b2; --hue-emerald:#059669; --hue-violet:#7c3aed; --hue-amber:#d97706; --hue-rose:#e11d48; --hue-orange:#ea580c; --hue-slate:#64748b; --hue-blue:#2563eb;
+      --star:#f5a524;
+      --lockup:url("assets/archify-lockup-light.svg");
+      color-scheme:light;
+    }
+    :root[data-theme="dark"] {
+      --fg-rgb:238,241,243; --bg-rgb:7,8,10; --accent-rgb:255,106,43; --emerald-rgb:52,211,153; --signal-rgb:94,234,212; --glow-rgb:255,170,120;
+      --shadow-rgb:0,0,0; --shadow-k:1;
+      --bg:#07080a; --bg-2:#0b0d10; --surface:#0c0f13; --surface-2:#13171d; --sunken:#08090c; --plate:#0a0d12;
+      --text:#eef1f3; --text-2:rgba(238,241,243,.66); --text-3:rgba(238,241,243,.56);
+      --line:rgba(238,241,243,.08); --line-hi:rgba(238,241,243,.15); --line-strong:rgba(238,241,243,.38);
+      --accent:#ff6a2b; --accent-text:var(--accent); --signal-text:var(--signal); --accent-hover:#ff7d45; --accent-soft:rgba(255,106,43,.1); --on-accent:#fff;
+      --btn-bg:#eef1f3; --btn-fg:#0a0b0d; --btn-hover:#ffffff;
+      --title-top:#ffffff; --title-end:rgba(238,241,243,.7); --grad-a:#ffb38a; --grad-c:#ff3d6e; --glint:#ffffff;
+      --emerald:#34d399; --signal:#5eead4; --rose:#fb7185; --violet:#a78bfa;
+      --hue-cyan:#22d3ee; --hue-emerald:#34d399; --hue-violet:#a78bfa; --hue-amber:#fbbf24; --hue-rose:#fb7185; --hue-orange:#fb923c; --hue-slate:#94a3b8; --hue-blue:#60a5fa;
+      --star:#fbbf24;
+      --lockup:url("assets/archify-lockup-dark.svg");
+      color-scheme:dark;
+    }
+    :root {
+      --paper:var(--bg); --paper-site:var(--bg); --paper-raised:var(--surface);
+      --ink:var(--text); --ink-site:var(--text); --ink-soft:rgba(var(--fg-rgb),.84);
+      --muted:rgba(var(--fg-rgb),.62); --dim:rgba(var(--fg-rgb),.46);
+      --accent-site:var(--accent);
+      --font-display:'Fraunces','Songti SC','STSong',Georgia,serif;
+      --font-title:'Space Grotesk','Inter',-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+      --font-grot:var(--font-title);
+      --font-body:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+      --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+      --ease-out:cubic-bezier(.22,1,.36,1);
+      --content:1320px;
+    }
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; scrollbar-gutter:stable; background:var(--bg); scrollbar-width:thin; scrollbar-color:rgba(var(--fg-rgb),.2) transparent; }
+    body { font-family:var(--font-body); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:clip; }
+    body::after { content:''; position:fixed; inset:0; z-index:1000; pointer-events:none; opacity:.035; mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"); }
+    ::selection { background:rgba(var(--accent-rgb),.32); color:var(--on-accent); }
+    a { color:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    button, textarea { font:inherit; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+    /* drafting grid + horizon glow behind every inner-page hero */
+    .grid-bg { position:absolute; inset:0 0 auto; height:900px; z-index:0; pointer-events:none;
+      background-image:linear-gradient(rgba(var(--fg-rgb),.045) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--fg-rgb),.045) 1px,transparent 1px);
+      background-size:64px 64px; background-position:center top;
+      -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 0%, #000 15%, transparent 72%);
+      mask-image:radial-gradient(ellipse 80% 70% at 50% 0%, #000 15%, transparent 72%); }
+    .grid-bg::after { content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 45% 40% at 78% 0%, rgba(var(--accent-rgb),.16), transparent 70%), radial-gradient(ellipse 40% 35% at 12% 6%, rgba(var(--signal-rgb),.07), transparent 70%); }
+
+    /* page titles — grotesk statement, Fraunces italic accent */
+    h1 { background:linear-gradient(180deg,var(--title-top) 0%,var(--title-top) 55%,var(--title-end) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    html[lang^="zh"] h1 em { font-family:inherit!important; font-style:normal!important; font-weight:600!important; }
+    h1 em { padding-right:.06em; background:linear-gradient(100deg,var(--grad-a) 0%,var(--accent) 45%,var(--grad-c) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+    /* ══════════════════════════════════════
+       NAVIGATION — one bar on every page. Desktop: brand · segmented links · actions.
+       ≤960px: two 52px rows (brand + actions / all five links) = 104px.
+    ══════════════════════════════════════ */
+    .site-nav { position:fixed; top:0; left:0; right:0; z-index:100; height:64px; padding:0 max(1.5rem, calc(50% - 680px)); display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+      background:rgba(var(--bg-rgb),.62); border-bottom:1px solid rgba(var(--fg-rgb),.06); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+      transition:background .3s var(--ease-out),border-color .3s var(--ease-out); }
+    body.nav-scrolled .site-nav { background:rgba(var(--bg-rgb),.84); border-bottom-color:rgba(var(--fg-rgb),.1); }
+    .site-nav .nav-logo { min-width:0; min-height:44px; display:flex; align-items:center; gap:.75rem; text-decoration:none; }
+    .site-nav .nav-logo-text { color:var(--text); font-family:var(--font-title); font-size:1.125rem; font-weight:500; white-space:nowrap; }
+    .brand-lockup { content:var(--lockup); }
+    .site-nav .brand-lockup { display:block; width:117px; height:32px; flex:none; }
+    .site-nav .nav-logo-path { padding:.28rem .55rem; border:1px solid var(--line-hi); border-radius:999px; color:var(--text-3); font-family:var(--font-mono); font-size:.625rem; font-weight:500; letter-spacing:.06em; white-space:nowrap; }
+    .site-nav .nav-right { min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:.5rem; }
+    .site-nav .nav-links { display:flex; align-items:center; gap:2px; margin-right:.75rem; padding:3px; border:1px solid rgba(var(--fg-rgb),.08); border-radius:999px; background:rgba(var(--fg-rgb),.03); }
+    .site-nav .nav-link { position:relative; min-height:34px; display:inline-flex; align-items:center; gap:.45rem; padding:0 .85rem; border-radius:999px; color:rgba(var(--fg-rgb),.62); font-family:var(--font-body); font-size:.8125rem; font-weight:500; letter-spacing:-.005em; line-height:1; text-decoration:none; text-transform:none; white-space:nowrap; transition:color .18s var(--ease-out),background .18s var(--ease-out); }
+    .site-nav .nav-link:hover { color:var(--text); background:rgba(var(--fg-rgb),.05); }
+    .site-nav .nav-link[aria-current="page"] { color:var(--text); background:rgba(var(--fg-rgb),.09); box-shadow:inset 0 0 0 1px rgba(var(--fg-rgb),.1); }
+    .site-nav .nav-link[aria-current="page"]::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px rgba(var(--accent-rgb),.8); }
+    .site-nav .nav-stars { display:inline-flex; align-items:center; gap:.28rem; height:22px; padding:0 .55rem 0 .42rem; border-radius:999px; border:1px solid var(--line); background:rgba(var(--fg-rgb),.04); color:var(--text); font-family:var(--font-body); font-size:.75rem; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:0; line-height:1; }
+    .site-nav .nav-stars::before, .stars-count::before { content:''; width:13px; height:13px; flex:none; background:var(--star); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1.6l1.9 3.86 4.26.62-3.08 3 .73 4.24L8 11.32l-3.81 2 .73-4.24-3.08-3 4.26-.62z' fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'/></svg>") center / contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1.6l1.9 3.86 4.26.62-3.08 3 .73 4.24L8 11.32l-3.81 2 .73-4.24-3.08-3 4.26-.62z' fill='black' stroke='black' stroke-width='1' stroke-linejoin='round'/></svg>") center / contain no-repeat; }
+    .site-nav .nav-link:hover .nav-stars { color:var(--text); }
+    .site-nav .nav-stars[hidden] { display:none; }
+    .site-nav .btn-theme { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; flex:none; padding:0; border:1px solid var(--line-hi); border-radius:10px; background:transparent; color:var(--text-2); cursor:pointer; transition:color .18s var(--ease-out),border-color .18s var(--ease-out); }
+    .site-nav .btn-theme:hover { color:var(--text); border-color:var(--line-strong); }
+    .site-nav .btn-theme .theme-sun, :root[data-theme="dark"] .site-nav .btn-theme .theme-moon { display:none; }
+    :root[data-theme="dark"] .site-nav .btn-theme .theme-sun { display:block; }
+    .site-nav .btn-lang { min-width:40px; height:36px; min-height:36px; padding:0 .7rem; display:inline-flex; align-items:center; justify-content:center; gap:0; flex:none; border:1px solid var(--line-hi); border-radius:10px; background:transparent; box-shadow:none; color:rgba(var(--fg-rgb),.8); font-family:var(--font-body); font-size:.75rem; font-weight:500; letter-spacing:0; line-height:1; text-transform:none; cursor:pointer; transform:none; transition:color .18s var(--ease-out),border-color .18s var(--ease-out); }
+    .site-nav .btn-lang:hover { color:var(--text); border-color:var(--line-strong); background:transparent; transform:none; }
+    .site-nav .nav-cta { height:36px; min-height:36px; padding:0 1rem; display:inline-flex; align-items:center; justify-content:center; gap:0; flex:none; border:1px solid var(--text); border-radius:10px; background:var(--text); box-shadow:none; color:var(--btn-fg); font-family:var(--font-body); font-size:.8125rem; font-weight:600; letter-spacing:-.005em; line-height:1; text-decoration:none; white-space:nowrap; transform:none; transition:background .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out); }
+    .site-nav .nav-cta:hover { background:var(--accent); border-color:var(--accent); color:var(--on-accent); transform:none; box-shadow:0 8px 28px -6px rgba(var(--accent-rgb),.6); }
+
+    @media (max-width:960px) {
+      .site-nav { height:104px; padding:0 1rem; gap:0 .5rem; flex-wrap:wrap; align-content:center; }
+      .site-nav .nav-logo { min-height:52px; margin-right:auto; }
+      .site-nav .nav-right { display:contents; }
+      .site-nav .nav-links { order:1; flex:0 0 100%; justify-content:space-between; gap:0; margin:0 0 4px; padding:0; border:0; border-radius:0; background:none; border-top:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+      .site-nav .nav-links::-webkit-scrollbar { display:none; }
+      .site-nav .nav-link { min-height:44px; padding:0 .55rem; font-size:.8125rem; }
+      .site-nav .nav-link[aria-current="page"] { background:none; box-shadow:none; }
+      .site-nav .nav-stars { display:none; }
+      .site-nav .nav-cta { padding:0 .8rem; }
+    }
+    @media (max-width:420px) {
+      .site-nav .nav-logo-path { display:none; }
+      .site-nav .brand-lockup { width:30px; object-fit:cover; object-position:left center; }
+      .site-nav .nav-link { padding:0 .1rem; font-size:.71875rem; gap:.3rem; }
+    }
+    @media (max-width:360px) {
+      .site-nav { padding:0 .5rem; }
+      .site-nav .nav-link { min-width:0; padding:0 .05rem; font-size:.6875rem; }
+    }
+    /* inner-page entrance — label, title, copy and side board arrive in sequence */
+    @keyframes siteRise { from { opacity:0; translate:0 18px; filter:blur(6px); } }
+    @keyframes siteTitle { from { opacity:0; clip-path:inset(0 0 100% 0); translate:0 .35em; } to { clip-path:inset(-20% -5% -30% -5%); } }
+    .lead-label { animation:siteRise .8s var(--ease-out) .05s both; }
+    h1:not(:has(.l)) { animation:siteTitle 1.1s var(--ease-out) .12s both; }
+    p.hero-copy, .lede, .lead-copy, .trust-line { animation:siteRise .9s var(--ease-out) .3s both; }
+    .proof-board, .metrics { animation:siteRise .9s var(--ease-out) .42s both; }
+
+    /* stat boards — big grotesk numerals with a soft accent wash */
+    .proof-board, .metrics { position:relative; border-radius:16px!important; border-color:var(--line-hi)!important; background:linear-gradient(180deg,rgba(var(--fg-rgb),.04),rgba(var(--fg-rgb),.01))!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 30px 80px -40px rgba(var(--accent-rgb),.35); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .proof-value, .metric strong { font-family:var(--font-title)!important; font-style:normal!important; font-weight:500!important; font-size:2rem!important; letter-spacing:-.04em; color:var(--text)!important; }
+    .proof-status { font-size:.875rem!important; color:var(--emerald)!important; }
+
+    /* small mono labels — legible size, and no wide tracking on CJK */
+    .lead-label, .proof-label, .controls-note, .metric span, .type-label, .panel-kicker, .agent-picker-head, .mini-heading, .result-kicker, .card-type, .card-kicker, .receipt-label, .method-code-bar { font-size:.6875rem!important; }
+    html[lang^="zh"] :is(.lead-label, .proof-label, .controls-note, .metric span, .type-label, .panel-kicker, .agent-picker-head, .mini-heading, .result-kicker, .method-code-bar) { letter-spacing:.04em!important; }
+
+    /* sticky filter bars ride under the navigation */
+    .controls { position:sticky; top:64px; z-index:20; background:rgba(var(--bg-rgb),.78); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3); }
+    @media (max-width:960px) { .controls { top:104px; } }
+    @media (max-width:640px) { .controls { position:relative; top:auto; } }
+
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .lead-label, h1, p.hero-copy, .lede, .lead-copy, .trust-line, .proof-board, .metrics { animation:none!important; }
+    }
+
+    .shell { position:relative; z-index:1; width:min(1180px,calc(100% - 48px)); margin:0 auto; }
+
+    /* HERO */
+    .hero { padding:10rem 0 4rem; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr); gap:4.5rem; align-items:end; }
+    .lead-label { display:flex; align-items:center; gap:.875rem; margin-bottom:1.5rem; font-family:var(--font-mono); font-size:.625rem; font-weight:500; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+    .lead-label::before { content:''; width:1.75rem; height:1px; background:var(--accent); }
+    h1 { max-width:770px; font-family:var(--font-title); font-size:clamp(2.5rem,5vw,4.25rem); font-weight:500; line-height:1.06; letter-spacing:-.035em; color:var(--ink); text-wrap:balance; }
+    h1 em { font-family:var(--font-display); font-style:italic; font-weight:400; color:var(--accent); }
+    .lede { max-width:680px; margin-top:1.5rem; color:var(--muted); font-size:.9375rem; line-height:1.72; text-wrap:pretty; }
+    .metrics { display:grid; gap:1px; background:var(--line); border:1px solid var(--line-hi); border-radius:12px; overflow:hidden; }
+    .metric { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.25rem; background:var(--paper-raised); }
+    .metric strong { font-family:var(--font-display); font-style:italic; font-optical-sizing:auto; font-weight:400; font-size:1.625rem; line-height:1; color:var(--ink); }
+    .metric span { color:var(--dim); font-family:var(--font-mono); font-size:.5625rem; letter-spacing:.14em; text-transform:uppercase; line-height:1.5; text-align:right; }
+
+    /* CHOOSER */
+    .chooser { padding:1.75rem 2rem 2rem; border:1px solid var(--line-hi); border-radius:14px; background:var(--paper-raised); position:relative; }
+    .chooser-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1.25rem; margin-bottom:1.125rem; }
+    .chooser-head h2 { margin-bottom:.375rem; font-family:var(--font-title); font-size:1.5rem; font-weight:500; letter-spacing:-.02em; }
+    .chooser-head p { color:var(--muted); font-size:.8125rem; line-height:1.6; }
+    .kbd { flex:none; border:1px solid var(--line-hi); border-radius:5px; padding:.3rem .5rem; color:var(--dim); font-family:var(--font-mono); font-size:.5625rem; background:var(--paper); }
+    textarea { width:100%; min-height:104px; resize:vertical; border:1px solid var(--line-hi); border-radius:10px; padding:.9rem 1rem; background:var(--paper); color:var(--ink); outline:none; font-family:var(--font-mono); font-size:.75rem; line-height:1.7; transition:border-color .18s var(--ease-out),box-shadow .18s var(--ease-out); }
+    textarea::placeholder { color:var(--dim); }
+    textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .sample-row { margin:.875rem 0 1.125rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+    .chip { border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--muted); padding:.45rem .75rem; font-family:var(--font-body); font-size:.8125rem; font-weight:500; letter-spacing:-.005em; cursor:pointer; transition:all .18s var(--ease-out); }
+    .chip:hover { color:var(--accent); border-color:var(--accent); }
+    .actions { display:flex; align-items:center; gap:.625rem; }
+    .primary,.secondary { min-height:44px; border-radius:8px; padding:.65rem 1.15rem; border:1px solid transparent; font-size:.8125rem; font-weight:500; cursor:pointer; transition:all .2s var(--ease-out); }
+    .primary { background:var(--ink); color:var(--paper); border-color:var(--line-strong); }
+    .primary:hover { background:var(--accent); border-color:var(--accent); }
+    .secondary { background:transparent; border-color:var(--line-hi); color:var(--ink-soft); }
+    .secondary:hover { color:var(--ink); border-color:var(--line-strong); }
+
+    /* RESULT */
+    .result { margin-top:1.25rem; border:1px solid var(--line-hi); border-radius:14px; background:var(--paper-raised); overflow:hidden; display:none; }
+    .result.visible { display:block; animation:reveal .3s var(--ease-out); }
+    @keyframes reveal { from { opacity:0; transform:translateY(6px); } }
+    .result-main { padding:1.75rem 2rem; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr); gap:2rem; }
+    .result-kicker { color:var(--accent); font-family:var(--font-mono); font-size:.5625rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+    .result h3 { margin:.5rem 0 .375rem; font-family:var(--font-title); font-size:1.625rem; font-weight:500; letter-spacing:-.02em; }
+    .result-question { color:var(--ink-soft); font-size:.875rem; font-weight:500; line-height:1.6; }
+    .result-summary { margin-top:.875rem; color:var(--muted); font-size:.8125rem; line-height:1.7; }
+    .proof-link { display:inline-flex; align-items:center; margin-top:1.125rem; padding:.5rem .75rem; border:1px solid rgba(var(--emerald-rgb),.35); border-radius:999px; background:rgba(var(--emerald-rgb),.06); color:var(--emerald); text-decoration:none; font-family:var(--font-mono); font-size:.5625rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; transition:all .18s var(--ease-out); }
+    .proof-link:hover { border-color:var(--emerald); background:rgba(var(--emerald-rgb),.1); }
+    .boundary { display:grid; gap:1rem; align-content:start; }
+    .boundary-item small { display:block; margin-bottom:.375rem; color:var(--emerald); font-family:var(--font-mono); font-size:.5625rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+    .boundary-item.avoid small { color:var(--rose); }
+    .boundary-item p { color:var(--muted); font-size:.8125rem; line-height:1.65; }
+    .result-grid { display:grid; grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr); border-top:1px solid var(--line); }
+    .checklist,.prompt-box { padding:1.5rem 2rem; }
+    .checklist { border-right:1px solid var(--line); }
+    .mini-heading { margin-bottom:.875rem; color:var(--dim); font-family:var(--font-mono); font-size:.5625rem; font-weight:500; letter-spacing:.16em; text-transform:uppercase; }
+    .checklist ul { list-style:none; display:grid; gap:.55rem; }
+    .checklist li { color:var(--muted); font-size:.75rem; line-height:1.55; display:flex; gap:.5rem; }
+    .checklist li::before { content:'✓'; color:var(--emerald); flex:0 0 auto; }
+    .presentation { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.125rem; }
+    .tag { padding:.35rem .6rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-family:var(--font-mono); font-size:.5625rem; letter-spacing:.06em; }
+    .prompt-bar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.75rem; }
+    .copy { border:0; background:none; color:var(--accent); padding:0; font-family:var(--font-mono); font-size:.5625rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+    .copy:hover { color:var(--ink); }
+    .prompt-text { color:var(--ink-soft); font-family:var(--font-mono); font-size:.6875rem; line-height:1.75; white-space:pre-wrap; }
+    .alternatives { padding:.9rem 2rem; border-top:1px solid var(--line); color:var(--dim); font-size:.75rem; }
+    .alternatives button { margin-left:.5rem; padding:0; border:0; background:none; color:var(--muted); cursor:pointer; font-size:.75rem; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-hi); }
+    .alternatives button:hover { color:var(--accent); text-decoration-color:var(--accent); }
+
+    /* LIBRARY */
+    .library { padding:5rem 0 6rem; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:1.75rem; margin-bottom:1.75rem; }
+    .section-head h2 { margin-top:.5rem; font-family:var(--font-title); font-size:clamp(1.75rem,3vw,2.5rem); font-weight:500; letter-spacing:-.035em; }
+    .section-head p { max-width:440px; color:var(--muted); font-size:.8125rem; line-height:1.7; }
+    .filters { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.25rem; }
+    .filter { border:1px solid var(--line-hi); border-radius:999px; background:transparent; color:var(--muted); padding:.5rem .85rem; font-family:var(--font-body); font-size:.8125rem; font-weight:500; letter-spacing:-.005em; text-transform:none;  cursor:pointer; transition:all .18s var(--ease-out); }
+    .filter:hover { color:var(--ink); border-color:var(--line-strong); }
+    .filter.active { color:var(--paper); background:var(--ink); border-color:var(--line-strong); }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card { min-width:0; min-height:206px; padding:1.375rem 1.5rem; text-align:left; border:1px solid var(--line-hi); border-radius:12px; background:var(--paper-raised); cursor:pointer; transition:transform .22s var(--ease-out),border-color .22s var(--ease-out),box-shadow .22s var(--ease-out); position:relative; font-family:inherit; }
+    .card:hover,.card:focus-visible { transform:translateY(-3px); border-color:var(--line-strong); box-shadow:0 14px 36px rgba(var(--shadow-rgb),calc(.1 * var(--shadow-k))); outline:none; }
+    .card-type { color:var(--type-color,var(--accent)); font-family:var(--font-mono); font-size:.5625rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+    .card h3 { margin:.875rem 0 .5rem; font-family:var(--font-title); font-size:1.125rem; font-weight:500; letter-spacing:-.015em; color:var(--ink); }
+    .card-question { color:var(--ink-soft); font-size:.75rem; line-height:1.6; }
+    .card-summary { margin:.75rem 0 0; color:var(--dim); font-size:.6875rem; line-height:1.6; }
+    .card-foot { position:absolute; left:1.5rem; right:1.5rem; bottom:1.125rem; display:flex; justify-content:space-between; gap:.75rem; color:var(--dim); font-family:var(--font-mono); font-size:.5625rem; letter-spacing:.06em; }
+    .card { padding-bottom:2.75rem; }
+
+    footer { border-top:1px solid var(--line); padding:1.75rem 0 2.5rem; color:var(--dim); font-family:var(--font-mono); font-size:.625rem; letter-spacing:.04em; }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--text, var(--ink)); }
+    footer .shell { display:flex; justify-content:space-between; gap:1rem; }
+
+    /* ENTRANCE */
+    @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+    .hero, .chooser, .library { animation:rise .7s var(--ease-out) both; }
+    .chooser { animation-delay:.08s; }
+    .library { animation-delay:.16s; }
+
+    @media(max-width:900px) {
+      .hero { grid-template-columns:1fr; gap:2.25rem; padding-top:8.5rem; }
+      .metrics { grid-template-columns:repeat(3,1fr); }
+      .metric { display:grid; gap:.4rem; }
+      .metric span { text-align:left; }
+      .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .result-main,.result-grid { grid-template-columns:1fr; }
+      .checklist { border-right:0; border-bottom:1px solid var(--line); }
+    }
+    @media(max-width:620px) {
+      .shell { width:min(100% - 28px,1180px); }
+      .hero { padding:7.5rem 0 2.5rem; }
+      h1 { font-size:2.2rem; }
+      .lede { font-size:.875rem; }
+      .metrics { grid-template-columns:1fr; }
+      .metric { display:flex; }
+      .metric span { text-align:right; }
+      .chooser { padding:1.25rem; }
+      .chooser-head .kbd { display:none; }
+      .sample-row { flex-wrap:nowrap; overflow:auto; padding-bottom:4px; }
+      .chip { white-space:nowrap; }
+      .result-main { padding:1.25rem; }
+      .checklist,.prompt-box { padding:1.125rem 1.25rem; }
+      .cards { grid-template-columns:1fr; }
+      .section-head { align-items:flex-start; flex-direction:column; }
+      .library { padding:3.5rem 0 4.5rem; }
+      footer .shell { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .hero, .chooser, .library, .result.visible { animation:none; }
+    }
+
+    /* ══ Guide polish — the chooser is a prompt console ══ */
+    .hero { padding-bottom:4.5rem; }
+    .chooser { padding:2rem 2.25rem 2.25rem; border:1px solid transparent; border-radius:22px;
+      background:linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, rgba(var(--accent-rgb),.55), rgba(var(--fg-rgb),.08) 40%, rgba(var(--signal-rgb),.4)) border-box;
+      box-shadow:0 50px 120px -50px rgba(var(--accent-rgb),.45); }
+    .chooser-head h2 { font-size:1.75rem; letter-spacing:-.03em; }
+    .kbd { background:rgba(var(--fg-rgb),.05); border-radius:7px; font-size:.625rem; }
+    textarea { min-height:132px; padding:1.1rem 1.2rem; border-radius:14px; background:rgba(var(--shadow-rgb),calc(.35 * var(--shadow-k))); font-family:var(--font-body); font-size:1rem; line-height:1.6; }
+    textarea:focus { border-color:rgba(var(--accent-rgb),.7); box-shadow:0 0 0 4px rgba(var(--accent-rgb),.12), 0 0 40px -10px rgba(var(--accent-rgb),.5); }
+    .chip { background:rgba(var(--fg-rgb),.03); }
+    .chip:hover { background:var(--accent-soft); }
+    .primary { min-height:48px; padding:.7rem 1.4rem; border-radius:12px; background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; box-shadow:0 10px 30px -10px rgba(var(--accent-rgb),.7); }
+    .primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); transform:translateY(-1px); }
+    .secondary { min-height:48px; border-radius:12px; }
+    .result { border-radius:18px; border-color:rgba(var(--accent-rgb),.35); box-shadow:0 30px 80px -40px rgba(var(--accent-rgb),.4); }
+    .result h3 { font-size:2rem; letter-spacing:-.03em; }
+    .prompt-box { background:rgba(var(--shadow-rgb),calc(.3 * var(--shadow-k))); }
+    .cards { gap:16px; }
+    .card { border-radius:18px; background:radial-gradient(ellipse 90% 70% at 0% 0%, color-mix(in srgb,var(--type-color) 12%,transparent), transparent 70%), var(--surface); }
+    .card::before { content:''; position:absolute; top:0; left:1.5rem; right:1.5rem; height:1px; background:linear-gradient(90deg, var(--type-color), transparent); box-shadow:0 0 14px var(--type-color); }
+    .card:hover,.card:focus-visible { border-color:color-mix(in srgb,var(--type-color) 55%,transparent); box-shadow:0 30px 80px -40px color-mix(in srgb,var(--type-color) 60%,transparent); }
+    .card h3 { font-size:1.25rem; letter-spacing:-.02em; }
+    .card-question { color:var(--text-2); font-size:.8125rem; }
+    .section-head h2 { font-size:clamp(2rem,4vw,3.25rem); }
+    .filter.active { color:var(--btn-fg); }
+</style>
+<style>.supported-diagrams[data-astro-cid-z76dkiw5]{color:var(--text-2);margin:16px 0 24px;font-size:14px;line-height:1.8}
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer theme,utilities;
+.recipe-reference[data-astro-cid-vlucj6q7]{margin:72px 0;scroll-margin-top:100px}.recipe-index[data-astro-cid-vlucj6q7]{flex-wrap:wrap;gap:8px 18px;margin:24px 0;font-size:13px;display:flex}.recipe-index[data-astro-cid-vlucj6q7] a[data-astro-cid-vlucj6q7],.recipe-reference-links[data-astro-cid-vlucj6q7] a[data-astro-cid-vlucj6q7]{color:var(--hue-blue);text-decoration:none}.recipe-reference-grid[data-astro-cid-vlucj6q7]{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;display:grid}.recipe-entry[data-astro-cid-vlucj6q7]{border:1px solid var(--line);border-radius:16px;min-width:0;padding:26px;scroll-margin-top:100px}.recipe-mode[data-astro-cid-vlucj6q7]{letter-spacing:.08em;text-transform:uppercase;opacity:.65;font-size:11px}h3[data-astro-cid-vlucj6q7]{margin:10px 0;font-size:22px}h3[data-astro-cid-vlucj6q7] a[data-astro-cid-vlucj6q7]{color:inherit;text-decoration:none}p[data-astro-cid-vlucj6q7],dd[data-astro-cid-vlucj6q7],li[data-astro-cid-vlucj6q7]{font-size:14px;line-height:1.65}p[data-astro-cid-vlucj6q7]{opacity:.8}.recipe-question[data-astro-cid-vlucj6q7],.section-head[data-astro-cid-vlucj6q7]>p[data-astro-cid-vlucj6q7]{opacity:1}dt[data-astro-cid-vlucj6q7],h4[data-astro-cid-vlucj6q7]{margin:18px 0 6px;font-size:12px;font-weight:700}dd[data-astro-cid-vlucj6q7]{opacity:.75;margin:0}ul[data-astro-cid-vlucj6q7]{padding-left:20px}.recipe-reference-prompt[data-astro-cid-vlucj6q7]{overflow-wrap:anywhere;background:#788ca012;border-radius:8px;padding:16px}.recipe-reference-links[data-astro-cid-vlucj6q7]{flex-wrap:wrap;gap:12px;margin-top:18px;font-size:12px;display:flex}@media (width<=760px){.recipe-reference-grid[data-astro-cid-vlucj6q7]{grid-template-columns:1fr}.recipe-entry[data-astro-cid-vlucj6q7]{padding:20px}}
+</style></head>
+<body>
+
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+  <a class="nav-logo" href="zh" aria-label="Archify home">
+    <img class="nav-logo-text brand-lockup" src="assets/archify-lockup-light.svg" alt="Archify" width="117" height="32">
+    <span class="nav-logo-path" data-en="/ guide" data-zh="/ 场景指南">/ 场景指南</span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+    <a class="nav-link" href="zh/guide" aria-current="page" data-i18n="navGuide">场景指南</a><a class="nav-link" href="zh/gallery" data-i18n="navProof">验证作品集</a><a class="nav-link" href="zh/start" data-i18n="navStart">开始使用</a><a class="nav-link" href="zh/community" data-i18n="navCommunity">社区包</a><a class="nav-link" href="zh/contributors" data-en="Contributors" data-zh="贡献者">贡献者</a>
+    <a class="nav-link" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">GitHub<span class="nav-stars" data-gh-stars="" hidden=""></span></a>
+    </div>
+    <button class="btn-theme" type="button" data-theme-toggle="" aria-label="Switch to dark theme">
+      <svg class="theme-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+      <svg class="theme-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+    </button>
+    <a class="btn-lang" id="language" href="guide" data-language-switch="" aria-label="Switch to English" hreflang="en">EN</a>
+    <a class="btn btn-primary nav-cta" href="zh/start" data-i18n="navInstall">安装</a>
+  </div>
+</nav>
+
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="lead-label" data-i18n="eyebrow">先问题，后图表</div>
+        <h1 data-i18n-html="headline">先选对问题，<br>再得到<em>对的图。</em></h1>
+        <p class="lede" data-i18n="lede">描述受众真正需要理解的内容。Archify 会推荐一个有边界的视觉配方，同时给出证据清单、禁用条件和可复制提示词。</p>
+      </div>
+      <p class="supported-diagrams" data-en="Ten supported diagram types: Architecture, Workflow, Sequence, Dataflow, Lifecycle, ERD, Class, Tree, Timeline, and Waterfall. The recipes below are selected starting points." data-zh="支持十类图：架构图、工作流、时序图、数据流、生命周期、实体关系图、类图、树图、时间线和瀑布图。下方配方是精选入门示例。" data-astro-cid-z76dkiw5="">支持十类图：架构图、工作流、时序图、数据流、生命周期、实体关系图、类图、树图、时间线和瀑布图。下方配方是精选入门示例。</p>
+      <div class="metrics" aria-label="Guide metrics">
+        <div class="metric"><strong>17</strong><span data-i18n-html="metricRecipes">个真实场景<br>配方</span></div>
+        <div class="metric"><strong>10</strong><span data-i18n-html="metricModes">种图表模式<br>有入门配方</span></div>
+        <div class="metric"><strong>0</strong><span data-i18n-html="metricRuntime">个运行时<br>依赖</span></div>
+      </div>
+    </section>
+
+    <section class="chooser" aria-labelledby="chooser-title">
+      <div class="chooser-head">
+        <div><h2 id="chooser-title" data-i18n="chooserTitle">这张图必须解释什么？</h2><p data-i18n="chooserBody">写清场景，不要只写图表类型。系统事实越具体，推荐越可靠。</p></div>
+        <span class="kbd">⌘ / Ctrl + Enter</span>
+      </div>
+      <textarea id="scenario" data-i18n-placeholder="placeholder" placeholder="例如：展示带 JWT 鉴权、Redis 缓存未命中、数据库回退和异步追踪的 API 请求。"></textarea>
+      <div class="sample-row" id="samples"></div>
+      <div class="actions">
+        <button class="primary" id="recommend" type="button" data-i18n="recommend">推荐配方 →</button>
+        <button class="secondary" id="clear" type="button" data-i18n="clear">清空</button>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="section-head">
+        <div><div class="lead-label" data-i18n="libraryEyebrow">配方库</div><h2 data-i18n="libraryTitle">17 个小而专的起点。</h2></div>
+        <p data-i18n="libraryBody">每个配方只回答一个技术问题。清晰的边界让图更易读、可评审，也不会掩盖证据缺口。</p>
+      </div>
+      <div class="filters" id="filters" aria-label="Filter recipes"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section class="recipe-reference" id="recipe-reference" aria-labelledby="recipe-reference-title" data-astro-cid-vlucj6q7="">
+  <div class="section-head" data-astro-cid-vlucj6q7="">
+    <div data-astro-cid-vlucj6q7=""><div class="lead-label" data-en="Read the complete recipes" data-zh="阅读完整配方" data-astro-cid-vlucj6q7="">阅读完整配方</div><h2 id="recipe-reference-title" data-en="One question. A clear evidence boundary." data-zh="一个问题，一份明确的证据边界。" data-astro-cid-vlucj6q7="">一个问题，一份明确的证据边界。</h2></div>
+    <p data-en="These recipes come directly from this build's CLI source. Follow the source and proof links to inspect what each recommendation means." data-zh="这些配方直接来自当前构建的 CLI 源码。通过源码和成品链接，可以检查每条推荐的具体含义。" data-astro-cid-vlucj6q7="">这些配方直接来自当前构建的 CLI 源码。通过源码和成品链接，可以检查每条推荐的具体含义。</p>
+  </div>
+  <nav class="recipe-index" aria-label="Recipe reference" data-astro-cid-vlucj6q7="">
+    <a href="zh/guide#recipe-system-overview" data-en="System overview" data-zh="系统总览" data-astro-cid-vlucj6q7="">系统总览</a><a href="zh/guide#recipe-deployment-ownership" data-en="Deployment ownership" data-zh="部署与归属" data-astro-cid-vlucj6q7="">部署与归属</a><a href="zh/guide#recipe-agent-tool-call" data-en="Agent tool-call loop" data-zh="智能体工具调用" data-astro-cid-vlucj6q7="">智能体工具调用</a><a href="zh/guide#recipe-delivery-workflow" data-en="Delivery workflow" data-zh="研发交付流程" data-astro-cid-vlucj6q7="">研发交付流程</a><a href="zh/guide#recipe-incident-runbook" data-en="Incident runbook" data-zh="事故处置 Runbook" data-astro-cid-vlucj6q7="">事故处置 Runbook</a><a href="zh/guide#recipe-api-request" data-en="API request chain" data-zh="API 请求链" data-astro-cid-vlucj6q7="">API 请求链</a><a href="zh/guide#recipe-async-roundtrip" data-en="Async roundtrip" data-zh="异步往返链路" data-astro-cid-vlucj6q7="">异步往返链路</a><a href="zh/guide#recipe-data-lineage" data-en="Data lineage" data-zh="数据血缘" data-astro-cid-vlucj6q7="">数据血缘</a><a href="zh/guide#recipe-event-stream" data-en="Event-stream topology" data-zh="事件流拓扑" data-astro-cid-vlucj6q7="">事件流拓扑</a><a href="zh/guide#recipe-object-lifecycle" data-en="Object lifecycle" data-zh="对象生命周期" data-astro-cid-vlucj6q7="">对象生命周期</a><a href="zh/guide#recipe-deployment-lifecycle" data-en="Deployment lifecycle" data-zh="部署生命周期" data-astro-cid-vlucj6q7="">部署生命周期</a><a href="zh/guide#recipe-database-schema" data-en="Database schema" data-zh="数据库表结构" data-astro-cid-vlucj6q7="">数据库表结构</a><a href="zh/guide#recipe-payment-modules" data-en="Payment module types" data-zh="支付模块类型" data-astro-cid-vlucj6q7="">支付模块类型</a><a href="zh/guide#recipe-platform-hierarchy" data-en="Payment platform hierarchy" data-zh="支付平台层级" data-astro-cid-vlucj6q7="">支付平台层级</a><a href="zh/guide#recipe-incident-timeline" data-en="Payment incident timeline" data-zh="支付事故时间线" data-astro-cid-vlucj6q7="">支付事故时间线</a><a href="zh/guide#recipe-checkout-timings" data-en="Checkout request execution" data-zh="结账请求执行" data-astro-cid-vlucj6q7="">结账请求执行</a><a href="zh/guide#recipe-layout-repair" data-en="Layout repair" data-zh="布局修复" data-astro-cid-vlucj6q7="">布局修复</a>
+  </nav>
+  <div class="recipe-reference-grid" data-astro-cid-vlucj6q7="">
+    <article class="recipe-entry" id="recipe-system-overview" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">architecture · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-system-overview" data-en="System overview" data-zh="系统总览" data-astro-cid-vlucj6q7="">系统总览</a></h3>
+      <p class="recipe-question" data-en="What exists, who owns it, and how is it connected?" data-zh="系统里有什么、归谁负责、彼此如何连接？" data-astro-cid-vlucj6q7="">系统里有什么、归谁负责、彼此如何连接？</p>
+      <p data-en="A bounded map of core components, external dependencies, primary paths, and trust boundaries." data-zh="用一张有边界的图展示核心组件、外部依赖、主路径和信任边界。" data-astro-cid-vlucj6q7="">用一张有边界的图展示核心组件、外部依赖、主路径和信任边界。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Onboarding, design reviews, repository orientation, or explaining a service landscape." data-zh="适合新人上手、方案评审、仓库梳理和服务全景说明。" data-astro-cid-vlucj6q7="">适合新人上手、方案评审、仓库梳理和服务全景说明。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The audience needs exact call order, state transitions, or row-level data lineage." data-zh="如果重点是精确调用顺序、状态流转或字段级血缘，请换其他配方。" data-astro-cid-vlucj6q7="">如果重点是精确调用顺序、状态流转或字段级血缘，请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="8–12 core components" data-zh="8–12 个核心组件" data-astro-cid-vlucj6q7="">8–12 个核心组件</li><li data-en="one primary path" data-zh="一条主路径" data-astro-cid-vlucj6q7="">一条主路径</li><li data-en="external dependencies" data-zh="外部依赖" data-astro-cid-vlucj6q7="">外部依赖</li><li data-en="trust boundaries" data-zh="归属或信任边界" data-astro-cid-vlucj6q7="">归属或信任边界</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Analyze this repository, then use Archify to create a high-level architecture diagram. Show 8–12 core runtime components, one primary request or data path, external dependencies, ownership or trust boundaries, and put supporting detail in cards instead of adding more edges." data-zh="分析这个仓库，然后用 Archify 生成高层系统架构图。展示 8–12 个核心运行时组件、一条主要请求或数据路径、外部依赖、归属或信任边界；支持性细节放进卡片，不要继续堆连线。" data-astro-cid-vlucj6q7="">分析这个仓库，然后用 Archify 生成高层系统架构图。展示 8–12 个核心运行时组件、一条主要请求或数据路径、外部依赖、归属或信任边界；支持性细节放进卡片，不要继续堆连线。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-web-app" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=architecture" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-deployment-ownership" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">architecture · blueprint</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-deployment-ownership" data-en="Deployment ownership" data-zh="部署与归属" data-astro-cid-vlucj6q7="">部署与归属</a></h3>
+      <p class="recipe-question" data-en="Where does each workload run, and what crosses a boundary?" data-zh="每个工作负载运行在哪里，哪些连接跨越了边界？" data-astro-cid-vlucj6q7="">每个工作负载运行在哪里，哪些连接跨越了边界？</p>
+      <p data-en="A deployment-focused map of regions, networks, clusters, workloads, stores, and cross-boundary mechanisms." data-zh="围绕 Region、网络、集群、工作负载、存储和跨边界机制组织部署图。" data-astro-cid-vlucj6q7="">围绕 Region、网络、集群、工作负载、存储和跨边界机制组织部署图。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Cloud reviews, production readiness, multi-region planning, or infrastructure ownership handoffs." data-zh="适合云上评审、生产就绪、多区域规划和基础设施交接。" data-astro-cid-vlucj6q7="">适合云上评审、生产就绪、多区域规划和基础设施交接。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="Deployment facts are unknown or the real question is application behavior rather than placement." data-zh="部署事实不清楚，或真正问题是应用行为而不是资源位置时不要使用。" data-astro-cid-vlucj6q7="">部署事实不清楚，或真正问题是应用行为而不是资源位置时不要使用。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="regions and networks" data-zh="区域与网络" data-astro-cid-vlucj6q7="">区域与网络</li><li data-en="workload ownership" data-zh="工作负载归属" data-astro-cid-vlucj6q7="">工作负载归属</li><li data-en="stateful services" data-zh="有状态服务" data-astro-cid-vlucj6q7="">有状态服务</li><li data-en="named boundary crossings" data-zh="明确的跨边界机制" data-astro-cid-vlucj6q7="">明确的跨边界机制</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify to draw the production deployment topology. Group resources by region, network, cluster, and owner; show workloads and stateful services; label every cross-boundary mechanism. Do not invent deployment facts—mark unknown areas explicitly. If the user wants a fail-closed deployment review, ask before setting meta.engineering_profile to deployment-ownership; otherwise leave the engineering profile unset." data-zh="用 Archify 绘制生产部署拓扑。按区域、网络、集群和负责人分组，展示工作负载与有状态服务，并标注每一种跨边界机制。不要编造部署事实，不确定的区域要明确标出。如果用户需要失败即阻断的部署评审，先征得确认，再把 meta.engineering_profile 设为 deployment-ownership；否则不要启用工程画像。" data-astro-cid-vlucj6q7="">用 Archify 绘制生产部署拓扑。按区域、网络、集群和负责人分组，展示工作负载与有状态服务，并标注每一种跨边界机制。不要编造部署事实，不确定的区域要明确标出。如果用户需要失败即阻断的部署评审，先征得确认，再把 meta.engineering_profile 设为 deployment-ownership；否则不要启用工程画像。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-deployment-ownership" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=architecture" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-agent-tool-call" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">workflow · signal-flow</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-agent-tool-call" data-en="Agent tool-call loop" data-zh="智能体工具调用" data-astro-cid-vlucj6q7="">智能体工具调用</a></h3>
+      <p class="recipe-question" data-en="How does an agent plan, get permission, act, recover, and report?" data-zh="智能体如何规划、获批、执行、恢复并汇报？" data-astro-cid-vlucj6q7="">智能体如何规划、获批、执行、恢复并汇报？</p>
+      <p data-en="A lane-based agent loop with policy gates, tool execution, exception recovery, evidence, and final response." data-zh="用泳道表达策略门、工具执行、异常恢复、证据和最终回复。" data-astro-cid-vlucj6q7="">用泳道表达策略门、工具执行、异常恢复、证据和最终回复。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Explaining agent runtimes, MCP/tool orchestration, approvals, retries, or observability." data-zh="适合解释 Agent Runtime、MCP/工具编排、审批、重试和可观测性。" data-astro-cid-vlucj6q7="">适合解释 Agent Runtime、MCP/工具编排、审批、重试和可观测性。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The goal is only to show static agent components or exact API message timing." data-zh="如果只想看静态组件，或重点是精确 API 消息时序，请换其他配方。" data-astro-cid-vlucj6q7="">如果只想看静态组件，或重点是精确 API 消息时序，请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="request and planning" data-zh="请求与规划" data-astro-cid-vlucj6q7="">请求与规划</li><li data-en="policy or approval gate" data-zh="策略或审批门" data-astro-cid-vlucj6q7="">策略或审批门</li><li data-en="tool execution" data-zh="工具执行" data-astro-cid-vlucj6q7="">工具执行</li><li data-en="exception and evidence paths" data-zh="异常与证据路径" data-astro-cid-vlucj6q7="">异常与证据路径</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify workflow mode to explain this agent tool-call loop. Separate user surface, agent runtime, policy boundary, exception handling, tool execution, and observability into lanes. Make the successful path primary and show approval, retry, blocked, and evidence paths explicitly." data-zh="用 Archify 工作流模式解释这段智能体工具调用。把用户界面、Agent Runtime、策略边界、异常处理、工具执行和可观测性分成泳道；突出成功主路径，并明确展示审批、重试、阻塞和证据路径。" data-astro-cid-vlucj6q7="">用 Archify 工作流模式解释这段智能体工具调用。把用户界面、Agent Runtime、策略边界、异常处理、工具执行和可观测性分成泳道；突出成功主路径，并明确展示审批、重试、阻塞和证据路径。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-agent-tool-call" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=workflow" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-delivery-workflow" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">workflow · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-delivery-workflow" data-en="Delivery workflow" data-zh="研发交付流程" data-astro-cid-vlucj6q7="">研发交付流程</a></h3>
+      <p class="recipe-question" data-en="How does a change move safely from commit to production?" data-zh="一次变更如何安全地从提交走到生产？" data-astro-cid-vlucj6q7="">一次变更如何安全地从提交走到生产？</p>
+      <p data-en="A delivery flow with build, checks, environments, approvals, smoke tests, rollback, and ownership lanes." data-zh="展示构建、检查、环境、审批、冒烟、回滚和负责人泳道。" data-astro-cid-vlucj6q7="">展示构建、检查、环境、审批、冒烟、回滚和负责人泳道。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="CI/CD design, release reviews, deployment governance, or onboarding developers to delivery." data-zh="适合 CI/CD 设计、发布评审、部署治理和研发新人上手。" data-astro-cid-vlucj6q7="">适合 CI/CD 设计、发布评审、部署治理和研发新人上手。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is where infrastructure runs or what states a deployment object can occupy." data-zh="如果重点是基础设施位置或部署对象的状态集合，请换架构图或生命周期图。" data-astro-cid-vlucj6q7="">如果重点是基础设施位置或部署对象的状态集合，请换架构图或生命周期图。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="trigger and build" data-zh="触发与构建" data-astro-cid-vlucj6q7="">触发与构建</li><li data-en="blocking checks" data-zh="阻断检查" data-astro-cid-vlucj6q7="">阻断检查</li><li data-en="approval and environments" data-zh="审批与环境" data-astro-cid-vlucj6q7="">审批与环境</li><li data-en="rollback and verification" data-zh="回滚与验证" data-astro-cid-vlucj6q7="">回滚与验证</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify workflow mode to draw this delivery process from commit to production. Separate developer, CI, approval, environment, and exception lanes; mark blocking checks, smoke tests, ownership, and the rollback path. Keep one unmistakable happy path." data-zh="用 Archify 工作流模式绘制从代码提交到生产发布的流程。拆分开发者、CI、审批、环境和异常泳道；标出阻断检查、冒烟测试、负责人和回滚路径，并保留一条一眼可见的成功主路径。" data-astro-cid-vlucj6q7="">用 Archify 工作流模式绘制从代码提交到生产发布的流程。拆分开发者、CI、审批、环境和异常泳道；标出阻断检查、冒烟测试、负责人和回滚路径，并保留一条一眼可见的成功主路径。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-delivery-workflow" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=workflow" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-incident-runbook" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">workflow · signal-flow</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-incident-runbook" data-en="Incident runbook" data-zh="事故处置 Runbook" data-astro-cid-vlucj6q7="">事故处置 Runbook</a></h3>
+      <p class="recipe-question" data-en="How do responders detect, triage, mitigate, verify, and escalate?" data-zh="响应者如何发现、分诊、缓解、验证并升级？" data-astro-cid-vlucj6q7="">响应者如何发现、分诊、缓解、验证并升级？</p>
+      <p data-en="An operational workflow that separates signals, responders, mitigation, communications, and recovery proof." data-zh="把信号、响应者、缓解动作、沟通和恢复证据拆成可执行流程。" data-astro-cid-vlucj6q7="">把信号、响应者、缓解动作、沟通和恢复证据拆成可执行流程。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Incident playbooks, on-call handoffs, reliability reviews, and tabletop exercises." data-zh="适合故障预案、On-call 交接、稳定性评审和桌面演练。" data-astro-cid-vlucj6q7="">适合故障预案、On-call 交接、稳定性评审和桌面演练。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The audience needs live metrics or a post-incident component topology instead of response actions." data-zh="如果受众需要实时指标仪表盘或事故后的组件拓扑，而不是响应动作，请换其他视图。" data-astro-cid-vlucj6q7="">如果受众需要实时指标仪表盘或事故后的组件拓扑，而不是响应动作，请换其他视图。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="detection signal" data-zh="发现信号" data-astro-cid-vlucj6q7="">发现信号</li><li data-en="triage owner" data-zh="分诊负责人" data-astro-cid-vlucj6q7="">分诊负责人</li><li data-en="mitigation and rollback" data-zh="缓解与回滚" data-astro-cid-vlucj6q7="">缓解与回滚</li><li data-en="verification and communication" data-zh="恢复验证与沟通" data-astro-cid-vlucj6q7="">恢复验证与沟通</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify workflow mode to turn this incident runbook into responder lanes. Show detection, triage, mitigation, escalation, communication, rollback, and recovery verification. Separate decision gates from actions and make missing ownership visible." data-zh="用 Archify 工作流模式把事故处置预案画成响应者泳道。展示发现、分诊、缓解、升级、沟通、回滚和恢复验证；把决策门与操作分开，并让缺失的负责人清晰可见。" data-astro-cid-vlucj6q7="">用 Archify 工作流模式把事故处置预案画成响应者泳道。展示发现、分诊、缓解、升级、沟通、回滚和恢复验证；把决策门与操作分开，并让缺失的负责人清晰可见。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-incident-runbook" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=workflow" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-api-request" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">sequence · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-api-request" data-en="API request chain" data-zh="API 请求链" data-astro-cid-vlucj6q7="">API 请求链</a></h3>
+      <p class="recipe-question" data-en="Who calls whom, in what order, and what returns?" data-zh="谁调用谁、顺序如何、最终返回什么？" data-astro-cid-vlucj6q7="">谁调用谁、顺序如何、最终返回什么？</p>
+      <p data-en="A time-ordered request path with authentication, cache fallback, persistence, return traffic, and async trace." data-zh="按时间展示鉴权、缓存回退、持久化、返回流量和异步追踪。" data-astro-cid-vlucj6q7="">按时间展示鉴权、缓存回退、持久化、返回流量和异步追踪。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="API documentation, debugging request latency, auth reviews, or explaining cache fallback." data-zh="适合 API 文档、请求耗时排查、鉴权评审和缓存回退说明。" data-astro-cid-vlucj6q7="">适合 API 文档、请求耗时排查、鉴权评审和缓存回退说明。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="Order is unimportant and the audience only needs the stable service topology." data-zh="如果顺序不重要，受众只需要稳定的服务拓扑，请用架构图。" data-astro-cid-vlucj6q7="">如果顺序不重要，受众只需要稳定的服务拓扑，请用架构图。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="callers and callees" data-zh="调用方与被调用方" data-astro-cid-vlucj6q7="">调用方与被调用方</li><li data-en="request and return messages" data-zh="请求与返回消息" data-astro-cid-vlucj6q7="">请求与返回消息</li><li data-en="fallback or error path" data-zh="回退或错误路径" data-astro-cid-vlucj6q7="">回退或错误路径</li><li data-en="async side effects" data-zh="异步副作用" data-astro-cid-vlucj6q7="">异步副作用</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify sequence mode to show this request from caller to final response. Include authentication, cache hit or miss, persistence fallback, return messages, and asynchronous trace or event emission. Keep message labels short and order unambiguous." data-zh="用 Archify 时序模式展示从调用方到最终响应的完整请求。包含鉴权、缓存命中或未命中、持久化回退、返回消息，以及异步 Trace 或事件上报；消息标签保持简短，顺序必须明确。" data-astro-cid-vlucj6q7="">用 Archify 时序模式展示从调用方到最终响应的完整请求。包含鉴权、缓存命中或未命中、持久化回退、返回消息，以及异步 Trace 或事件上报；消息标签保持简短，顺序必须明确。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-cache-miss" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=sequence" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-async-roundtrip" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">sequence · signal-flow</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-async-roundtrip" data-en="Async roundtrip" data-zh="异步往返链路" data-astro-cid-vlucj6q7="">异步往返链路</a></h3>
+      <p class="recipe-question" data-en="What happens after the initial request returns?" data-zh="初始请求返回之后，后台还会发生什么？" data-astro-cid-vlucj6q7="">初始请求返回之后，后台还会发生什么？</p>
+      <p data-en="A sequence view of enqueue, acknowledgement, background work, callbacks, retries, timeout, and final consistency." data-zh="按时间展示入队、确认、后台处理、回调、重试、超时和最终一致。" data-astro-cid-vlucj6q7="">按时间展示入队、确认、后台处理、回调、重试、超时和最终一致。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Webhooks, jobs, queues, payment callbacks, eventual consistency, or async API contracts." data-zh="适合 Webhook、后台任务、队列、支付回调、最终一致和异步 API 契约。" data-astro-cid-vlucj6q7="">适合 Webhook、后台任务、队列、支付回调、最终一致和异步 API 契约。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The primary question is topic topology and consumer ownership rather than time order." data-zh="如果重点是 Topic 拓扑和消费者归属，而不是时间顺序，请用事件数据流配方。" data-astro-cid-vlucj6q7="">如果重点是 Topic 拓扑和消费者归属，而不是时间顺序，请用事件数据流配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="initial acknowledgement" data-zh="初始确认" data-astro-cid-vlucj6q7="">初始确认</li><li data-en="queue or scheduler" data-zh="队列或调度器" data-astro-cid-vlucj6q7="">队列或调度器</li><li data-en="background work" data-zh="后台处理" data-astro-cid-vlucj6q7="">后台处理</li><li data-en="callback, retry, and timeout" data-zh="回调、重试与超时" data-astro-cid-vlucj6q7="">回调、重试与超时</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify sequence mode to explain this asynchronous roundtrip. Show the initial acknowledgement, enqueue or scheduling step, background processing, callback or polling, retry and timeout behavior, and the point where the caller can observe final consistency." data-zh="用 Archify 时序模式解释这段异步往返链路。展示初始确认、入队或调度、后台处理、回调或轮询、重试与超时，以及调用方何时能观察到最终一致结果。" data-astro-cid-vlucj6q7="">用 Archify 时序模式解释这段异步往返链路。展示初始确认、入队或调度、后台处理、回调或轮询、重试与超时，以及调用方何时能观察到最终一致结果。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-async-roundtrip" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=sequence" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-data-lineage" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">dataflow · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-data-lineage" data-en="Data lineage" data-zh="数据血缘" data-astro-cid-vlucj6q7="">数据血缘</a></h3>
+      <p class="recipe-question" data-en="Where does data come from, how does it change, and who consumes it?" data-zh="数据从哪里来、如何变化、最终被谁消费？" data-astro-cid-vlucj6q7="">数据从哪里来、如何变化、最终被谁消费？</p>
+      <p data-en="A governed path from sources through consent, transforms, sensitive stores, warehouse, and consumers." data-zh="从来源经过同意、转换、敏感存储、数仓直到消费者的治理路径。" data-astro-cid-vlucj6q7="">从来源经过同意、转换、敏感存储、数仓直到消费者的治理路径。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Analytics architecture, ETL/ELT review, PII assessment, warehouse design, or model feature lineage." data-zh="适合分析架构、ETL/ELT 评审、PII 评估、数仓设计和特征血缘。" data-astro-cid-vlucj6q7="">适合分析架构、ETL/ELT 评审、PII 评估、数仓设计和特征血缘。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The audience needs request timing or operational task ownership rather than data assets." data-zh="如果受众需要请求时序或操作负责人，而不是数据资产，请换其他配方。" data-astro-cid-vlucj6q7="">如果受众需要请求时序或操作负责人，而不是数据资产，请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="sources and assets" data-zh="数据来源与资产" data-astro-cid-vlucj6q7="">数据来源与资产</li><li data-en="transform stages" data-zh="转换阶段" data-astro-cid-vlucj6q7="">转换阶段</li><li data-en="classification or consent" data-zh="分类或同意边界" data-astro-cid-vlucj6q7="">分类或同意边界</li><li data-en="stores and consumers" data-zh="存储与消费者" data-astro-cid-vlucj6q7="">存储与消费者</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify dataflow mode to map this data lineage. Name every data asset and transform, show consent or classification boundaries, distinguish streaming from batch paths, and identify stores plus downstream consumers. Do not use unlabeled flows." data-zh="用 Archify 数据流模式梳理这段数据血缘。为每个数据资产和转换命名，展示用户同意或数据分类边界，区分流式与批处理路径，并标明存储和下游消费者；所有数据流都必须有标签。" data-astro-cid-vlucj6q7="">用 Archify 数据流模式梳理这段数据血缘。为每个数据资产和转换命名，展示用户同意或数据分类边界，区分流式与批处理路径，并标明存储和下游消费者；所有数据流都必须有标签。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-product-analytics" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=dataflow" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-event-stream" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">dataflow · signal-flow</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-event-stream" data-en="Event-stream topology" data-zh="事件流拓扑" data-astro-cid-vlucj6q7="">事件流拓扑</a></h3>
+      <p class="recipe-question" data-en="Which events move through which topics, processors, groups, and failure paths?" data-zh="哪些事件经过哪些 Topic、处理器、消费者组和失败路径？" data-astro-cid-vlucj6q7="">哪些事件经过哪些 Topic、处理器、消费者组和失败路径？</p>
+      <p data-en="A stream map of producers, topics, ordered processors, consumer groups, state, replay, and DLQ." data-zh="展示生产者、Topic、有序处理器、消费者组、状态、重放和 DLQ。" data-astro-cid-vlucj6q7="">展示生产者、Topic、有序处理器、消费者组、状态、重放和 DLQ。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Kafka/event-platform design, stream processing reviews, ownership, replay, and failure handling." data-zh="适合 Kafka/事件平台设计、流处理评审、归属、重放和失败处理。" data-astro-cid-vlucj6q7="">适合 Kafka/事件平台设计、流处理评审、归属、重放和失败处理。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="Topic names, consumer groups, and delivery semantics are not known—use a generic workflow instead." data-zh="如果 Topic、消费者组和投递语义都不清楚，请先用通用工作流，不要编造事件拓扑。" data-astro-cid-vlucj6q7="">如果 Topic、消费者组和投递语义都不清楚，请先用通用工作流，不要编造事件拓扑。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="producers and event names" data-zh="生产者与事件名" data-astro-cid-vlucj6q7="">生产者与事件名</li><li data-en="topics and ordering" data-zh="Topic 与顺序" data-astro-cid-vlucj6q7="">Topic 与顺序</li><li data-en="processors and consumer groups" data-zh="处理器与消费者组" data-astro-cid-vlucj6q7="">处理器与消费者组</li><li data-en="state, replay, and DLQ" data-zh="状态、重放与 DLQ" data-astro-cid-vlucj6q7="">状态、重放与 DLQ</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify dataflow mode to draw this event-stream topology. Name producers, events, topics, ordered processors, consumer groups, state stores, replay paths, and the DLQ. Show ownership and delivery semantics only when supported by evidence." data-zh="用 Archify 数据流模式绘制这段事件流拓扑。命名生产者、事件、Topic、有序处理器、消费者组、状态存储、重放路径和 DLQ；只有在证据充分时才标注归属和投递语义。" data-astro-cid-vlucj6q7="">用 Archify 数据流模式绘制这段事件流拓扑。命名生产者、事件、Topic、有序处理器、消费者组、状态存储、重放路径和 DLQ；只有在证据充分时才标注归属和投递语义。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-event-stream" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=dataflow" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-object-lifecycle" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">lifecycle · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-object-lifecycle" data-en="Object lifecycle" data-zh="对象生命周期" data-astro-cid-vlucj6q7="">对象生命周期</a></h3>
+      <p class="recipe-question" data-en="Which states exist, what events move between them, and how does it end?" data-zh="有哪些状态、什么事件触发流转、最终如何结束？" data-astro-cid-vlucj6q7="">有哪些状态、什么事件触发流转、最终如何结束？</p>
+      <p data-en="A state model with active work, waits, retries, cancellation, failure, and explicit terminal outcomes." data-zh="展示执行、等待、重试、取消、失败以及明确终态的状态模型。" data-astro-cid-vlucj6q7="">展示执行、等待、重试、取消、失败以及明确终态的状态模型。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Tasks, orders, tickets, subscriptions, jobs, agent runs, or any durable object with status." data-zh="适合任务、订单、工单、订阅、作业、Agent Run 等带持久状态的对象。" data-astro-cid-vlucj6q7="">适合任务、订单、工单、订阅、作业、Agent Run 等带持久状态的对象。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The object has no durable state and the real question is participant interaction over time." data-zh="对象没有持久状态，真正问题是参与者随时间的交互时，请使用时序图。" data-astro-cid-vlucj6q7="">对象没有持久状态，真正问题是参与者随时间的交互时，请使用时序图。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="start and active states" data-zh="开始与执行态" data-astro-cid-vlucj6q7="">开始与执行态</li><li data-en="event-labelled transitions" data-zh="带事件的转换" data-astro-cid-vlucj6q7="">带事件的转换</li><li data-en="wait and retry states" data-zh="等待与重试态" data-astro-cid-vlucj6q7="">等待与重试态</li><li data-en="all terminal outcomes" data-zh="所有终态" data-astro-cid-vlucj6q7="">所有终态</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify lifecycle mode to model this object. Separate main progress, waiting or interruption states, and terminal outcomes. Label transitions with events, include retry, cancellation, timeout, success, and failure where real, and never hide an ending." data-zh="用 Archify 生命周期模式建模这个对象。分开主进度、等待或中断状态和终态；用事件标注转换，并在真实存在时展示重试、取消、超时、成功和失败，不能隐藏任何结束方式。" data-astro-cid-vlucj6q7="">用 Archify 生命周期模式建模这个对象。分开主进度、等待或中断状态和终态；用事件标注转换，并在真实存在时展示重试、取消、超时、成功和失败，不能隐藏任何结束方式。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-agent-run" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=lifecycle" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-deployment-lifecycle" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">lifecycle · signal-flow</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-deployment-lifecycle" data-en="Deployment lifecycle" data-zh="部署生命周期" data-astro-cid-vlucj6q7="">部署生命周期</a></h3>
+      <p class="recipe-question" data-en="What state is a release in, and what can happen next?" data-zh="一次发布当前处于什么状态，下一步可能发生什么？" data-astro-cid-vlucj6q7="">一次发布当前处于什么状态，下一步可能发生什么？</p>
+      <p data-en="A deployment state model covering queued, building, verifying, approval, promotion, rollback, and terminal outcomes." data-zh="覆盖排队、构建、验证、审批、晋级、回滚和终态的部署状态模型。" data-astro-cid-vlucj6q7="">覆盖排队、构建、验证、审批、晋级、回滚和终态的部署状态模型。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Release controllers, GitOps reconciliation, environment promotion, or deployment status APIs." data-zh="适合发布控制器、GitOps 对账、环境晋级和部署状态 API。" data-astro-cid-vlucj6q7="">适合发布控制器、GitOps 对账、环境晋级和部署状态 API。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is the human/CI sequence of delivery actions rather than the deployment object state." data-zh="如果重点是人员与 CI 的交付动作顺序，而不是部署对象状态，请用交付工作流。" data-astro-cid-vlucj6q7="">如果重点是人员与 CI 的交付动作顺序，而不是部署对象状态，请用交付工作流。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="queued and running states" data-zh="排队与执行态" data-astro-cid-vlucj6q7="">排队与执行态</li><li data-en="verification and approval" data-zh="验证与审批" data-astro-cid-vlucj6q7="">验证与审批</li><li data-en="promotion and rollback" data-zh="晋级与回滚" data-astro-cid-vlucj6q7="">晋级与回滚</li><li data-en="success, failure, cancellation" data-zh="成功、失败与取消" data-astro-cid-vlucj6q7="">成功、失败与取消</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify lifecycle mode to model the deployment object. Show queued, building, verifying, waiting for approval, promoting, rolling back, and every terminal outcome. Label the events and guards that permit each transition." data-zh="用 Archify 生命周期模式建模部署对象。展示排队、构建、验证、等待审批、晋级、回滚以及所有终态，并标注允许每次状态转换的事件和守卫条件。" data-astro-cid-vlucj6q7="">用 Archify 生命周期模式建模部署对象。展示排队、构建、验证、等待审批、晋级、回滚以及所有终态，并标注允许每次状态转换的事件和守卫条件。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-deployment-lifecycle" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=lifecycle" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-database-schema" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">erd · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-database-schema" data-en="Database schema" data-zh="数据库表结构" data-astro-cid-vlucj6q7="">数据库表结构</a></h3>
+      <p class="recipe-question" data-en="Which tables exist, what columns and keys do they carry, and how do they relate?" data-zh="有哪些表、各自带哪些字段和键、彼此如何关联？" data-astro-cid-vlucj6q7="">有哪些表、各自带哪些字段和键、彼此如何关联？</p>
+      <p data-en="An entity-relationship map of tables with their complete column lists, key markers, and the cardinality between them." data-zh="用实体关系图展示表及其完整字段清单、键标记和表之间的基数关系。" data-astro-cid-vlucj6q7="">用实体关系图展示表及其完整字段清单、键标记和表之间的基数关系。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Schema reviews, data-model onboarding, migration planning, or explaining a foreign-key graph." data-zh="适合表结构评审、数据模型上手、迁移规划和解释外键关系图。" data-astro-cid-vlucj6q7="">适合表结构评审、数据模型上手、迁移规划和解释外键关系图。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is row-level movement between systems (data flow) or access order at runtime (sequence)." data-zh="如果重点是系统之间的行级数据流动或运行期访问顺序，请用数据流图或时序图。" data-astro-cid-vlucj6q7="">如果重点是系统之间的行级数据流动或运行期访问顺序，请用数据流图或时序图。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="tables with their complete column lists" data-zh="表及其完整字段清单" data-astro-cid-vlucj6q7="">表及其完整字段清单</li><li data-en="primary, foreign, and unique key markers" data-zh="主键、外键、唯一键标记" data-astro-cid-vlucj6q7="">主键、外键、唯一键标记</li><li data-en="cardinality and optionality at both ends" data-zh="两端的基数与可选性" data-astro-cid-vlucj6q7="">两端的基数与可选性</li><li data-en="cards reserved for supplementary notes" data-zh="卡片只放补充说明" data-astro-cid-vlucj6q7="">卡片只放补充说明</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify ERD mode to model this schema. Show every physical column inside its table — the field list is this diagram's primary content, not a summary — and mark primary, foreign, and unique keys. Draw every foreign-key relationship with its cardinality and optionality at both ends, and group related tables into contiguous domain blocks. Keep cards for supplementary notes instead of moving columns out of the tables." data-zh="用 Archify ERD 模式建模这份表结构。每张表的完整物理字段都画在表内——字段清单是这张图的主要内容，不是摘要——并标注主键、外键和唯一键。为每条外键关系画出两端的基数和可选性，把相关表组织成连续的领域块。卡片只保留补充说明，不要用它把字段移出表外。" data-astro-cid-vlucj6q7="">用 Archify ERD 模式建模这份表结构。每张表的完整物理字段都画在表内——字段清单是这张图的主要内容，不是摘要——并标注主键、外键和唯一键。为每条外键关系画出两端的基数和可选性，把相关表组织成连续的领域块。卡片只保留补充说明，不要用它把字段移出表外。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-orders" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=erd" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-payment-modules" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">class · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-payment-modules" data-en="Payment module types" data-zh="支付模块类型" data-astro-cid-vlucj6q7="">支付模块类型</a></h3>
+      <p class="recipe-question" data-en="Which contracts exist, who implements them, and how do the types depend on each other?" data-zh="有哪些契约、谁实现了它们、类型之间如何依赖？" data-astro-cid-vlucj6q7="">有哪些契约、谁实现了它们、类型之间如何依赖？</p>
+      <p data-en="A class diagram of services and gateways: one payment contract, two implementations, and the order service that depends on the contract." data-zh="用类图表达服务与网关：一个支付契约、两个实现，以及依赖该契约的订单服务。" data-astro-cid-vlucj6q7="">用类图表达服务与网关：一个支付契约、两个实现，以及依赖该契约的订单服务。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Explaining an API contract, reviewing an inheritance or implementation graph, or onboarding developers to a module boundary." data-zh="适合解释 API 契约、评审继承或实现关系图、梳理模块边界。" data-astro-cid-vlucj6q7="">适合解释 API 契约、评审继承或实现关系图、梳理模块边界。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is row-level data shape (ERD), runtime call order (sequence), or where code lives in a repository (tree)." data-zh="如果重点是字段级数据形状（ERD）、运行期调用顺序（时序图）或代码在仓库中的位置（树图），请换其他配方。" data-astro-cid-vlucj6q7="">如果重点是字段级数据形状（ERD）、运行期调用顺序（时序图）或代码在仓库中的位置（树图），请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="types with their key members" data-zh="类型及其关键成员" data-astro-cid-vlucj6q7="">类型及其关键成员</li><li data-en="interfaces for contracts" data-zh="契约用接口表达" data-astro-cid-vlucj6q7="">契约用接口表达</li><li data-en="implements and dependency arrows" data-zh="实现与依赖箭头" data-astro-cid-vlucj6q7="">实现与依赖箭头</li><li data-en="one clear dependency direction" data-zh="明确的依赖方向" data-astro-cid-vlucj6q7="">明确的依赖方向</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify class mode to model these types. Show each service or gateway as a type with the members the reader needs, introduce an interface for the payment contract, and draw explicit implements and depends-on relationships so the dependency direction is unambiguous. Do not invent members the code does not support." data-zh="用 Archify 类图模式建模这些类型。每个服务或网关画成带关键成员的类型，为支付契约引入接口，并明确画出实现和依赖关系，让依赖方向一目了然。不要编造代码中不存在的成员。" data-astro-cid-vlucj6q7="">用 Archify 类图模式建模这些类型。每个服务或网关画成带关键成员的类型，为支付契约引入接口，并明确画出实现和依赖关系，让依赖方向一目了然。不要编造代码中不存在的成员。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-payments" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=class" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-platform-hierarchy" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">tree · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-platform-hierarchy" data-en="Payment platform hierarchy" data-zh="支付平台层级" data-astro-cid-vlucj6q7="">支付平台层级</a></h3>
+      <p class="recipe-question" data-en="How is the platform decomposed, and what does each branch contain?" data-zh="平台如何拆分，每个分支包含什么？" data-astro-cid-vlucj6q7="">平台如何拆分，每个分支包含什么？</p>
+      <p data-en="A single-parent tree of the payment platform: capability groups, the capabilities inside each, and where refunds and reconciliation sit." data-zh="支付平台的单亲树：能力分组、每组内的能力，以及退款与对账的位置。" data-astro-cid-vlucj6q7="">支付平台的单亲树：能力分组、每组内的能力，以及退款与对账的位置。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Repository orientation, capability reviews, module inventories, or explaining a service breakdown." data-zh="适合仓库梳理、能力评审、模块盘点或解释服务拆分。" data-astro-cid-vlucj6q7="">适合仓库梳理、能力评审、模块盘点或解释服务拆分。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is how components call each other (architecture) or how types depend on contracts (class)." data-zh="如果重点是组件之间如何互相调用（架构图）或类型如何依赖契约（类图），请换其他配方。" data-astro-cid-vlucj6q7="">如果重点是组件之间如何互相调用（架构图）或类型如何依赖契约（类图），请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="one root with clear levels" data-zh="一个根节点与清晰的层级" data-astro-cid-vlucj6q7="">一个根节点与清晰的层级</li><li data-en="one parent per non-root node" data-zh="每个非根节点只有一个父节点" data-astro-cid-vlucj6q7="">每个非根节点只有一个父节点</li><li data-en="capability groups as branches" data-zh="能力分组作为分支" data-astro-cid-vlucj6q7="">能力分组作为分支</li><li data-en="leaf contents stated, not implied" data-zh="叶子节点的内容要写明" data-astro-cid-vlucj6q7="">叶子节点的内容要写明</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify tree mode to draw this single-parent hierarchy. Give every non-root node exactly one parent, group siblings under capability branches, and state what each leaf contains. Do not invent branches the evidence does not support." data-zh="用 Archify 树图模式绘制这个单亲层级。每个非根节点只有一个父节点，兄弟节点归入能力分支，并写明每个叶子包含什么。不要编造证据不支持的分支。" data-astro-cid-vlucj6q7="">用 Archify 树图模式绘制这个单亲层级。每个非根节点只有一个父节点，兄弟节点归入能力分支，并写明每个叶子包含什么。不要编造证据不支持的分支。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-payment-platform" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=tree" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-incident-timeline" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">timeline · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-incident-timeline" data-en="Payment incident timeline" data-zh="支付事故时间线" data-astro-cid-vlucj6q7="">支付事故时间线</a></h3>
+      <p class="recipe-question" data-en="When did the incident unfold, in which lane, and how far apart were the events?" data-zh="事故何时展开、发生在哪条泳道、事件之间相隔多久？" data-astro-cid-vlucj6q7="">事故何时展开、发生在哪条泳道、事件之间相隔多久？</p>
+      <p data-en="A timestamped incident review: deploy, alert, rollback, recovery, and closure across release, monitoring, and response lanes." data-zh="带时间戳的事故复盘：部署、告警、回滚、恢复与关闭，分布在发布、监控和响应泳道。" data-astro-cid-vlucj6q7="">带时间戳的事故复盘：部署、告警、回滚、恢复与关闭，分布在发布、监控和响应泳道。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Incident reviews, release histories, audit narratives, or any question that starts with &quot;when&quot;." data-zh="适合事故复盘、发布历史、审计叙述，或任何以&quot;何时&quot;开头的问题。" data-astro-cid-vlucj6q7="">适合事故复盘、发布历史、审计叙述，或任何以"何时"开头的问题。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is exact call order between services (sequence) or state-machine transitions without wall-clock time (lifecycle)." data-zh="如果重点是服务之间的精确调用顺序（时序图）或没有墙钟时间的状态机流转（生命周期），请换其他配方。" data-astro-cid-vlucj6q7="">如果重点是服务之间的精确调用顺序（时序图）或没有墙钟时间的状态机流转（生命周期），请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="timestamps with time zone" data-zh="带时区的时间戳" data-astro-cid-vlucj6q7="">带时区的时间戳</li><li data-en="events grouped by source lane" data-zh="事件按来源泳道分组" data-astro-cid-vlucj6q7="">事件按来源泳道分组</li><li data-en="whether times are observed or illustrative" data-zh="注明时间是实测还是示意" data-astro-cid-vlucj6q7="">注明时间是实测还是示意</li><li data-en="a single chronological axis" data-zh="一条按时间排列的主轴" data-astro-cid-vlucj6q7="">一条按时间排列的主轴</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify timeline mode to lay out this history. Give every event a timestamp with its time zone, place events in source lanes, and label whether the times are observed or illustrative. Do not invent timestamps the record does not support." data-zh="用 Archify 时间线模式排布这段历史。每个事件都给出带时区的时间戳，放入来源泳道，并注明时间是实测还是示意。不要编造记录中不存在的时间。" data-astro-cid-vlucj6q7="">用 Archify 时间线模式排布这段历史。每个事件都给出带时区的时间戳，放入来源泳道，并注明时间是实测还是示意。不要编造记录中不存在的时间。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-payment-incident" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=timeline" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-checkout-timings" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">waterfall · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-checkout-timings" data-en="Checkout request execution" data-zh="结账请求执行" data-astro-cid-vlucj6q7="">结账请求执行</a></h3>
+      <p class="recipe-question" data-en="Where did the request spend its time, and which steps ran concurrently?" data-zh="这次请求的时间花在哪里，哪些步骤在并发执行？" data-astro-cid-vlucj6q7="">这次请求的时间花在哪里，哪些步骤在并发执行？</p>
+      <p data-en="An execution waterfall of one checkout request: sequential spans, concurrent lookups, and the nested parent span." data-zh="一次结账请求的执行瀑布图：顺序时间段、并发查询，以及嵌套的父时间段。" data-astro-cid-vlucj6q7="">一次结账请求的执行瀑布图：顺序时间段、并发查询，以及嵌套的父时间段。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="Latency reviews, performance narratives, agent-run timing, or answering &quot;where did the time go&quot;." data-zh="适合延迟评审、性能叙述、智能体运行计时，或回答&quot;时间花在哪里&quot;。" data-astro-cid-vlucj6q7="">适合延迟评审、性能叙述、智能体运行计时，或回答"时间花在哪里"。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The question is event chronology across days (timeline) or message order between participants (sequence)." data-zh="如果重点是跨天的事件先后（时间线）或参与者之间的消息顺序（时序图），请换其他配方。" data-astro-cid-vlucj6q7="">如果重点是跨天的事件先后（时间线）或参与者之间的消息顺序（时序图），请换其他配方。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="spans with start and duration" data-zh="时间段及其开始与时长" data-astro-cid-vlucj6q7="">时间段及其开始与时长</li><li data-en="concurrency shown by overlap" data-zh="重叠表示并发" data-astro-cid-vlucj6q7="">重叠表示并发</li><li data-en="nesting for parent spans" data-zh="父子时间段的嵌套" data-astro-cid-vlucj6q7="">父子时间段的嵌套</li><li data-en="whether timings are measured or illustrative" data-zh="注明耗时是实测还是示意" data-astro-cid-vlucj6q7="">注明耗时是实测还是示意</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify waterfall mode to chart this run. Give every span its start time and duration, let overlapping spans show concurrency, and nest child spans under their parent. State whether the timings are measured or illustrative, and do not invent durations the record does not support." data-zh="用 Archify 瀑布图模式绘制这次运行。每个时间段给出开始时间和时长，用重叠表示并发，子时间段嵌套在父级之下。注明耗时是实测还是示意，不要编造记录中不存在的时长。" data-astro-cid-vlucj6q7="">用 Archify 瀑布图模式绘制这次运行。每个时间段给出开始时间和时长，用重叠表示并发，子时间段嵌套在父级之下。注明耗时是实测还是示意，不要编造记录中不存在的时长。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-checkout-request" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=waterfall" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article><article class="recipe-entry" id="recipe-layout-repair" data-astro-cid-vlucj6q7="">
+      <span class="recipe-mode" data-astro-cid-vlucj6q7="">architecture · classic</span>
+      <h3 data-astro-cid-vlucj6q7=""><a href="zh/guide#recipe-layout-repair" data-en="Layout repair" data-zh="布局修复" data-astro-cid-vlucj6q7="">布局修复</a></h3>
+      <p class="recipe-question" data-en="Why does the existing diagram overflow, overlap, or route through nodes, and what should be fixed first?" data-zh="现有图为什么仍然溢出、重叠或连线穿过节点，应该先修什么？" data-astro-cid-vlucj6q7="">现有图为什么仍然溢出、重叠或连线穿过节点，应该先修什么？</p>
+      <p data-en="Repair an existing diagram in its current mode using validation diagnostics, explicit waypoint semantics, and a measured desktop viewport budget." data-zh="保留现有图表模式，依据验证诊断、途经点语义和实测桌面视口预算修复布局。" data-astro-cid-vlucj6q7="">保留现有图表模式，依据验证诊断、途经点语义和实测桌面视口预算修复布局。</p>
+      <dl data-astro-cid-vlucj6q7="">
+        <dt data-en="Use when" data-zh="适用场景" data-astro-cid-vlucj6q7="">适用场景</dt>
+        <dd data-en="An existing architecture, workflow, sequence, dataflow, or lifecycle diagram needs layout repair; keep its diagram type and presentation settings." data-zh="已有架构图、工作流、时序图、数据流或生命周期图需要修复布局；保留原来的图表类型和表现设置。" data-astro-cid-vlucj6q7="">已有架构图、工作流、时序图、数据流或生命周期图需要修复布局；保留原来的图表类型和表现设置。</dd>
+        <dt data-en="Avoid when" data-zh="不适用场景" data-astro-cid-vlucj6q7="">不适用场景</dt>
+        <dd data-en="The task is choosing a new diagram type. Do not change topology, delete meaningful labels, or hide overflow just to pass checks." data-zh="任务是为新图选择类型时不要使用。不要为了通过检查改变拓扑、删除有意义的标签或隐藏溢出。" data-astro-cid-vlucj6q7="">任务是为新图选择类型时不要使用。不要为了通过检查改变拓扑、删除有意义的标签或隐藏溢出。</dd>
+      </dl>
+      <h4 data-en="Evidence to include" data-zh="必须包含的证据" data-astro-cid-vlucj6q7="">必须包含的证据</h4>
+      <ul data-astro-cid-vlucj6q7=""><li data-en="repair order: schema → overlap → direction → crossings → labels" data-zh="修复顺序：schema → 重叠 → 方向 → 交叉 → 标签" data-astro-cid-vlucj6q7="">修复顺序：schema → 重叠 → 方向 → 交叉 → 标签</li><li data-en="via contract: absolute [x, y] intermediate points; route = [start, ...via, end]" data-zh="via 契约：绝对 [x, y] 中间点；路径 = [start, ...via, end]" data-astro-cid-vlucj6q7="">via 契约：绝对 [x, y] 中间点；路径 = [start, ...via, end]</li><li data-en="desktop viewport budget for the complete page, including header and necessary cards" data-zh="包含标题和必要卡片的整页桌面视口预算" data-astro-cid-vlucj6q7="">包含标题和必要卡片的整页桌面视口预算</li><li data-en="validate after each edit, then inspect the final HTML in a browser" data-zh="每次修改后 validate，最终在浏览器中检查 HTML" data-astro-cid-vlucj6q7="">每次修改后 validate，最终在浏览器中检查 HTML</li></ul>
+      <h4 data-en="Copy-ready prompt" data-zh="可直接复制的提示词" data-astro-cid-vlucj6q7="">可直接复制的提示词</h4>
+      <p class="recipe-reference-prompt" data-en="Use Archify to repair this existing diagram while preserving its diagram type, topology, meaningful labels, and presentation settings. Follow references/authoring-contract.md in this order: (1) schema and missing/invalid meta.quality_profile; (2) node overlap or out-of-range placement; (3) edge-through-node and endpoint-direction errors; (4) crossings, ambiguous corridors, border runs, excessive detours, and route rhythm; (5) labels: label-to-node, label-to-label, then label-to-route clearance. Run validate after every edit and use diagnostics[] code, subject, evidence, and supportedFixes; apply one diagnosed geometry control at a time. Where the current schema supports via, it is an ordered array of absolute SVG [x, y] intermediate points: the route is [start, ...via, end], with start/end supplied by the node anchors. Explicit via points override automatic routing; they are not offsets or a request for automatic obstacle avoidance. For an orthogonal repair, align adjacent points on the same x or y and make the first/final segment respect fromSide/toSide; use only controls supported by the current diagram mode. Follow references/delivery-contract.md for the viewport budget: check 1440×900, 1600×1000, 1920×1080, and 2048×1320; require document.documentElement.scrollWidth <= window.innerWidth. Prefer document.documentElement.scrollHeight <= window.innerHeight, but preserve a Reader-declared readable vertical page scroll when browser-check explicitly accepts it after reaching the projected-text floor. Budget the entire page, including header, diagram, and necessary cards. Repair every other overflow by removing only redundant content or compacting spacing first; do not hide overflow, clip content, introduce an internal diagram scroller, stretch the SVG, or shrink typography to force a pass. Let finalize run the required browser evidence; run perceptual visual review only when requested or escalated by the delivery contract." data-zh="用 Archify 修复这张现有图，保留图表类型、拓扑、有意义的标签和表现设置。遵循 references/authoring-contract.md 的顺序：(1) schema 错误及缺失或无效的 meta.quality_profile；(2) 节点重叠或越界；(3) 连线穿过节点及端点方向错误；(4) 交叉、含混的共享通道、贴边走线、过度绕行和转弯节奏；(5) 标签与节点、标签与标签、标签与连线的间距。每次修改后运行 validate，依据 diagnostics[] 的 code、subject、evidence 和 supportedFixes，每次只应用一项有诊断依据的几何控制。当前 schema 支持 via 时，它是按顺序排列的绝对 SVG [x, y] 中间点数组：路径为 [start, ...via, end]，起终点由节点锚点提供。显式 via 会覆盖自动路由，不是偏移量，也不会请求自动绕障。修复正交走线时，相邻点应共享 x 或 y，首尾线段应遵守 fromSide/toSide；只使用当前模式支持的控制字段。视口预算遵循 references/delivery-contract.md：检查 1440×900、1600×1000、1920×1080 和 2048×1320，要求 document.documentElement.scrollWidth <= window.innerWidth。优先满足 document.documentElement.scrollHeight <= window.innerHeight；如果 browser-check 明确确认 Reader 已达到投影文字下限并接受可读的页面纵向滚动，则保留该滚动。预算覆盖整页，包括标题、主图和必要卡片。其他溢出先通过移除冗余内容或压缩间距修复，不得靠隐藏溢出、裁切、内部滚动区、拉伸 SVG 或缩小字体强行通过。让 finalize 执行必需的浏览器证据；只在用户要求或 delivery contract 规定的升级条件下进行感知视觉审阅。" data-astro-cid-vlucj6q7="">用 Archify 修复这张现有图，保留图表类型、拓扑、有意义的标签和表现设置。遵循 references/authoring-contract.md 的顺序：(1) schema 错误及缺失或无效的 meta.quality_profile；(2) 节点重叠或越界；(3) 连线穿过节点及端点方向错误；(4) 交叉、含混的共享通道、贴边走线、过度绕行和转弯节奏；(5) 标签与节点、标签与标签、标签与连线的间距。每次修改后运行 validate，依据 diagnostics[] 的 code、subject、evidence 和 supportedFixes，每次只应用一项有诊断依据的几何控制。当前 schema 支持 via 时，它是按顺序排列的绝对 SVG [x, y] 中间点数组：路径为 [start, ...via, end]，起终点由节点锚点提供。显式 via 会覆盖自动路由，不是偏移量，也不会请求自动绕障。修复正交走线时，相邻点应共享 x 或 y，首尾线段应遵守 fromSide/toSide；只使用当前模式支持的控制字段。视口预算遵循 references/delivery-contract.md：检查 1440×900、1600×1000、1920×1080 和 2048×1320，要求 document.documentElement.scrollWidth &lt;= window.innerWidth。优先满足 document.documentElement.scrollHeight &lt;= window.innerHeight；如果 browser-check 明确确认 Reader 已达到投影文字下限并接受可读的页面纵向滚动，则保留该滚动。预算覆盖整页，包括标题、主图和必要卡片。其他溢出先通过移除冗余内容或压缩间距修复，不得靠隐藏溢出、裁切、内部滚动区、拉伸 SVG 或缩小字体强行通过。让 finalize 执行必需的浏览器证据；只在用户要求或 delivery contract 规定的升级条件下进行感知视觉审阅。</p>
+      <div class="recipe-reference-links" data-astro-cid-vlucj6q7="">
+        <a href="https://github.com/tt-a1i/archify/blob/main/archify/recipes/scenarios.mjs" data-en="Stable recipe source ↗" data-zh="稳定版配方源码 ↗" data-astro-cid-vlucj6q7="">稳定版配方源码 ↗</a>
+        <a href="zh/gallery#proof-web-app" data-en="Inspect generated proof ↗" data-zh="检查生成成品 ↗" data-astro-cid-vlucj6q7="">检查生成成品 ↗</a>
+        <a href="zh/start?type=architecture" data-en="Start with this diagram type →" data-zh="从这种图表类型开始 →" data-astro-cid-vlucj6q7="">从这种图表类型开始 →</a>
+      </div>
+    </article>
+  </div>
+</section>
+    <aside class="agent-guide-link" aria-label="Agent 画图指南">
+      <a href="zh/agent-diagrams" data-en="From prompt to a diagram you can trust →" data-zh="从提示词到可检查的图 →">从提示词到可检查的图 →</a>
+      <p data-en="Learn how to author, review and share diagrams with your coding agent." data-zh="了解如何用 Coding Agent 编写、检查和分享图表。">了解如何用 Coding Agent 编写、检查和分享图表。</p>
+    </aside>
+    <aside class="agent-guide-link" aria-label="工具对比">
+      <a href="zh/compare" data-en="Compare Mermaid, Excalidraw and PlantUML →" data-zh="对比 Mermaid、Excalidraw 与 PlantUML →">对比 Mermaid、Excalidraw 与 PlantUML →</a>
+      <p data-en="See when another diagramming tool is the better fit." data-zh="看看什么时候其他画图工具更合适。">看看什么时候其他画图工具更合适。</p>
+    </aside>
+  </main>
+
+  <footer><div class="shell"><span data-i18n="footerLeft">网页与 Archify CLI 使用同一份配方数据生成。</span><span>archify guide "your scenario"</span><span data-i18n="versionLabel">场景指南 / 稳定版 / v3.3.5</span></div></footer>
+
+  <script id="guide-data" type="application/json">[{"id":"system-overview","type":"architecture","proof":"web-app","presentation":{"preset":"classic","motion":"static"},"title":"System overview","question":"What exists, who owns it, and how is it connected?","summary":"A bounded map of core components, external dependencies, primary paths, and trust boundaries.","useWhen":"Onboarding, design reviews, repository orientation, or explaining a service landscape.","avoidWhen":"The audience needs exact call order, state transitions, or row-level data lineage.","include":["8–12 core components","one primary path","external dependencies","trust boundaries"],"prompt":"Analyze this repository, then use Archify to create a high-level architecture diagram. Show 8–12 core runtime components, one primary request or data path, external dependencies, ownership or trust boundaries, and put supporting detail in cards instead of adding more edges.","en":{"title":"System overview","question":"What exists, who owns it, and how is it connected?","summary":"A bounded map of core components, external dependencies, primary paths, and trust boundaries.","useWhen":"Onboarding, design reviews, repository orientation, or explaining a service landscape.","avoidWhen":"The audience needs exact call order, state transitions, or row-level data lineage.","include":["8–12 core components","one primary path","external dependencies","trust boundaries"],"prompt":"Analyze this repository, then use Archify to create a high-level architecture diagram. Show 8–12 core runtime components, one primary request or data path, external dependencies, ownership or trust boundaries, and put supporting detail in cards instead of adding more edges."},"zh":{"title":"系统总览","question":"系统里有什么、归谁负责、彼此如何连接？","summary":"用一张有边界的图展示核心组件、外部依赖、主路径和信任边界。","useWhen":"适合新人上手、方案评审、仓库梳理和服务全景说明。","avoidWhen":"如果重点是精确调用顺序、状态流转或字段级血缘，请换其他配方。","include":["8–12 个核心组件","一条主路径","外部依赖","归属或信任边界"],"prompt":"分析这个仓库，然后用 Archify 生成高层系统架构图。展示 8–12 个核心运行时组件、一条主要请求或数据路径、外部依赖、归属或信任边界；支持性细节放进卡片，不要继续堆连线。"},"signals":[["system overview",12],["architecture",10],["components",6],["services",4],["repository",5],["trust boundary",8],["架构",10],["系统总览",12],["组件",6],["服务",4],["仓库",5],["信任边界",8]]},{"id":"deployment-ownership","type":"architecture","proof":"deployment-ownership","presentation":{"preset":"blueprint","motion":"trace"},"title":"Deployment ownership","question":"Where does each workload run, and what crosses a boundary?","summary":"A deployment-focused map of regions, networks, clusters, workloads, stores, and cross-boundary mechanisms.","useWhen":"Cloud reviews, production readiness, multi-region planning, or infrastructure ownership handoffs.","avoidWhen":"Deployment facts are unknown or the real question is application behavior rather than placement.","include":["regions and networks","workload ownership","stateful services","named boundary crossings"],"prompt":"Use Archify to draw the production deployment topology. Group resources by region, network, cluster, and owner; show workloads and stateful services; label every cross-boundary mechanism. Do not invent deployment facts—mark unknown areas explicitly. If the user wants a fail-closed deployment review, ask before setting meta.engineering_profile to deployment-ownership; otherwise leave the engineering profile unset.","en":{"title":"Deployment ownership","question":"Where does each workload run, and what crosses a boundary?","summary":"A deployment-focused map of regions, networks, clusters, workloads, stores, and cross-boundary mechanisms.","useWhen":"Cloud reviews, production readiness, multi-region planning, or infrastructure ownership handoffs.","avoidWhen":"Deployment facts are unknown or the real question is application behavior rather than placement.","include":["regions and networks","workload ownership","stateful services","named boundary crossings"],"prompt":"Use Archify to draw the production deployment topology. Group resources by region, network, cluster, and owner; show workloads and stateful services; label every cross-boundary mechanism. Do not invent deployment facts—mark unknown areas explicitly. If the user wants a fail-closed deployment review, ask before setting meta.engineering_profile to deployment-ownership; otherwise leave the engineering profile unset."},"zh":{"title":"部署与归属","question":"每个工作负载运行在哪里，哪些连接跨越了边界？","summary":"围绕 Region、网络、集群、工作负载、存储和跨边界机制组织部署图。","useWhen":"适合云上评审、生产就绪、多区域规划和基础设施交接。","avoidWhen":"部署事实不清楚，或真正问题是应用行为而不是资源位置时不要使用。","include":["区域与网络","工作负载归属","有状态服务","明确的跨边界机制"],"prompt":"用 Archify 绘制生产部署拓扑。按区域、网络、集群和负责人分组，展示工作负载与有状态服务，并标注每一种跨边界机制。不要编造部署事实，不确定的区域要明确标出。如果用户需要失败即阻断的部署评审，先征得确认，再把 meta.engineering_profile 设为 deployment-ownership；否则不要启用工程画像。"},"signals":[["deployment topology",14],["region",7],["vpc",9],["cluster",6],["availability zone",8],["ownership",7],["cloud deployment",12],["部署拓扑",14],["区域",6],["集群",6],["可用区",8],["资源归属",9],["跨区",8]]},{"id":"agent-tool-call","type":"workflow","proof":"agent-tool-call","presentation":{"preset":"signal-flow","motion":"trace"},"title":"Agent tool-call loop","question":"How does an agent plan, get permission, act, recover, and report?","summary":"A lane-based agent loop with policy gates, tool execution, exception recovery, evidence, and final response.","useWhen":"Explaining agent runtimes, MCP/tool orchestration, approvals, retries, or observability.","avoidWhen":"The goal is only to show static agent components or exact API message timing.","include":["request and planning","policy or approval gate","tool execution","exception and evidence paths"],"prompt":"Use Archify workflow mode to explain this agent tool-call loop. Separate user surface, agent runtime, policy boundary, exception handling, tool execution, and observability into lanes. Make the successful path primary and show approval, retry, blocked, and evidence paths explicitly.","en":{"title":"Agent tool-call loop","question":"How does an agent plan, get permission, act, recover, and report?","summary":"A lane-based agent loop with policy gates, tool execution, exception recovery, evidence, and final response.","useWhen":"Explaining agent runtimes, MCP/tool orchestration, approvals, retries, or observability.","avoidWhen":"The goal is only to show static agent components or exact API message timing.","include":["request and planning","policy or approval gate","tool execution","exception and evidence paths"],"prompt":"Use Archify workflow mode to explain this agent tool-call loop. Separate user surface, agent runtime, policy boundary, exception handling, tool execution, and observability into lanes. Make the successful path primary and show approval, retry, blocked, and evidence paths explicitly."},"zh":{"title":"智能体工具调用","question":"智能体如何规划、获批、执行、恢复并汇报？","summary":"用泳道表达策略门、工具执行、异常恢复、证据和最终回复。","useWhen":"适合解释 Agent Runtime、MCP/工具编排、审批、重试和可观测性。","avoidWhen":"如果只想看静态组件，或重点是精确 API 消息时序，请换其他配方。","include":["请求与规划","策略或审批门","工具执行","异常与证据路径"],"prompt":"用 Archify 工作流模式解释这段智能体工具调用。把用户界面、Agent Runtime、策略边界、异常处理、工具执行和可观测性分成泳道；突出成功主路径，并明确展示审批、重试、阻塞和证据路径。"},"signals":[["agent tool call",16],["tool call",12],["approval gate",10],["human in the loop",9],["mcp",7],["planner",6],["agent loop",10],["智能体工具调用",16],["工具调用",12],["审批门",10],["人在回路",9],["规划器",6],["智能体循环",10]]},{"id":"delivery-workflow","type":"workflow","proof":"delivery-workflow","presentation":{"preset":"classic","motion":"trace"},"title":"Delivery workflow","question":"How does a change move safely from commit to production?","summary":"A delivery flow with build, checks, environments, approvals, smoke tests, rollback, and ownership lanes.","useWhen":"CI/CD design, release reviews, deployment governance, or onboarding developers to delivery.","avoidWhen":"The question is where infrastructure runs or what states a deployment object can occupy.","include":["trigger and build","blocking checks","approval and environments","rollback and verification"],"prompt":"Use Archify workflow mode to draw this delivery process from commit to production. Separate developer, CI, approval, environment, and exception lanes; mark blocking checks, smoke tests, ownership, and the rollback path. Keep one unmistakable happy path.","en":{"title":"Delivery workflow","question":"How does a change move safely from commit to production?","summary":"A delivery flow with build, checks, environments, approvals, smoke tests, rollback, and ownership lanes.","useWhen":"CI/CD design, release reviews, deployment governance, or onboarding developers to delivery.","avoidWhen":"The question is where infrastructure runs or what states a deployment object can occupy.","include":["trigger and build","blocking checks","approval and environments","rollback and verification"],"prompt":"Use Archify workflow mode to draw this delivery process from commit to production. Separate developer, CI, approval, environment, and exception lanes; mark blocking checks, smoke tests, ownership, and the rollback path. Keep one unmistakable happy path."},"zh":{"title":"研发交付流程","question":"一次变更如何安全地从提交走到生产？","summary":"展示构建、检查、环境、审批、冒烟、回滚和负责人泳道。","useWhen":"适合 CI/CD 设计、发布评审、部署治理和研发新人上手。","avoidWhen":"如果重点是基础设施位置或部署对象的状态集合，请换架构图或生命周期图。","include":["触发与构建","阻断检查","审批与环境","回滚与验证"],"prompt":"用 Archify 工作流模式绘制从代码提交到生产发布的流程。拆分开发者、CI、审批、环境和异常泳道；标出阻断检查、冒烟测试、负责人和回滚路径，并保留一条一眼可见的成功主路径。"},"signals":[["ci/cd",14],["release workflow",14],["deployment pipeline",11],["pull request",7],["staging",7],["rollback",8],["发布流程",14],["流水线",9],["上线",7],["预发",7],["回滚",8],["审批发布",10]]},{"id":"incident-runbook","type":"workflow","proof":"incident-runbook","presentation":{"preset":"signal-flow","motion":"trace"},"title":"Incident runbook","question":"How do responders detect, triage, mitigate, verify, and escalate?","summary":"An operational workflow that separates signals, responders, mitigation, communications, and recovery proof.","useWhen":"Incident playbooks, on-call handoffs, reliability reviews, and tabletop exercises.","avoidWhen":"The audience needs live metrics or a post-incident component topology instead of response actions.","include":["detection signal","triage owner","mitigation and rollback","verification and communication"],"prompt":"Use Archify workflow mode to turn this incident runbook into responder lanes. Show detection, triage, mitigation, escalation, communication, rollback, and recovery verification. Separate decision gates from actions and make missing ownership visible.","en":{"title":"Incident runbook","question":"How do responders detect, triage, mitigate, verify, and escalate?","summary":"An operational workflow that separates signals, responders, mitigation, communications, and recovery proof.","useWhen":"Incident playbooks, on-call handoffs, reliability reviews, and tabletop exercises.","avoidWhen":"The audience needs live metrics or a post-incident component topology instead of response actions.","include":["detection signal","triage owner","mitigation and rollback","verification and communication"],"prompt":"Use Archify workflow mode to turn this incident runbook into responder lanes. Show detection, triage, mitigation, escalation, communication, rollback, and recovery verification. Separate decision gates from actions and make missing ownership visible."},"zh":{"title":"事故处置 Runbook","question":"响应者如何发现、分诊、缓解、验证并升级？","summary":"把信号、响应者、缓解动作、沟通和恢复证据拆成可执行流程。","useWhen":"适合故障预案、On-call 交接、稳定性评审和桌面演练。","avoidWhen":"如果受众需要实时指标仪表盘或事故后的组件拓扑，而不是响应动作，请换其他视图。","include":["发现信号","分诊负责人","缓解与回滚","恢复验证与沟通"],"prompt":"用 Archify 工作流模式把事故处置预案画成响应者泳道。展示发现、分诊、缓解、升级、沟通、回滚和恢复验证；把决策门与操作分开，并让缺失的负责人清晰可见。"},"signals":[["incident response",15],["runbook",12],["outage",9],["triage",8],["mitigation",8],["escalation",7],["事故处置",15],["故障",9],["应急预案",12],["排障",9],["缓解",7],["升级响应",8]]},{"id":"api-request","type":"sequence","proof":"cache-miss","presentation":{"preset":"classic","motion":"trace"},"title":"API request chain","question":"Who calls whom, in what order, and what returns?","summary":"A time-ordered request path with authentication, cache fallback, persistence, return traffic, and async trace.","useWhen":"API documentation, debugging request latency, auth reviews, or explaining cache fallback.","avoidWhen":"Order is unimportant and the audience only needs the stable service topology.","include":["callers and callees","request and return messages","fallback or error path","async side effects"],"prompt":"Use Archify sequence mode to show this request from caller to final response. Include authentication, cache hit or miss, persistence fallback, return messages, and asynchronous trace or event emission. Keep message labels short and order unambiguous.","en":{"title":"API request chain","question":"Who calls whom, in what order, and what returns?","summary":"A time-ordered request path with authentication, cache fallback, persistence, return traffic, and async trace.","useWhen":"API documentation, debugging request latency, auth reviews, or explaining cache fallback.","avoidWhen":"Order is unimportant and the audience only needs the stable service topology.","include":["callers and callees","request and return messages","fallback or error path","async side effects"],"prompt":"Use Archify sequence mode to show this request from caller to final response. Include authentication, cache hit or miss, persistence fallback, return messages, and asynchronous trace or event emission. Keep message labels short and order unambiguous."},"zh":{"title":"API 请求链","question":"谁调用谁、顺序如何、最终返回什么？","summary":"按时间展示鉴权、缓存回退、持久化、返回流量和异步追踪。","useWhen":"适合 API 文档、请求耗时排查、鉴权评审和缓存回退说明。","avoidWhen":"如果顺序不重要，受众只需要稳定的服务拓扑，请用架构图。","include":["调用方与被调用方","请求与返回消息","回退或错误路径","异步副作用"],"prompt":"用 Archify 时序模式展示从调用方到最终响应的完整请求。包含鉴权、缓存命中或未命中、持久化回退、返回消息，以及异步 Trace 或事件上报；消息标签保持简短，顺序必须明确。"},"signals":[["api request",14],["request response",12],["call chain",11],["cache miss",13],["jwt",8],["who calls whom",12],["api 请求",14],["请求响应",12],["调用链",11],["缓存未命中",13],["谁调用谁",12],["鉴权链路",9]]},{"id":"async-roundtrip","type":"sequence","proof":"async-roundtrip","presentation":{"preset":"signal-flow","motion":"trace"},"title":"Async roundtrip","question":"What happens after the initial request returns?","summary":"A sequence view of enqueue, acknowledgement, background work, callbacks, retries, timeout, and final consistency.","useWhen":"Webhooks, jobs, queues, payment callbacks, eventual consistency, or async API contracts.","avoidWhen":"The primary question is topic topology and consumer ownership rather than time order.","include":["initial acknowledgement","queue or scheduler","background work","callback, retry, and timeout"],"prompt":"Use Archify sequence mode to explain this asynchronous roundtrip. Show the initial acknowledgement, enqueue or scheduling step, background processing, callback or polling, retry and timeout behavior, and the point where the caller can observe final consistency.","en":{"title":"Async roundtrip","question":"What happens after the initial request returns?","summary":"A sequence view of enqueue, acknowledgement, background work, callbacks, retries, timeout, and final consistency.","useWhen":"Webhooks, jobs, queues, payment callbacks, eventual consistency, or async API contracts.","avoidWhen":"The primary question is topic topology and consumer ownership rather than time order.","include":["initial acknowledgement","queue or scheduler","background work","callback, retry, and timeout"],"prompt":"Use Archify sequence mode to explain this asynchronous roundtrip. Show the initial acknowledgement, enqueue or scheduling step, background processing, callback or polling, retry and timeout behavior, and the point where the caller can observe final consistency."},"zh":{"title":"异步往返链路","question":"初始请求返回之后，后台还会发生什么？","summary":"按时间展示入队、确认、后台处理、回调、重试、超时和最终一致。","useWhen":"适合 Webhook、后台任务、队列、支付回调、最终一致和异步 API 契约。","avoidWhen":"如果重点是 Topic 拓扑和消费者归属，而不是时间顺序，请用事件数据流配方。","include":["初始确认","队列或调度器","后台处理","回调、重试与超时"],"prompt":"用 Archify 时序模式解释这段异步往返链路。展示初始确认、入队或调度、后台处理、回调或轮询、重试与超时，以及调用方何时能观察到最终一致结果。"},"signals":[["async roundtrip",14],["webhook",10],["callback",10],["acknowledgement",8],["timeout",7],["retry message",8],["异步回调",14],["回调",10],["确认消息",8],["超时",7],["消息重试",9],["webhook",10]]},{"id":"data-lineage","type":"dataflow","proof":"product-analytics","presentation":{"preset":"classic","motion":"trace"},"title":"Data lineage","question":"Where does data come from, how does it change, and who consumes it?","summary":"A governed path from sources through consent, transforms, sensitive stores, warehouse, and consumers.","useWhen":"Analytics architecture, ETL/ELT review, PII assessment, warehouse design, or model feature lineage.","avoidWhen":"The audience needs request timing or operational task ownership rather than data assets.","include":["sources and assets","transform stages","classification or consent","stores and consumers"],"prompt":"Use Archify dataflow mode to map this data lineage. Name every data asset and transform, show consent or classification boundaries, distinguish streaming from batch paths, and identify stores plus downstream consumers. Do not use unlabeled flows.","en":{"title":"Data lineage","question":"Where does data come from, how does it change, and who consumes it?","summary":"A governed path from sources through consent, transforms, sensitive stores, warehouse, and consumers.","useWhen":"Analytics architecture, ETL/ELT review, PII assessment, warehouse design, or model feature lineage.","avoidWhen":"The audience needs request timing or operational task ownership rather than data assets.","include":["sources and assets","transform stages","classification or consent","stores and consumers"],"prompt":"Use Archify dataflow mode to map this data lineage. Name every data asset and transform, show consent or classification boundaries, distinguish streaming from batch paths, and identify stores plus downstream consumers. Do not use unlabeled flows."},"zh":{"title":"数据血缘","question":"数据从哪里来、如何变化、最终被谁消费？","summary":"从来源经过同意、转换、敏感存储、数仓直到消费者的治理路径。","useWhen":"适合分析架构、ETL/ELT 评审、PII 评估、数仓设计和特征血缘。","avoidWhen":"如果受众需要请求时序或操作负责人，而不是数据资产，请换其他配方。","include":["数据来源与资产","转换阶段","分类或同意边界","存储与消费者"],"prompt":"用 Archify 数据流模式梳理这段数据血缘。为每个数据资产和转换命名，展示用户同意或数据分类边界，区分流式与批处理路径，并标明存储和下游消费者；所有数据流都必须有标签。"},"signals":[["data lineage",15],["etl",12],["warehouse",9],["pii",11],["governance",9],["analytics pipeline",12],["数据血缘",15],["数据管道",11],["数仓",9],["治理",9],["隐私数据",10],["用户同意",9]]},{"id":"event-stream","type":"dataflow","proof":"event-stream","presentation":{"preset":"signal-flow","motion":"trace"},"title":"Event-stream topology","question":"Which events move through which topics, processors, groups, and failure paths?","summary":"A stream map of producers, topics, ordered processors, consumer groups, state, replay, and DLQ.","useWhen":"Kafka/event-platform design, stream processing reviews, ownership, replay, and failure handling.","avoidWhen":"Topic names, consumer groups, and delivery semantics are not known—use a generic workflow instead.","include":["producers and event names","topics and ordering","processors and consumer groups","state, replay, and DLQ"],"prompt":"Use Archify dataflow mode to draw this event-stream topology. Name producers, events, topics, ordered processors, consumer groups, state stores, replay paths, and the DLQ. Show ownership and delivery semantics only when supported by evidence.","en":{"title":"Event-stream topology","question":"Which events move through which topics, processors, groups, and failure paths?","summary":"A stream map of producers, topics, ordered processors, consumer groups, state, replay, and DLQ.","useWhen":"Kafka/event-platform design, stream processing reviews, ownership, replay, and failure handling.","avoidWhen":"Topic names, consumer groups, and delivery semantics are not known—use a generic workflow instead.","include":["producers and event names","topics and ordering","processors and consumer groups","state, replay, and DLQ"],"prompt":"Use Archify dataflow mode to draw this event-stream topology. Name producers, events, topics, ordered processors, consumer groups, state stores, replay paths, and the DLQ. Show ownership and delivery semantics only when supported by evidence."},"zh":{"title":"事件流拓扑","question":"哪些事件经过哪些 Topic、处理器、消费者组和失败路径？","summary":"展示生产者、Topic、有序处理器、消费者组、状态、重放和 DLQ。","useWhen":"适合 Kafka/事件平台设计、流处理评审、归属、重放和失败处理。","avoidWhen":"如果 Topic、消费者组和投递语义都不清楚，请先用通用工作流，不要编造事件拓扑。","include":["生产者与事件名","Topic 与顺序","处理器与消费者组","状态、重放与 DLQ"],"prompt":"用 Archify 数据流模式绘制这段事件流拓扑。命名生产者、事件、Topic、有序处理器、消费者组、状态存储、重放路径和 DLQ；只有在证据充分时才标注归属和投递语义。"},"signals":[["event stream",15],["kafka topology",14],["topic",8],["consumer group",11],["dead letter",10],["dlq",10],["事件流",15],["kafka 拓扑",14],["主题",7],["消费者组",11],["死信",10],["事件地铁图",12]]},{"id":"object-lifecycle","type":"lifecycle","proof":"agent-run","presentation":{"preset":"classic","motion":"trace"},"title":"Object lifecycle","question":"Which states exist, what events move between them, and how does it end?","summary":"A state model with active work, waits, retries, cancellation, failure, and explicit terminal outcomes.","useWhen":"Tasks, orders, tickets, subscriptions, jobs, agent runs, or any durable object with status.","avoidWhen":"The object has no durable state and the real question is participant interaction over time.","include":["start and active states","event-labelled transitions","wait and retry states","all terminal outcomes"],"prompt":"Use Archify lifecycle mode to model this object. Separate main progress, waiting or interruption states, and terminal outcomes. Label transitions with events, include retry, cancellation, timeout, success, and failure where real, and never hide an ending.","en":{"title":"Object lifecycle","question":"Which states exist, what events move between them, and how does it end?","summary":"A state model with active work, waits, retries, cancellation, failure, and explicit terminal outcomes.","useWhen":"Tasks, orders, tickets, subscriptions, jobs, agent runs, or any durable object with status.","avoidWhen":"The object has no durable state and the real question is participant interaction over time.","include":["start and active states","event-labelled transitions","wait and retry states","all terminal outcomes"],"prompt":"Use Archify lifecycle mode to model this object. Separate main progress, waiting or interruption states, and terminal outcomes. Label transitions with events, include retry, cancellation, timeout, success, and failure where real, and never hide an ending."},"zh":{"title":"对象生命周期","question":"有哪些状态、什么事件触发流转、最终如何结束？","summary":"展示执行、等待、重试、取消、失败以及明确终态的状态模型。","useWhen":"适合任务、订单、工单、订阅、作业、Agent Run 等带持久状态的对象。","avoidWhen":"对象没有持久状态，真正问题是参与者随时间的交互时，请使用时序图。","include":["开始与执行态","带事件的转换","等待与重试态","所有终态"],"prompt":"用 Archify 生命周期模式建模这个对象。分开主进度、等待或中断状态和终态；用事件标注转换，并在真实存在时展示重试、取消、超时、成功和失败，不能隐藏任何结束方式。"},"signals":[["state machine",15],["object lifecycle",14],["status transition",11],["terminal state",9],["retry state",8],["状态机",15],["生命周期",13],["状态流转",11],["终态",9],["等待态",8],["重试状态",8]]},{"id":"deployment-lifecycle","type":"lifecycle","proof":"deployment-lifecycle","presentation":{"preset":"signal-flow","motion":"trace"},"title":"Deployment lifecycle","question":"What state is a release in, and what can happen next?","summary":"A deployment state model covering queued, building, verifying, approval, promotion, rollback, and terminal outcomes.","useWhen":"Release controllers, GitOps reconciliation, environment promotion, or deployment status APIs.","avoidWhen":"The question is the human/CI sequence of delivery actions rather than the deployment object state.","include":["queued and running states","verification and approval","promotion and rollback","success, failure, cancellation"],"prompt":"Use Archify lifecycle mode to model the deployment object. Show queued, building, verifying, waiting for approval, promoting, rolling back, and every terminal outcome. Label the events and guards that permit each transition.","en":{"title":"Deployment lifecycle","question":"What state is a release in, and what can happen next?","summary":"A deployment state model covering queued, building, verifying, approval, promotion, rollback, and terminal outcomes.","useWhen":"Release controllers, GitOps reconciliation, environment promotion, or deployment status APIs.","avoidWhen":"The question is the human/CI sequence of delivery actions rather than the deployment object state.","include":["queued and running states","verification and approval","promotion and rollback","success, failure, cancellation"],"prompt":"Use Archify lifecycle mode to model the deployment object. Show queued, building, verifying, waiting for approval, promoting, rolling back, and every terminal outcome. Label the events and guards that permit each transition."},"zh":{"title":"部署生命周期","question":"一次发布当前处于什么状态，下一步可能发生什么？","summary":"覆盖排队、构建、验证、审批、晋级、回滚和终态的部署状态模型。","useWhen":"适合发布控制器、GitOps 对账、环境晋级和部署状态 API。","avoidWhen":"如果重点是人员与 CI 的交付动作顺序，而不是部署对象状态，请用交付工作流。","include":["排队与执行态","验证与审批","晋级与回滚","成功、失败与取消"],"prompt":"用 Archify 生命周期模式建模部署对象。展示排队、构建、验证、等待审批、晋级、回滚以及所有终态，并标注允许每次状态转换的事件和守卫条件。"},"signals":[["deployment lifecycle",15],["release state",10],["promotion state",9],["approval status",8],["rollback state",10],["部署生命周期",15],["发布状态",10],["晋级",7],["审批状态",8],["回滚状态",10]]},{"id":"database-schema","type":"erd","proof":"orders","presentation":{"preset":"classic","motion":"static","views":"optional"},"title":"Database schema","question":"Which tables exist, what columns and keys do they carry, and how do they relate?","summary":"An entity-relationship map of tables with their complete column lists, key markers, and the cardinality between them.","useWhen":"Schema reviews, data-model onboarding, migration planning, or explaining a foreign-key graph.","avoidWhen":"The question is row-level movement between systems (data flow) or access order at runtime (sequence).","include":["tables with their complete column lists","primary, foreign, and unique key markers","cardinality and optionality at both ends","cards reserved for supplementary notes"],"prompt":"Use Archify ERD mode to model this schema. Show every physical column inside its table — the field list is this diagram's primary content, not a summary — and mark primary, foreign, and unique keys. Draw every foreign-key relationship with its cardinality and optionality at both ends, and group related tables into contiguous domain blocks. Keep cards for supplementary notes instead of moving columns out of the tables.","en":{"title":"Database schema","question":"Which tables exist, what columns and keys do they carry, and how do they relate?","summary":"An entity-relationship map of tables with their complete column lists, key markers, and the cardinality between them.","useWhen":"Schema reviews, data-model onboarding, migration planning, or explaining a foreign-key graph.","avoidWhen":"The question is row-level movement between systems (data flow) or access order at runtime (sequence).","include":["tables with their complete column lists","primary, foreign, and unique key markers","cardinality and optionality at both ends","cards reserved for supplementary notes"],"prompt":"Use Archify ERD mode to model this schema. Show every physical column inside its table — the field list is this diagram's primary content, not a summary — and mark primary, foreign, and unique keys. Draw every foreign-key relationship with its cardinality and optionality at both ends, and group related tables into contiguous domain blocks. Keep cards for supplementary notes instead of moving columns out of the tables."},"zh":{"title":"数据库表结构","question":"有哪些表、各自带哪些字段和键、彼此如何关联？","summary":"用实体关系图展示表及其完整字段清单、键标记和表之间的基数关系。","useWhen":"适合表结构评审、数据模型上手、迁移规划和解释外键关系图。","avoidWhen":"如果重点是系统之间的行级数据流动或运行期访问顺序，请用数据流图或时序图。","include":["表及其完整字段清单","主键、外键、唯一键标记","两端的基数与可选性","卡片只放补充说明"],"prompt":"用 Archify ERD 模式建模这份表结构。每张表的完整物理字段都画在表内——字段清单是这张图的主要内容，不是摘要——并标注主键、外键和唯一键。为每条外键关系画出两端的基数和可选性，把相关表组织成连续的领域块。卡片只保留补充说明，不要用它把字段移出表外。"},"signals":[["entity relationship",14],["er diagram",15],["database schema",13],["table schema",12],["foreign key",11],["primary key",9],["cardinality",9],["实体关系图",15],["ER 图",15],["表结构",13],["数据库设计",12],["外键",11],["主键",9],["实体关系",12]]},{"id":"payment-modules","type":"class","proof":"payments","presentation":{"preset":"classic","motion":"trace"},"title":"Payment module types","question":"Which contracts exist, who implements them, and how do the types depend on each other?","summary":"A class diagram of services and gateways: one payment contract, two implementations, and the order service that depends on the contract.","useWhen":"Explaining an API contract, reviewing an inheritance or implementation graph, or onboarding developers to a module boundary.","avoidWhen":"The question is row-level data shape (ERD), runtime call order (sequence), or where code lives in a repository (tree).","include":["types with their key members","interfaces for contracts","implements and dependency arrows","one clear dependency direction"],"prompt":"Use Archify class mode to model these types. Show each service or gateway as a type with the members the reader needs, introduce an interface for the payment contract, and draw explicit implements and depends-on relationships so the dependency direction is unambiguous. Do not invent members the code does not support.","en":{"title":"Payment module types","question":"Which contracts exist, who implements them, and how do the types depend on each other?","summary":"A class diagram of services and gateways: one payment contract, two implementations, and the order service that depends on the contract.","useWhen":"Explaining an API contract, reviewing an inheritance or implementation graph, or onboarding developers to a module boundary.","avoidWhen":"The question is row-level data shape (ERD), runtime call order (sequence), or where code lives in a repository (tree).","include":["types with their key members","interfaces for contracts","implements and dependency arrows","one clear dependency direction"],"prompt":"Use Archify class mode to model these types. Show each service or gateway as a type with the members the reader needs, introduce an interface for the payment contract, and draw explicit implements and depends-on relationships so the dependency direction is unambiguous. Do not invent members the code does not support."},"zh":{"title":"支付模块类型","question":"有哪些契约、谁实现了它们、类型之间如何依赖？","summary":"用类图表达服务与网关：一个支付契约、两个实现，以及依赖该契约的订单服务。","useWhen":"适合解释 API 契约、评审继承或实现关系图、梳理模块边界。","avoidWhen":"如果重点是字段级数据形状（ERD）、运行期调用顺序（时序图）或代码在仓库中的位置（树图），请换其他配方。","include":["类型及其关键成员","契约用接口表达","实现与依赖箭头","明确的依赖方向"],"prompt":"用 Archify 类图模式建模这些类型。每个服务或网关画成带关键成员的类型，为支付契约引入接口，并明确画出实现和依赖关系，让依赖方向一目了然。不要编造代码中不存在的成员。"},"signals":[["class diagram",15],["implements",11],["dependency",9],["type relationships",12],["类图",15],["接口",12],["实现关系",12],["依赖关系",10],["类型关系",11]]},{"id":"platform-hierarchy","type":"tree","proof":"payment-platform","presentation":{"preset":"classic","motion":"trace"},"title":"Payment platform hierarchy","question":"How is the platform decomposed, and what does each branch contain?","summary":"A single-parent tree of the payment platform: capability groups, the capabilities inside each, and where refunds and reconciliation sit.","useWhen":"Repository orientation, capability reviews, module inventories, or explaining a service breakdown.","avoidWhen":"The question is how components call each other (architecture) or how types depend on contracts (class).","include":["one root with clear levels","one parent per non-root node","capability groups as branches","leaf contents stated, not implied"],"prompt":"Use Archify tree mode to draw this single-parent hierarchy. Give every non-root node exactly one parent, group siblings under capability branches, and state what each leaf contains. Do not invent branches the evidence does not support.","en":{"title":"Payment platform hierarchy","question":"How is the platform decomposed, and what does each branch contain?","summary":"A single-parent tree of the payment platform: capability groups, the capabilities inside each, and where refunds and reconciliation sit.","useWhen":"Repository orientation, capability reviews, module inventories, or explaining a service breakdown.","avoidWhen":"The question is how components call each other (architecture) or how types depend on contracts (class).","include":["one root with clear levels","one parent per non-root node","capability groups as branches","leaf contents stated, not implied"],"prompt":"Use Archify tree mode to draw this single-parent hierarchy. Give every non-root node exactly one parent, group siblings under capability branches, and state what each leaf contains. Do not invent branches the evidence does not support."},"zh":{"title":"支付平台层级","question":"平台如何拆分，每个分支包含什么？","summary":"支付平台的单亲树：能力分组、每组内的能力，以及退款与对账的位置。","useWhen":"适合仓库梳理、能力评审、模块盘点或解释服务拆分。","avoidWhen":"如果重点是组件之间如何互相调用（架构图）或类型如何依赖契约（类图），请换其他配方。","include":["一个根节点与清晰的层级","每个非根节点只有一个父节点","能力分组作为分支","叶子节点的内容要写明"],"prompt":"用 Archify 树图模式绘制这个单亲层级。每个非根节点只有一个父节点，兄弟节点归入能力分支，并写明每个叶子包含什么。不要编造证据不支持的分支。"},"signals":[["tree diagram",15],["hierarchy",13],["repository structure",12],["module breakdown",12],["capability breakdown",12],["containment",9],["树图",15],["层级",13],["仓库结构",12],["模块拆分",12],["能力拆分",12],["包含关系",9]]},{"id":"incident-timeline","type":"timeline","proof":"payment-incident","presentation":{"preset":"classic","motion":"trace"},"title":"Payment incident timeline","question":"When did the incident unfold, in which lane, and how far apart were the events?","summary":"A timestamped incident review: deploy, alert, rollback, recovery, and closure across release, monitoring, and response lanes.","useWhen":"Incident reviews, release histories, audit narratives, or any question that starts with \"when\".","avoidWhen":"The question is exact call order between services (sequence) or state-machine transitions without wall-clock time (lifecycle).","include":["timestamps with time zone","events grouped by source lane","whether times are observed or illustrative","a single chronological axis"],"prompt":"Use Archify timeline mode to lay out this history. Give every event a timestamp with its time zone, place events in source lanes, and label whether the times are observed or illustrative. Do not invent timestamps the record does not support.","en":{"title":"Payment incident timeline","question":"When did the incident unfold, in which lane, and how far apart were the events?","summary":"A timestamped incident review: deploy, alert, rollback, recovery, and closure across release, monitoring, and response lanes.","useWhen":"Incident reviews, release histories, audit narratives, or any question that starts with \"when\".","avoidWhen":"The question is exact call order between services (sequence) or state-machine transitions without wall-clock time (lifecycle).","include":["timestamps with time zone","events grouped by source lane","whether times are observed or illustrative","a single chronological axis"],"prompt":"Use Archify timeline mode to lay out this history. Give every event a timestamp with its time zone, place events in source lanes, and label whether the times are observed or illustrative. Do not invent timestamps the record does not support."},"zh":{"title":"支付事故时间线","question":"事故何时展开、发生在哪条泳道、事件之间相隔多久？","summary":"带时间戳的事故复盘：部署、告警、回滚、恢复与关闭，分布在发布、监控和响应泳道。","useWhen":"适合事故复盘、发布历史、审计叙述，或任何以\"何时\"开头的问题。","avoidWhen":"如果重点是服务之间的精确调用顺序（时序图）或没有墙钟时间的状态机流转（生命周期），请换其他配方。","include":["带时区的时间戳","事件按来源泳道分组","注明时间是实测还是示意","一条按时间排列的主轴"],"prompt":"用 Archify 时间线模式排布这段历史。每个事件都给出带时区的时间戳，放入来源泳道，并注明时间是实测还是示意。不要编造记录中不存在的时间。"},"signals":[["timeline",14],["incident timeline",16],["release history",13],["postmortem",12],["when did",9],["chronology",12],["时间线",14],["事故时间线",16],["发布历史",13],["复盘",12],["先后顺序",10]]},{"id":"checkout-timings","type":"waterfall","proof":"checkout-request","presentation":{"preset":"classic","motion":"trace"},"title":"Checkout request execution","question":"Where did the request spend its time, and which steps ran concurrently?","summary":"An execution waterfall of one checkout request: sequential spans, concurrent lookups, and the nested parent span.","useWhen":"Latency reviews, performance narratives, agent-run timing, or answering \"where did the time go\".","avoidWhen":"The question is event chronology across days (timeline) or message order between participants (sequence).","include":["spans with start and duration","concurrency shown by overlap","nesting for parent spans","whether timings are measured or illustrative"],"prompt":"Use Archify waterfall mode to chart this run. Give every span its start time and duration, let overlapping spans show concurrency, and nest child spans under their parent. State whether the timings are measured or illustrative, and do not invent durations the record does not support.","en":{"title":"Checkout request execution","question":"Where did the request spend its time, and which steps ran concurrently?","summary":"An execution waterfall of one checkout request: sequential spans, concurrent lookups, and the nested parent span.","useWhen":"Latency reviews, performance narratives, agent-run timing, or answering \"where did the time go\".","avoidWhen":"The question is event chronology across days (timeline) or message order between participants (sequence).","include":["spans with start and duration","concurrency shown by overlap","nesting for parent spans","whether timings are measured or illustrative"],"prompt":"Use Archify waterfall mode to chart this run. Give every span its start time and duration, let overlapping spans show concurrency, and nest child spans under their parent. State whether the timings are measured or illustrative, and do not invent durations the record does not support."},"zh":{"title":"结账请求执行","question":"这次请求的时间花在哪里，哪些步骤在并发执行？","summary":"一次结账请求的执行瀑布图：顺序时间段、并发查询，以及嵌套的父时间段。","useWhen":"适合延迟评审、性能叙述、智能体运行计时，或回答\"时间花在哪里\"。","avoidWhen":"如果重点是跨天的事件先后（时间线）或参与者之间的消息顺序（时序图），请换其他配方。","include":["时间段及其开始与时长","重叠表示并发","父子时间段的嵌套","注明耗时是实测还是示意"],"prompt":"用 Archify 瀑布图模式绘制这次运行。每个时间段给出开始时间和时长，用重叠表示并发，子时间段嵌套在父级之下。注明耗时是实测还是示意，不要编造记录中不存在的时长。"},"signals":[["waterfall",14],["latency breakdown",15],["timing",12],["duration",12],["where time went",13],["瀑布图",14],["耗时",13],["时长",12],["延迟拆解",15],["时间段",11]]},{"id":"layout-repair","type":"architecture","proof":"web-app","presentation":{"preset":"classic","motion":"static"},"title":"Layout repair","question":"Why does the existing diagram overflow, overlap, or route through nodes, and what should be fixed first?","summary":"Repair an existing diagram in its current mode using validation diagnostics, explicit waypoint semantics, and a measured desktop viewport budget.","useWhen":"An existing architecture, workflow, sequence, dataflow, or lifecycle diagram needs layout repair; keep its diagram type and presentation settings.","avoidWhen":"The task is choosing a new diagram type. Do not change topology, delete meaningful labels, or hide overflow just to pass checks.","include":["repair order: schema → overlap → direction → crossings → labels","via contract: absolute [x, y] intermediate points; route = [start, ...via, end]","desktop viewport budget for the complete page, including header and necessary cards","validate after each edit, then inspect the final HTML in a browser"],"prompt":"Use Archify to repair this existing diagram while preserving its diagram type, topology, meaningful labels, and presentation settings. Follow references/authoring-contract.md in this order: (1) schema and missing/invalid meta.quality_profile; (2) node overlap or out-of-range placement; (3) edge-through-node and endpoint-direction errors; (4) crossings, ambiguous corridors, border runs, excessive detours, and route rhythm; (5) labels: label-to-node, label-to-label, then label-to-route clearance. Run validate after every edit and use diagnostics[] code, subject, evidence, and supportedFixes; apply one diagnosed geometry control at a time. Where the current schema supports via, it is an ordered array of absolute SVG [x, y] intermediate points: the route is [start, ...via, end], with start/end supplied by the node anchors. Explicit via points override automatic routing; they are not offsets or a request for automatic obstacle avoidance. For an orthogonal repair, align adjacent points on the same x or y and make the first/final segment respect fromSide/toSide; use only controls supported by the current diagram mode. Follow references/delivery-contract.md for the viewport budget: check 1440×900, 1600×1000, 1920×1080, and 2048×1320; require document.documentElement.scrollWidth \u003c= window.innerWidth. Prefer document.documentElement.scrollHeight \u003c= window.innerHeight, but preserve a Reader-declared readable vertical page scroll when browser-check explicitly accepts it after reaching the projected-text floor. Budget the entire page, including header, diagram, and necessary cards. Repair every other overflow by removing only redundant content or compacting spacing first; do not hide overflow, clip content, introduce an internal diagram scroller, stretch the SVG, or shrink typography to force a pass. Let finalize run the required browser evidence; run perceptual visual review only when requested or escalated by the delivery contract.","en":{"title":"Layout repair","question":"Why does the existing diagram overflow, overlap, or route through nodes, and what should be fixed first?","summary":"Repair an existing diagram in its current mode using validation diagnostics, explicit waypoint semantics, and a measured desktop viewport budget.","useWhen":"An existing architecture, workflow, sequence, dataflow, or lifecycle diagram needs layout repair; keep its diagram type and presentation settings.","avoidWhen":"The task is choosing a new diagram type. Do not change topology, delete meaningful labels, or hide overflow just to pass checks.","include":["repair order: schema → overlap → direction → crossings → labels","via contract: absolute [x, y] intermediate points; route = [start, ...via, end]","desktop viewport budget for the complete page, including header and necessary cards","validate after each edit, then inspect the final HTML in a browser"],"prompt":"Use Archify to repair this existing diagram while preserving its diagram type, topology, meaningful labels, and presentation settings. Follow references/authoring-contract.md in this order: (1) schema and missing/invalid meta.quality_profile; (2) node overlap or out-of-range placement; (3) edge-through-node and endpoint-direction errors; (4) crossings, ambiguous corridors, border runs, excessive detours, and route rhythm; (5) labels: label-to-node, label-to-label, then label-to-route clearance. Run validate after every edit and use diagnostics[] code, subject, evidence, and supportedFixes; apply one diagnosed geometry control at a time. Where the current schema supports via, it is an ordered array of absolute SVG [x, y] intermediate points: the route is [start, ...via, end], with start/end supplied by the node anchors. Explicit via points override automatic routing; they are not offsets or a request for automatic obstacle avoidance. For an orthogonal repair, align adjacent points on the same x or y and make the first/final segment respect fromSide/toSide; use only controls supported by the current diagram mode. Follow references/delivery-contract.md for the viewport budget: check 1440×900, 1600×1000, 1920×1080, and 2048×1320; require document.documentElement.scrollWidth \u003c= window.innerWidth. Prefer document.documentElement.scrollHeight \u003c= window.innerHeight, but preserve a Reader-declared readable vertical page scroll when browser-check explicitly accepts it after reaching the projected-text floor. Budget the entire page, including header, diagram, and necessary cards. Repair every other overflow by removing only redundant content or compacting spacing first; do not hide overflow, clip content, introduce an internal diagram scroller, stretch the SVG, or shrink typography to force a pass. Let finalize run the required browser evidence; run perceptual visual review only when requested or escalated by the delivery contract."},"zh":{"title":"布局修复","question":"现有图为什么仍然溢出、重叠或连线穿过节点，应该先修什么？","summary":"保留现有图表模式，依据验证诊断、途经点语义和实测桌面视口预算修复布局。","useWhen":"已有架构图、工作流、时序图、数据流或生命周期图需要修复布局；保留原来的图表类型和表现设置。","avoidWhen":"任务是为新图选择类型时不要使用。不要为了通过检查改变拓扑、删除有意义的标签或隐藏溢出。","include":["修复顺序：schema → 重叠 → 方向 → 交叉 → 标签","via 契约：绝对 [x, y] 中间点；路径 = [start, ...via, end]","包含标题和必要卡片的整页桌面视口预算","每次修改后 validate，最终在浏览器中检查 HTML"],"prompt":"用 Archify 修复这张现有图，保留图表类型、拓扑、有意义的标签和表现设置。遵循 references/authoring-contract.md 的顺序：(1) schema 错误及缺失或无效的 meta.quality_profile；(2) 节点重叠或越界；(3) 连线穿过节点及端点方向错误；(4) 交叉、含混的共享通道、贴边走线、过度绕行和转弯节奏；(5) 标签与节点、标签与标签、标签与连线的间距。每次修改后运行 validate，依据 diagnostics[] 的 code、subject、evidence 和 supportedFixes，每次只应用一项有诊断依据的几何控制。当前 schema 支持 via 时，它是按顺序排列的绝对 SVG [x, y] 中间点数组：路径为 [start, ...via, end]，起终点由节点锚点提供。显式 via 会覆盖自动路由，不是偏移量，也不会请求自动绕障。修复正交走线时，相邻点应共享 x 或 y，首尾线段应遵守 fromSide/toSide；只使用当前模式支持的控制字段。视口预算遵循 references/delivery-contract.md：检查 1440×900、1600×1000、1920×1080 和 2048×1320，要求 document.documentElement.scrollWidth \u003c= window.innerWidth。优先满足 document.documentElement.scrollHeight \u003c= window.innerHeight；如果 browser-check 明确确认 Reader 已达到投影文字下限并接受可读的页面纵向滚动，则保留该滚动。预算覆盖整页，包括标题、主图和必要卡片。其他溢出先通过移除冗余内容或压缩间距修复，不得靠隐藏溢出、裁切、内部滚动区、拉伸 SVG 或缩小字体强行通过。让 finalize 执行必需的浏览器证据；只在用户要求或 delivery contract 规定的升级条件下进行感知视觉审阅。"},"signals":[["layout repair",20],["repair order",20],["fix order",20],["viewport overflow",20],["overflow",16],["scrollheight",16],["scrollwidth",16],["overlap",16],["label overlap",20],["edge through node",20],["crossing",8],["via",7],["waypoint",14],["布局修复",20],["修复顺序",20],["视口溢出",20],["溢出",16],["滚动高度",16],["滚动宽度",16],["重叠",16],["标签重叠",20],["连线穿过节点",20],["连线穿节点",20],["交叉",8],["途经点",14],["路径点",14],["拐点",14]]}]</script><script>// Shared only by the website copy controls. A failed browser API must never
+// become a successful UI receipt; the legacy fallback can also fail or throw.
+window.ArchifyClipboard = {
+  async copy(text, isCurrent = () => true) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    if (!isCurrent()) return false;
+    const focus = document.activeElement;
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.readOnly = true;
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    try {
+      document.body.appendChild(area);
+      area.focus({ preventScroll: true });
+      area.select();
+      return document.execCommand('copy') === true;
+    } catch (_) {
+      return false;
+    } finally {
+      area.remove();
+      if (focus instanceof HTMLElement && focus.isConnected) focus.focus({ preventScroll: true });
+    }
+  }
+};
+
+(function () {
+  const attempts = new WeakMap();
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-copy-markdown]');
+    if (!button) return;
+    const status = document.getElementById(button.getAttribute('aria-describedby'));
+    const attempt = (attempts.get(button) || 0) + 1;
+    attempts.set(button, attempt);
+    status.textContent = '';
+    const isCurrent = () => attempts.get(button) === attempt && button.isConnected;
+    const ok = await window.ArchifyClipboard.copy(button.dataset.copyMarkdown, isCurrent);
+    if (!isCurrent()) return;
+    status.textContent = document.documentElement.lang.startsWith('zh')
+      ? (ok ? '已复制到剪贴板。' : '复制失败，请手动选择文本。')
+      : (ok ? 'Copied to clipboard.' : 'Copy failed. Select the text manually.');
+  });
+})();
+
+
+    (function () {
+      'use strict';
+      var recipes = JSON.parse(document.getElementById('guide-data').textContent);
+      var types = Array.from(new Set(recipes.map(function (recipe) { return recipe.type; })));
+      var colors = { architecture:'var(--hue-cyan)', workflow:'var(--hue-emerald)', sequence:'var(--hue-violet)', dataflow:'var(--hue-amber)', lifecycle:'var(--hue-rose)', erd:'var(--hue-emerald)', class:'var(--hue-rose)', tree:'var(--hue-emerald)', timeline:'var(--hue-cyan)', waterfall:'var(--hue-violet)' };
+      var language = ArchifySiteLanguage.read();
+      var activeType = 'all';
+      var lastRecipe = null;
+      var copy = JSON.parse(document.getElementById('site-copy').textContent);
+      var languageStateKey = 'archify-guide-language-state.v1';
+
+      // A language navigation may carry one short-lived draft within this tab.
+      // Consume before validating so a stale or unrelated visit cannot reuse it.
+      function restoreLanguageState() {
+        try {
+          var raw = sessionStorage.getItem(languageStateKey);
+          sessionStorage.removeItem(languageStateKey);
+          var state = raw ? JSON.parse(raw) : null;
+          if (!state || state.to !== window.location.href || !Number.isFinite(state.at) || Date.now() - state.at > 30000 || state.at > Date.now()) return;
+          if (typeof state.scenario === 'string' && state.scenario.length <= 65536) document.getElementById('scenario').value = state.scenario;
+          if (state.activeType === 'all' || types.indexOf(state.activeType) >= 0) activeType = state.activeType;
+          lastRecipe = recipes.find(function (recipe) { return recipe.id === state.recipe; }) || null;
+        } catch (_) {}
+      }
+      function saveLanguageState(event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        try {
+          var scenario = document.getElementById('scenario').value;
+          if (scenario.length > 65536) return;
+          var destination = new URL(document.getElementById('language').href);
+          var current = new URL(window.location.href);
+          current.searchParams.delete('lang');
+          destination.search = current.search;
+          destination.hash = current.hash;
+          sessionStorage.setItem(languageStateKey, JSON.stringify({
+            to: destination.href, at: Date.now(), scenario: scenario,
+            activeType: activeType, recipe: lastRecipe ? lastRecipe.id : null,
+          }));
+        } catch (_) {}
+      }
+
+      function t(key) { return copy[language][key]; }
+      function local(recipe) { return Object.assign({}, recipe, recipe[language]); }
+      function normalize(value) { return String(value || '').normalize('NFKC').toLowerCase().replace(/[\s_]+/g,' ').trim(); }
+      function rank(query) {
+        var text = normalize(query);
+        return recipes.map(function (recipe,index) {
+          var score = 0, matched = [];
+          if (text === recipe.id || text === recipe.id.replace(/-/g,' ')) { score = 100; matched = [recipe.id]; }
+          else recipe.signals.forEach(function (signal) { if (text.includes(normalize(signal[0]))) { score += signal[1]; matched.push(signal[0]); } });
+          return { recipe:recipe, score:score, matched:matched, index:index };
+        }).sort(function (a,b) { return b.score - a.score || a.index - b.index; });
+      }
+      function recommendation(query) {
+        var ranked = rank(query), winner = ranked[0].score > 0 ? ranked[0] : { recipe:recipes[0], score:0, matched:[] };
+        return { recipe:winner.recipe, confidence:winner.score >= 14 ? 'high' : winner.score >= 7 ? 'medium' : 'low', alternatives:ranked.filter(function (entry) { return entry.recipe.id !== winner.recipe.id && entry.score > 0; }).slice(0,2) };
+      }
+      function escapeHtml(value) { var node = document.createElement('span'); node.textContent = String(value); return node.innerHTML; }
+      function renderSamples() {
+        document.getElementById('samples').innerHTML = t('samples').map(function (sample) { return '<button class="chip" type="button" data-query="'+escapeHtml(sample[1])+'">'+escapeHtml(sample[0])+'</button>'; }).join('');
+      }
+      function renderFilters() {
+        var labels = {"en":{"architecture":"Architecture","workflow":"Workflow","sequence":"Sequence","dataflow":"Data flow","lifecycle":"Lifecycle","erd":"Entity-relationship","class":"Class","tree":"Tree","timeline":"Timeline","waterfall":"Waterfall"},"zh":{"architecture":"架构图","workflow":"工作流","sequence":"时序图","dataflow":"数据流","lifecycle":"生命周期","erd":"实体关系图","class":"类图","tree":"树图","timeline":"时间线","waterfall":"瀑布图"}};
+        document.getElementById('filters').innerHTML = ['all'].concat(types).map(function (type) { return '<button class="filter '+(activeType === type ? 'active':'')+'" type="button" aria-pressed="'+(activeType === type)+'" data-filter="'+type+'">'+escapeHtml(type === 'all' ? t('all') : labels[language][type])+'</button>'; }).join('');
+      }
+      function updateFilters() {
+        document.querySelectorAll('[data-filter]').forEach(function (filter) {
+          var selected = filter.dataset.filter === activeType;
+          filter.classList.toggle('active', selected);
+          filter.setAttribute('aria-pressed', String(selected));
+        });
+      }
+      function renderCards() {
+        var visible = recipes.filter(function (recipe) { return activeType === 'all' || recipe.type === activeType; });
+        document.getElementById('cards').innerHTML = visible.map(function (raw) {
+          var recipe = local(raw);
+          return '<button class="card" type="button" data-recipe="'+recipe.id+'" style="--type-color:'+colors[recipe.type]+'"><span class="card-type">'+escapeHtml(recipe.type)+'</span><h3>'+escapeHtml(recipe.title)+'</h3><p class="card-question">'+escapeHtml(recipe.question)+'</p><p class="card-summary">'+escapeHtml(recipe.summary)+'</p><span class="card-foot"><span>'+escapeHtml(recipe.presentation.preset)+' · '+escapeHtml(recipe.presentation.motion)+'</span><span>'+escapeHtml(recipe.proof ? t('proofReady') : t('open'))+' ↗</span></span></button>';
+        }).join('');
+      }
+      function renderResult(rawRecipe, confidence, alternatives) {
+        var recipe = local(rawRecipe);
+        lastRecipe = rawRecipe;
+        var alt = alternatives || [];
+        var html = '<div class="result-main"><div><span class="result-kicker">'+escapeHtml(t('recommended'))+' · '+escapeHtml(confidence)+' '+escapeHtml(t('confidence'))+'</span><h3 id="result-title" tabindex="-1">'+escapeHtml(recipe.title)+'</h3><p class="result-question">'+escapeHtml(recipe.question)+'</p><p class="result-summary">'+escapeHtml(recipe.summary)+'</p>'+(recipe.proof ? '<a class="proof-link" href="'+ArchifySiteLanguage.page('gallery', '#proof-'+encodeURIComponent(recipe.proof))+'">'+escapeHtml(t('proofLink'))+'</a>' : '')+'</div><div class="boundary"><div class="boundary-item"><small>'+escapeHtml(t('use'))+'</small><p>'+escapeHtml(recipe.useWhen)+'</p></div><div class="boundary-item avoid"><small>'+escapeHtml(t('avoid'))+'</small><p>'+escapeHtml(recipe.avoidWhen)+'</p></div></div></div>';
+        html += '<div class="result-grid"><div class="checklist"><div class="mini-heading">'+escapeHtml(t('must'))+'</div><ul>'+recipe.include.map(function (item) { return '<li>'+escapeHtml(item)+'</li>'; }).join('')+'</ul><div class="presentation"><span class="tag">'+escapeHtml(recipe.type)+'</span><span class="tag">'+escapeHtml(recipe.presentation.preset)+'</span><span class="tag">'+escapeHtml(recipe.presentation.motion)+'</span></div></div>';
+        html += '<div class="prompt-box"><div class="prompt-bar"><div class="mini-heading" style="margin:0">'+escapeHtml(t('prompt'))+'</div><button class="copy" id="copy-prompt" aria-describedby="prompt-copy-status" type="button">'+escapeHtml(t('copyPrompt'))+'</button></div><p id="prompt-copy-status" class="copy-status" role="status" aria-live="polite"></p><p class="prompt-text">'+escapeHtml(recipe.prompt)+'</p></div></div>';
+        if (alt.length) html += '<div class="alternatives">'+escapeHtml(t('alternatives'))+alt.map(function (entry) { var item=local(entry.recipe); return '<button type="button" data-alt="'+item.id+'">'+escapeHtml(item.title)+' ['+item.type+']</button>'; }).join('')+'</div>';
+        var result = document.getElementById('result');
+        result.innerHTML = html;
+        result.classList.add('visible');
+      }
+      function runRecommendation() {
+        var query = document.getElementById('scenario').value.trim();
+        if (!query) { document.getElementById('scenario').focus(); return; }
+        var picked = recommendation(query);
+        renderResult(picked.recipe,picked.confidence,picked.alternatives);
+      }
+      function applyLanguage(next) {
+        language = ArchifySiteLanguage.write(next);
+        document.documentElement.lang = language === 'zh' ? 'zh-Hans' : 'en';
+        document.getElementById('language').textContent = language === 'zh' ? 'EN' : '中文';
+        document.getElementById('language').setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换到中文');
+        document.querySelectorAll('[data-en][data-zh]').forEach(function (node) { node.textContent=node.getAttribute(language === 'zh' ? 'data-zh' : 'data-en'); });
+        document.querySelectorAll('[data-i18n]').forEach(function (node) { node.textContent=t(node.dataset.i18n); });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (node) { node.innerHTML=t(node.dataset.i18nHtml); });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) { node.placeholder=t(node.dataset.i18nPlaceholder); });
+        renderSamples(); renderFilters(); renderCards();
+        if (lastRecipe) renderResult(lastRecipe,'selected',[]);
+      }
+      var copyAttempt = 0;
+      async function copyPrompt() {
+        if (!lastRecipe) return;
+        var text = local(lastRecipe).prompt, recipe = lastRecipe;
+        var button = document.getElementById('copy-prompt');
+        var status = document.getElementById('prompt-copy-status');
+        var attempt = ++copyAttempt;
+        status.textContent = '';
+        var isCurrent = function () { return attempt === copyAttempt && button.isConnected && recipe === lastRecipe; };
+        var ok = await ArchifyClipboard.copy(text, isCurrent);
+        if (isCurrent()) status.textContent = t(ok ? 'copySuccess' : 'copyFailure');
+      }
+      document.getElementById('recommend').addEventListener('click',runRecommendation);
+      document.getElementById('clear').addEventListener('click',function () { document.getElementById('scenario').value=''; document.getElementById('result').classList.remove('visible'); lastRecipe=null; });
+      document.getElementById('scenario').addEventListener('keydown',function (event) { if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') runRecommendation(); });
+      document.getElementById('samples').addEventListener('click',function (event) { var chip=event.target.closest('[data-query]'); if (!chip) return; document.getElementById('scenario').value=chip.dataset.query; runRecommendation(); });
+      document.getElementById('filters').addEventListener('click',function (event) { var filter=event.target.closest('[data-filter]'); if (!filter) return; activeType=filter.dataset.filter; updateFilters(); renderCards(); });
+      document.getElementById('cards').addEventListener('click',function (event) { var card=event.target.closest('[data-recipe]'); if (!card) return; var recipe=recipes.find(function (item) { return item.id === card.dataset.recipe; }); renderResult(recipe,'selected',[]); document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'}); });
+      document.getElementById('result').addEventListener('click',function (event) { if (event.target.id === 'copy-prompt') copyPrompt(); var alt=event.target.closest('[data-alt]'); if (alt) {
+        // Only recover focus when this activation removes the focused control.
+        var restoreFocus = document.activeElement === alt;
+        renderResult(recipes.find(function (item) { return item.id === alt.dataset.alt; }),'selected',[]);
+        if (restoreFocus) document.getElementById('result-title').focus();
+      } });
+      document.getElementById('language').addEventListener('click', saveLanguageState);
+      restoreLanguageState();
+      applyLanguage(language);
+    }());
+</script><script>
+    // 推荐逻辑和配方仍来自官网，普通站点导航使用原来的公开地址。
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      const href = link?.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      const url = new URL(href, 'https://archify.si/');
+      if (url.protocol !== 'https:') return;
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }, true);
+  </script></body>
+</html>

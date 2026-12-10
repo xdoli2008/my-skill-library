@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/heydamir/unslop",
+  "directory": "skills/unslop",
+  "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+  "files": {
+    "SKILL.md": "aa7d9af98332b4fc088a63d074d50b5a90e815af",
+    "agents/openai.yaml": "cfecf69e9d784ae3b2edee8efc4a20eb4eb89370",
+    "references/cjk.md": "98602df16c5ad1c3c0035d6a5c81e3258c59a0ed",
+    "references/effects.md": "d40f9e23d37ec28a53fc2987768156967ccbaa21",
+    "references/refs.md": "e6c23aa433b9ef191a75f16a65ce1b4b1a2a8505",
+    "references/refs/beacon-engraving.webp": "cf8af41fa080808a3f715e8f3d7d58ea789abd1e",
+    "references/refs/meadow-3d.webp": "d8284c8d16fb3fd5f4436adbb04e8119819e36f1",
+    "references/refs/story-dashboard-frames.webp": "b9a08721f366269b234727d4f6eddc403a85fc21",
+    "references/refs/unslop-dashboard-after.webp": "9836639938830aac335963b8d1536178bc107fce",
+    "references/refs/unslop-hero-after.webp": "ad9059318bd3ca85b008a622090f495ad42cf12e",
+    "references/rtl.md": "4e635e70aaa5b862b92c121124316e75ee71a7af",
+    "references/signs.md": "7b6ab40d8684a63c2156ed6910abcc960cf29c42",
+    "references/tokens.md": "3d0459a464e6cde9fcf66e27e2c16f41b771b244",
+    "references/visuals.md": "d7e89c14ddc675def22a46435ef1f2053d8d9362",
+    "scripts/snapshot.mjs": "e30badcde225bdfc017bc7c342f8fd04fdf88131",
+    "scripts/story-path.mjs": "3d25b67709ce958e7d85345d3d34b9dc40229dc8",
+    "scripts/story.mjs": "ce0f3d3b6cef9dfaf6a0cd66e7d3814d4dc46507"
+  }
+}

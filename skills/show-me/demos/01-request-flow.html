@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>技能库复制流程示意</title><link rel="stylesheet" href="common.css"><script src="common.js" defer></script></head>
+<body><main>
+  <span class="eyebrow">自建示意 · 调用流程</span><h1>从案例到剪贴板</h1>
+  <p class="intro">以技能库当前页面为例；选择步骤查看职责。</p>
+  <div class="flow">
+    <button class="step" aria-pressed="true" data-detail="server.mjs 的 catalog() 读取技能信息、案例和原始 SKILL.md 的真实路径，返回给页面。"><span class="number">01 / 读取</span><strong>加载目录</strong><small>本地服务 → 页面</small></button>
+    <button class="step" aria-pressed="false" data-detail="app.js 的 selectExample() 保存当前案例，renderCases() 更新提示词和演示。"><span class="number">02 / 选择</span><strong>选中案例</strong><small>页面状态 → 预览</small></button>
+    <button class="step" aria-pressed="false" data-detail="app.js 的 copy(true) 将技能文件的绝对路径与所选案例提示词组合成指令。"><span class="number">03 / 组合</span><strong>生成指令</strong><small>原文路径 + 提示词</small></button>
+    <button class="step" aria-pressed="false" data-detail="copyText() 使用浏览器剪贴板；写入失败时显示原因并提供可手动复制的文本。"><span class="number">04 / 复制</span><strong>写入剪贴板</strong><small>成功提示 / 手动复制</small></button>
+  </div><div id="detail" class="detail" role="status">server.mjs 的 catalog() 读取技能信息、案例和原始 SKILL.md 的真实路径，返回给页面。</div>
+  <p class="hint">此图是技能库自建示意，复制案例后 Agent 会重新读取实际代码。</p>
+</main></body></html>

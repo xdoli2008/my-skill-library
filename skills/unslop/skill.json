@@ -1,0 +1,69 @@
+{
+  "name": "unslop · 界面设计优化",
+  "summary": "审查并改善模板化或 AI 痕迹明显的界面，形成符合产品的设计方向",
+  "category": "设计与前端",
+  "tags": ["unslop", "界面优化", "网页设计", "仪表盘", "落地页", "前端", "RTL"],
+  "attribution": {
+    "name": "Damir Sokolovsky (@heydamir)",
+    "url": "https://github.com/heydamir/unslop",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source": {
+    "repository": "https://github.com/heydamir/unslop",
+    "directory": "skills/unslop",
+    "verifiedCommit": "8091f22aaf303843caf45528541f746b4767e3de",
+    "commitUrl": "https://github.com/heydamir/unslop/commit/8091f22aaf303843caf45528541f746b4767e3de",
+    "verifiedAt": "2026-12-09",
+    "license": "CC-BY-4.0",
+    "author": "Damir Sokolovsky (@heydamir)"
+  },
+  "officialCases": {
+    "01-dashboard": {
+      "type": "仪表盘",
+      "url": "https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/examples/dashboard.html",
+      "source": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/examples/dashboard.html",
+      "referenceSource": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/unslop-dashboard-after.webp"
+    },
+    "02-hero": {
+      "type": "落地页",
+      "url": "https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/examples/hero.html",
+      "source": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/examples/hero.html",
+      "referenceSource": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/unslop-hero-after.webp"
+    },
+    "03-store": {
+      "type": "RTL 商城",
+      "url": "https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/examples/store.html",
+      "source": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/examples/store.html"
+    },
+    "04-beacon": {
+      "type": "视觉参考",
+      "url": "https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/beacon-engraving.webp",
+      "source": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/beacon-engraving.webp"
+    },
+    "05-meadow": {
+      "type": "视觉参考",
+      "url": "https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/meadow-3d.webp",
+      "source": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/meadow-3d.webp"
+    },
+    "06-story": {
+      "type": "过程视频参考",
+      "url": "https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/story-dashboard-frames.webp",
+      "source": "https://raw.githubusercontent.com/heydamir/unslop/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/references/refs/story-dashboard-frames.webp"
+    }
+  },
+  "caseInputs": {
+    "01-dashboard": "01-dashboard.html",
+    "02-hero": "02-hero.html",
+    "03-store": "03-store.html",
+    "04-beacon": "04-beacon.webp",
+    "05-meadow": "05-meadow.webp",
+    "06-story": "06-story.webp"
+  },
+  "demoLabels": {
+    "01-dashboard.html": "官方示例：改造前",
+    "01-dashboard.webp": "官方参考：改造后",
+    "02-hero.html": "官方示例：改造前",
+    "02-hero.webp": "官方视觉参考"
+  }
+}

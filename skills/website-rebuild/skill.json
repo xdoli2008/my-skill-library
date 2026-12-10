@@ -1,0 +1,68 @@
+{
+  "name": "website-rebuild · 网站逐行复刻",
+  "summary": "把获奖创意站按取证式流程复刻成可运行、可逐像素验收的工程",
+  "category": "设计与前端",
+  "tags": ["网站复刻", "WebGL", "逆向工程", "像素验收", "Wayback 抢救", "Next.js RSC", "前端"],
+  "sourceLanguage": "zh-CN",
+  "attribution": {
+    "name": "Boyang Hu (@boyang-hu)",
+    "url": "https://github.com/boyang-hu/website-rebuild-skill",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/boyang-hu/website-rebuild-skill/blob/main/LICENSE"
+  },
+  "source": {
+    "repository": "https://github.com/boyang-hu/website-rebuild-skill",
+    "directory": "skills/website-rebuild",
+    "release": "v0.3.26",
+    "verifiedCommit": "59f42969d57d44979a6a715400cf1df99a17de49",
+    "commitUrl": "https://github.com/boyang-hu/website-rebuild-skill/commit/59f42969d57d44979a6a715400cf1df99a17de49",
+    "releaseUrl": "https://github.com/boyang-hu/website-rebuild-skill/releases/tag/v0.3.26",
+    "verifiedAt": "2026-12-09",
+    "license": "MIT",
+    "author": "Boyang Hu (@boyang-hu)"
+  },
+  "officialCases": {
+    "01-lusion": {
+      "type": "自研 WebGL 引擎",
+      "url": "https://github.com/boyang-hu/website-rebuild-skill/blob/v0.3.26/docs/showcase/lusion.jpg",
+      "source": "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/v0.3.26/docs/showcase/lusion.jpg"
+    },
+    "02-airpodspro": {
+      "type": "webpack 逐字移植",
+      "url": "https://github.com/boyang-hu/website-rebuild-skill/blob/v0.3.26/docs/showcase/airpodspro.jpg",
+      "source": "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/v0.3.26/docs/showcase/airpodspro.jpg"
+    },
+    "03-hubtown": {
+      "type": "Theatre.js 长镜头",
+      "url": "https://github.com/boyang-hu/website-rebuild-skill/blob/v0.3.26/docs/showcase/hubtown.jpg",
+      "source": "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/v0.3.26/docs/showcase/hubtown.jpg"
+    },
+    "04-samsy": {
+      "type": "WebGPU 重资产场景",
+      "url": "https://github.com/boyang-hu/website-rebuild-skill/blob/v0.3.26/docs/showcase/samsy.jpg",
+      "source": "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/v0.3.26/docs/showcase/samsy.jpg"
+    },
+    "05-onenergy": {
+      "type": "headless CMS 站",
+      "url": "https://github.com/boyang-hu/website-rebuild-skill/blob/v0.3.26/docs/showcase/onenergy.jpg",
+      "source": "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/v0.3.26/docs/showcase/onenergy.jpg"
+    },
+    "06-raycastkbd": {
+      "type": "单会话源码化",
+      "url": "https://github.com/boyang-hu/website-rebuild-skill/blob/v0.3.26/docs/showcase/raycastkbd.jpg",
+      "source": "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/v0.3.26/docs/showcase/raycastkbd.jpg"
+    }
+  },
+  "caseTypes": {
+    "07-wayback-rescue": "死站存档抢救",
+    "08-rsc-reconstruction": "RSC 重构逆向"
+  },
+  "demoLabels": {
+    "01-lusion.jpg": "官方对拍：左为源站镜像，右为复刻侧",
+    "02-airpodspro.jpg": "官方对拍：首屏，9 个滚动检查点逐像素一致",
+    "03-hubtown.jpg": "官方对拍：实时渲染帧，差值落在噪声带内",
+    "04-samsy.jpg": "官方对拍：WebGPU 实时场景同刻渲染",
+    "05-onenergy.jpg": "官方对拍：页顶视频钉到同一帧",
+    "06-raycastkbd.jpg": "官方对拍：懒加载占位条两侧一致"
+  }
+}

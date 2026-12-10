@@ -1,0 +1,19 @@
+{
+  "name": "show-me · 可视化解释",
+  "summary": "用伪代码、调用树、Mermaid 或聚焦的 HTML 帮助理解当前问题",
+  "category": "文档与图表",
+  "tags": ["show-me", "可视化解释", "代码结构", "调用流程", "Mermaid", "HTML"],
+  "source": {
+    "repository": "https://github.com/humanlayer/skills",
+    "directory": "plugins/show-me/skills/show-me",
+    "verifiedCommit": "bba9d13ab34f0a87f1cc33df4dd196372393ddfc",
+    "commitUrl": "https://github.com/humanlayer/skills/commit/bba9d13ab34f0a87f1cc33df4dd196372393ddfc",
+    "verifiedAt": "2026-12-09"
+  },
+  "caseTypes": {
+    "01-request-flow": "调用流程",
+    "02-save-logic": "伪代码",
+    "03-interface-tree": "界面结构",
+    "04-change-diff": "变更对比"
+  }
+}

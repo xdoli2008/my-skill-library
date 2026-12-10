@@ -1,0 +1,20 @@
+{
+  "name": "my-skill-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "node --test test/lark-collection.test.mjs test/project-controls.test.mjs test/show-me-updates.test.mjs test/launcher.test.mjs test/diagram-updates.test.mjs test/diagram-gallery.test.mjs test/website-rebuild-updates.test.mjs test/ponytail-updates.test.mjs test/preferences.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gpt-tokenizer": "^4.1.2",
+    "markdown-it": "^15.0.3",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  }
+}

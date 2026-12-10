@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+
+# Preserve the byte-exact manifest and offline upstream assets.
+/skills/website-rebuild/source/** -text
+/skills/*/demos/** -text

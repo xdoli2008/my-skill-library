@@ -1,0 +1,87 @@
+{
+  "name": "ponytail · 最小改动模式",
+  "summary": "用最少的新代码完整解决问题，并把回复压到一次读完",
+  "category": "开发工作流",
+  "tags": ["ponytail", "YAGNI", "最小改动", "代码审查", "仓库审计", "重构", "依赖选择"],
+  "attribution": {
+    "name": "Dietrich Gebert (@DietrichGebert)",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/DietrichGebert/ponytail/blob/main/LICENSE"
+  },
+  "source": {
+    "repository": "https://github.com/DietrichGebert/ponytail",
+    "directory": "skills/ponytail",
+    "release": "v5.3.3",
+    "verifiedCommit": "7801d061243d7b753bad0e0b3c057cd250b11755",
+    "commitUrl": "https://github.com/DietrichGebert/ponytail/commit/7801d061243d7b753bad0e0b3c057cd250b11755",
+    "releaseUrl": "https://github.com/DietrichGebert/ponytail/releases/tag/v5.3.3",
+    "verifiedAt": "2026-12-09",
+    "license": "MIT",
+    "author": "Dietrich Gebert (@DietrichGebert)"
+  },
+  "officialCases": {
+    "01-ladder": {
+      "type": "核心法则",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/assets/v5/ladder-zh-CN.png",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/assets/v5/ladder-zh-CN.png"
+    },
+    "02-beforeafter": {
+      "type": "前后对比",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/assets/v5/beforeafter-zh-CN.png",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/assets/v5/beforeafter-zh-CN.png"
+    },
+    "03-tests": {
+      "type": "测试与自检",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/assets/v5/tests-zh-CN.png",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/assets/v5/tests-zh-CN.png"
+    },
+    "04-review": {
+      "type": "配套技能",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/skills/ponytail-review/SKILL.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/skills/ponytail-review/SKILL.md"
+    },
+    "05-audit": {
+      "type": "配套技能",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/skills/ponytail-audit/SKILL.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/skills/ponytail-audit/SKILL.md"
+    },
+    "06-csv-sum": {
+      "type": "数据处理",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/examples/csv-sum.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/examples/csv-sum.md"
+    },
+    "07-debounce": {
+      "type": "交互",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/examples/debounce.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/examples/debounce.md"
+    },
+    "08-rate-limit": {
+      "type": "后端",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/examples/rate-limit.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/examples/rate-limit.md"
+    },
+    "09-countdown": {
+      "type": "组件",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/examples/react-countdown.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/examples/react-countdown.md"
+    },
+    "10-validation": {
+      "type": "校验",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/examples/email-validation.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/examples/email-validation.md"
+    },
+    "11-deep-clone": {
+      "type": "依赖与复用",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/v5.3.3/examples/deep-clone.md",
+      "source": "https://raw.githubusercontent.com/DietrichGebert/ponytail/v5.3.3/examples/deep-clone.md"
+    }
+  },
+  "demoLabels": {
+    "01-ladder.png": "官方图示：写码前停住的第一级",
+    "02-beforeafter.png": "官方对照：无技能 335 行，ponytail 10 行",
+    "03-tests.png": "官方数据：风险逻辑带测试的比例",
+    "04-review.png": "官方示例：一次真实审查的结论",
+    "05-audit.png": "官方示例：整个仓库的排序审计"
+  }
+}

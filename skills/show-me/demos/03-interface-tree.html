@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>案例页面界面结构</title><link rel="stylesheet" href="common.css"><script src="common.js" defer></script></head>
+<body><main>
+  <span class="eyebrow">自建示意 · 界面结构</span><h1>案例页由哪些部分组成？</h1>
+  <p class="intro">从页面结构观察选择状态和展示区域，点击节点查看职责。</p>
+  <div class="tree"><ul>
+    <li><button aria-pressed="true" data-detail="侧栏包含分类和技能列表；搜索与分类决定可见技能。">侧栏：分类与技能列表</button></li>
+    <li><button aria-pressed="false" data-detail="技能详情显示当前技能的名称、说明、标签和操作。">技能详情</button><ul>
+      <li><button aria-pressed="false" data-detail="案例列表保存所选案例；renderCases() 负责更新列表与提示词。">案例列表与提示词</button></li>
+      <li><button aria-pressed="false" data-detail="演示区域根据所选案例展示对应 HTML、图片或视频，并可展开。">本地演示与展开视图</button></li>
+    </ul></li>
+  </ul></div><div id="detail" class="detail" role="status">侧栏包含分类和技能列表；搜索与分类决定可见技能。</div>
+  <p class="hint">这是自建的结构示意，细节以当前 index.html 和 app.js 为准。</p>
+</main></body></html>

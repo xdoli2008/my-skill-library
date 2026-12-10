@@ -1,0 +1,170 @@
+{
+  "name": "archify",
+  "summary": "把系统、代码流程或 Mermaid 草图做成可交互的 HTML 图",
+  "category": "文档与图表",
+  "tags": [
+    "架构图",
+    "时序图",
+    "流程图",
+    "交互 HTML"
+  ],
+  "officialGuide": {
+    "file": "official-guide/index.html",
+    "url": "https://archify.si/zh/guide"
+  },
+  "officialCases": {
+    "00-p99-official": {
+      "url": "https://archify.si/cases/explainer/p99-tail-latency",
+      "type": "一页式说明",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/explainer/p99-tail-latency.html"
+    },
+    "01-cache-miss-official": {
+      "url": "https://archify.si/gallery/artifacts/cache-miss.sequence",
+      "type": "时序图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/cache-miss.sequence.html"
+    },
+    "02-production-deployment-official": {
+      "url": "https://archify.si/gallery/artifacts/production-deployment.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/production-deployment.architecture.html"
+    },
+    "03-finalize-delivery-official": {
+      "url": "https://archify.si/cases/explainer/finalize-delivery",
+      "type": "一页式说明",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/explainer/finalize-delivery.html"
+    },
+    "04-agent-tool-call-official": {
+      "url": "https://archify.si/gallery/artifacts/agent-tool-call.workflow",
+      "type": "工作流",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/agent-tool-call.workflow.html"
+    },
+    "05-release-delivery-official": {
+      "url": "https://archify.si/gallery/artifacts/release-delivery.workflow",
+      "type": "工作流",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/release-delivery.workflow.html"
+    },
+    "06-incident-response-official": {
+      "url": "https://archify.si/gallery/artifacts/incident-response.workflow",
+      "type": "工作流",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/incident-response.workflow.html"
+    },
+    "07-product-analytics-official": {
+      "url": "https://archify.si/gallery/artifacts/product-analytics.dataflow",
+      "type": "数据流图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/product-analytics.dataflow.html"
+    },
+    "08-async-job-roundtrip-official": {
+      "url": "https://archify.si/gallery/artifacts/async-job-roundtrip.sequence",
+      "type": "时序图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/async-job-roundtrip.sequence.html"
+    },
+    "09-event-stream-official": {
+      "url": "https://archify.si/gallery/artifacts/event-stream.dataflow",
+      "type": "数据流图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/event-stream.dataflow.html"
+    },
+    "10-agent-run-official": {
+      "url": "https://archify.si/gallery/artifacts/agent-run.lifecycle",
+      "type": "生命周期图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/agent-run.lifecycle.html"
+    },
+    "11-deployment-release-official": {
+      "url": "https://archify.si/gallery/artifacts/deployment-release.lifecycle",
+      "type": "生命周期图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/deployment-release.lifecycle.html"
+    },
+    "12-web-app-official": {
+      "url": "https://archify.si/gallery/artifacts/web-app.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/web-app.architecture.html"
+    },
+    "13-orders-official": {
+      "url": "https://archify.si/gallery/artifacts/orders.erd",
+      "type": "实体关系图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/orders.erd.html"
+    },
+    "14-payments-official": {
+      "url": "https://archify.si/gallery/artifacts/payments.class",
+      "type": "类图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/payments.class.html"
+    },
+    "15-payment-platform-official": {
+      "url": "https://archify.si/gallery/artifacts/payment-platform.tree",
+      "type": "树图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/payment-platform.tree.html"
+    },
+    "16-payment-incident-official": {
+      "url": "https://archify.si/gallery/artifacts/payment-incident.timeline",
+      "type": "时间线",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/payment-incident.timeline.html"
+    },
+    "17-checkout-request-official": {
+      "url": "https://archify.si/gallery/artifacts/checkout-request.waterfall",
+      "type": "瀑布图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/gallery/artifacts/checkout-request.waterfall.html"
+    },
+    "18-leave-plan-official": {
+      "url": "https://archify.si/cases/life/leave-plan.workflow",
+      "type": "工作流",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/life/leave-plan.workflow.html"
+    },
+    "19-job-search-official": {
+      "url": "https://archify.si/cases/life/job-search.lifecycle",
+      "type": "生命周期图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/life/job-search.lifecycle.html"
+    },
+    "20-monthly-money-official": {
+      "url": "https://archify.si/cases/life/monthly-money.dataflow",
+      "type": "数据流图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/life/monthly-money.dataflow.html"
+    },
+    "21-renting-official": {
+      "url": "https://archify.si/cases/life/renting.sequence",
+      "type": "时序图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/life/renting.sequence.html"
+    },
+    "22-mco-runtime-official": {
+      "url": "https://archify.si/cases/mco-runtime.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/mco-runtime.architecture.html"
+    },
+    "23-cobra-genman-official": {
+      "url": "https://archify.si/cases/cobra-genman.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/cobra-genman.architecture.html"
+    },
+    "24-dify-plugin-sandbox-official": {
+      "url": "https://archify.si/cases/dify-plugin-sandbox.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/dify-plugin-sandbox.architecture.html"
+    },
+    "25-browser-use-repl-guard-official": {
+      "url": "https://archify.si/cases/browser-use-repl-guard.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f/docs/cases/browser-use-repl-guard.architecture.html"
+    },
+    "26-tls-first-visit-official": {
+      "url": "https://archify.si/cases/explainer/tls-first-visit",
+      "type": "一页式说明",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/explainer/tls-first-visit.html"
+    },
+    "27-first-rental-official": {
+      "url": "https://archify.si/cases/explainer/first-rental",
+      "type": "一页式说明",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/explainer/first-rental.html"
+    },
+    "28-astron-agent-runtime-official": {
+      "url": "https://archify.si/cases/astron-agent-runtime.architecture",
+      "type": "架构图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/astron-agent-runtime.architecture.html"
+    },
+    "29-shanghai-citywalk-official": {
+      "url": "https://archify.si/cases/community/shanghai-citywalk",
+      "type": "路线图",
+      "source": "https://raw.githubusercontent.com/tt-a1i/archify/v3.3.5/docs/cases/community/shanghai-citywalk.html"
+    }
+  },
+  "caseTypes": {
+    "library-copy": "时序图"
+  }
+}

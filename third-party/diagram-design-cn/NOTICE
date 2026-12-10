@@ -1,0 +1,15 @@
+diagram-design-cn
+=================
+
+本项目是以下两个开源项目的中文增强版，二者均以 MIT 许可发布：
+
+- diagram-design —— Cathryn Lavery
+  https://github.com/cathrynlavery/diagram-design
+  功能基准。upstream/ 目录是其原样镜像，版本记录在 UPSTREAM.lock.json。
+
+- diagram-design-zh —— Patrick Xin
+  https://github.com/patrick-xin/diagram-design-zh
+  中文字体内嵌、中文排版规范、设计令牌与皮肤、阅读检查、内容验证及中文示例的来源。
+
+随技能分发的字体（Noto Sans SC、Noto Serif SC）以 SIL Open Font License 1.1 授权，
+全文见 skills/diagram-design-cn/fonts/OFL.txt。图标等第三方素材见 THIRD_PARTY_LICENSES.md。

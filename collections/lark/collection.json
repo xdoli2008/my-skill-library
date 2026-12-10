@@ -1,0 +1,11 @@
+{
+  "id": "lark",
+  "name": "飞书全家桶",
+  "summary": "按项目选择飞书技能，集中管理版本和升级。",
+  "category": "办公与协作",
+  "tags": ["飞书", "Lark", "消息", "文档", "表格", "会议", "项目安装"],
+  "repository": "https://github.com/larksuite/cli",
+  "directory": "skills",
+  "sharedSkill": "lark-shared",
+  "aliases": ["lark-minutes", "lark-note", "lark-vc", "lark-vc-agent"]
+}

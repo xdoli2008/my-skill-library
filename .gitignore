@@ -1,0 +1,37 @@
+node_modules/
+/.playwright-cli/
+/skills/archify/source/
+/skills/archify/.installed/
+/skills/archify/source.lock.json
+/skills/show-me/source/
+/skills/show-me/.installed/
+/skills/show-me/source.lock.json
+/skills/unslop/source/
+/skills/unslop/.installed/
+/skills/unslop/source.lock.json
+/skills/diagram-design-cn/source/
+/skills/diagram-design-cn/.installed/
+/skills/diagram-design-cn/source.lock.json
+/collections/lark/versions/
+/collections/lark/active.json
+/collections/lark/projects.local.json
+/collections/lark/backups/
+__pycache__/
+/preferences.local.json
+
+# Local installs, credentials and generated state
+/skills/*/.installed/
+/skills/*/source.lock.json
+/skills/*/source/
+!/skills/website-rebuild/source/
+*.local.json
+.env
+.env.*
+!.env.example
+*.log
+*.py[cod]
+
+# Local copies not included in the public repository
+/skills/website-rebuild/demos/*.jpg
+/skills/unslop/demos/official-originals/store.html
+/skills/unslop/demos/03-store.preview.png

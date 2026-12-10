@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/DietrichGebert/ponytail",
+  "directory": "skills/ponytail",
+  "commit": "7801d061243d7b753bad0e0b3c057cd250b11755",
+  "tag": "v5.3.3",
+  "publishedAt": "2026-10-29T03:04:54Z",
+  "verifiedAt": "2026-12-09",
+  "files": {
+    "SKILL.md": "d64edd32265ba21cbf5270158f04e97d96925f27"
+  }
+}
