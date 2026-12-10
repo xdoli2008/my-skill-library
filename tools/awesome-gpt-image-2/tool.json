@@ -1,0 +1,16 @@
+{
+  "name": "Awesome GPT Image 2 · 提示词图库",
+  "summary": "按用途浏览生图案例，参考成图的构图与文字排版，再改成自己的提示词。",
+  "tags": [
+    "图像生成",
+    "提示词图库",
+    "GPT Image 2",
+    "中文海报",
+    "电商主图",
+    "故事板",
+    "YouMind"
+  ],
+  "repository": "https://github.com/YouMind-OpenLab/awesome-gpt-image-2",
+  "installGuide": "https://youmind.com/zh-CN/gpt-image-2-prompts",
+  "checkedAt": "2026-12-10"
+}

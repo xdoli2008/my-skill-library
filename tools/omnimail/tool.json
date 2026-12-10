@@ -1,0 +1,19 @@
+{
+  "name": "OmniMail · 桌面邮件工作台",
+  "summary": "把多个邮箱放到一个桌面客户端，支持本地邮件归档、全文搜索和 AI 草稿。",
+  "tags": [
+    "邮件客户端",
+    "多邮箱",
+    "本地归档",
+    "EML",
+    "MBOX",
+    "邮件翻译",
+    "AI 草稿",
+    "IMAP",
+    "Windows"
+  ],
+  "repository": "https://github.com/mibgb65-cloud/OmniMail-APP",
+  "installGuide": "https://github.com/mibgb65-cloud/OmniMail-APP/releases/tag/v0.0.2",
+  "version": "v0.0.2",
+  "checkedAt": "2026-12-10"
+}

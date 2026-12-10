@@ -14,6 +14,21 @@ const tokenFormat = new Intl.NumberFormat('zh-CN');
 const demoDialog = get('demo-dialog');
 const clipboardDialog = get('clipboard-dialog');
 const allSkills = [];
+const archives = {
+  workflows: {
+    entries: [], key: 'workflow', title: '工作流系统', moment: '新建项目时', lead: '找回已经选好的工程流程，拿到初始化方法，再去目标项目使用。',
+    detail: '查看初始化', copy: '复制项目初始化', copyHint: '请在目标项目 Git 根目录核对后执行',
+    ribbon: ['准备项目', '初始化', '继续工作'],
+  },
+  tools: {
+    entries: [], key: 'tool', title: '工具', moment: '换环境或挑工具时', lead: '按用途找回独立工具，看看适用场景、官方来源和新环境的第一步。',
+    detail: '查看用法', copy: '复制安装命令', copyHint: '请核对目标环境后手动执行',
+    ribbon: ['核对用途', '安装', '验证'],
+  },
+};
+let resourceId = null;
+let resourcePanel = 'guide';
+let archiveCurrent = false;
 const releaseDate = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' });
 let category = null;
 let skill;
@@ -182,6 +197,15 @@ function showView(next) {
   get('gallery').hidden = next !== 'gallery';
   get('skill-directory').hidden = next !== 'directory';
   get('skill').hidden = next !== 'skill';
+  const archive = Object.hasOwn(archives, next);
+  document.body.classList.toggle('archive-view', archive);
+  get('skill-views').hidden = archive;
+  get('sidebar').hidden = archive;
+  get('nav-toggle').hidden = archive;
+  get('catalog-count').hidden = archive || !allSkills.length;
+  get('resource-library').hidden = !archive;
+  get('skills-section-open').setAttribute('aria-pressed', String(!archive));
+  for (const kind of Object.keys(archives)) get(kind + '-open').setAttribute('aria-pressed', String(next === kind));
   get('page-state').hidden = true;
   if (next !== 'collection') hideCollection();
   if (next !== 'project') hideProjectControls();
@@ -217,6 +241,12 @@ function currentURL() {
       if (panel !== 'cases') params.set('tab', panel);
       if (panel === 'cases' && demo && demo !== example?.demos[0]) params.set('demo', demo.filename);
       if (panel === 'original' && originalFile !== 'SKILL.md') params.set('file', originalFile);
+    }
+  } else if (Object.hasOwn(archives, view)) {
+    params.set('view', view);
+    if (resourceId !== null) {
+      params.set(archives[view].key, resourceId);
+      if (resourcePanel === 'examples') params.set('tab', 'examples');
     }
   } else if (view === 'project') {
     params.set('view', 'project');
@@ -255,14 +285,17 @@ function restoreLocation(state = history.state) {
   const params = new URLSearchParams(location.search);
   restoring = true;
   try {
+    const route = params.get('view');
     const entry = allSkills.find(item => item.id === params.get('skill'));
-    if (params.get('view') === 'cases') {
+    if (route === 'cases') {
       openGallery(params.get('q') ?? '', {
         skillId: params.get('skill') ?? '',
         origin: params.get('origin') ?? '',
         format: params.get('format') ?? '',
         limit: state?.shownCases,
       });
+    } else if (Object.hasOwn(archives, route)) {
+      openResources(route, params.get(archives[route].key), params.get('tab'));
     } else if (entry) {
       openSkill(entry, entry.cases.find(item => item.id === params.get('case')), {
         tab: params.get('tab'), file: params.get('file') || 'SKILL.md', variant: params.get('demo'),
@@ -391,6 +424,8 @@ function skillGlyph(entry, className = 'skill-icon-tile') {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const shape = document.createElementNS(svg.namespaceURI, 'path');
   const glyph = entry.kind === 'collection' ? 'M3 7h6l2 2h10v11H3z M5 7V4h14v5'
+    : entry.kind === 'workflow' ? 'M4 5h5v4H4z M15 15h5v4h-5z M9 7h8v8 M11 12h6'
+    : entry.kind === 'tool' ? 'M3 5h18v14H3z M7 9l3 3-3 3 M13 15h4'
     : entry.category.includes('图表') ? 'M4 4v16h16 M8 15l4-5 3 2 5-6'
     : entry.category.includes('设计') ? 'M3 4h18v16H3z M3 8h18 M8 8v12'
     : 'M8 6l-5 6 5 6m8-12 5 6-5 6m-2-14-4 16';
@@ -552,11 +587,17 @@ function renderGallery(skillId) {
   const searching = Boolean(terms.length);
   const skills = searching ? findSkills(terms).map(({ entry }) => entry) : [];
   get('gallery-heading').textContent = searching ? '搜索结果' : '案例画廊';
-  get('gallery-intro').textContent = searching ? '先选合适的技能，再看相关案例。' : '跨技能看成品。先显示静态预览，打开案例后才加载演示。';
+  get('gallery-intro').textContent = searching ? '技能、工作流系统、工具和案例分开显示。' : '跨技能看成品。先显示静态预览，打开案例后才加载演示。';
   get('gallery-skills').hidden = !searching;
   get('gallery-skills-count').textContent = skills.length + ' 项';
   get('gallery-skills-list').replaceChildren(...skills.map(skillRow));
   get('gallery-skills-empty').hidden = skills.length > 0;
+  for (const [kind, archive] of Object.entries(archives)) {
+    const related = searching && !pick.value && !origin && !format ? archive.entries.filter(item =>
+      score(terms, [[normalize([item.id, item.name, item.summary, item.repository, archive.title, ...item.tags, ...(item.examples ?? []).map(example => example.title)].join(' ')), 1]]) >= 0) : [];
+    get('gallery-' + kind).hidden = !related.length;
+    get('gallery-' + kind + '-list').replaceChildren(...related.map(item => resourceRow(item, kind)));
+  }
   get('gallery-cases-heading').hidden = !searching;
   const cards = matches.slice(0, shownCases).map(({ entry, item }, index) => projectCard(entry, item, index));
   const grid = get('gallery-grid');
@@ -699,6 +740,114 @@ function renderSkillList(results) {
   skillList.replaceChildren(...nodes);
 }
 
+
+function resourceGlyph(kind, size = 'skill-icon-tile') {
+  return skillGlyph({ kind: archives[kind].key, category: '' }, size);
+}
+
+function resourceRow(entry, kind, card = false) {
+  const archive = archives[kind];
+  const open = action('', () => openResources(kind, entry.id), card ? 'resource-card' : 'skill-index-open');
+  const name = element('strong', entry.name);
+  const summary = element('span', entry.summary, 'skill-index-summary');
+  const meta = element('span', [archive.title, entry.version].filter(Boolean).join(' · '), 'skill-index-meta');
+  const row = element('li', '', card ? '' : 'skill-index-row');
+  if (card) {
+    const art = element('span', '', 'resource-art');
+    art.setAttribute('aria-hidden', 'true');
+    art.append(resourceGlyph(kind, 'resource-art-mark'));
+    const rail = element('span', '', 'resource-art-steps');
+    const steps = entry.commands ? archive.ribbon : ['按用途找', '看示例', '选用'];
+    rail.append(...steps.map(label => element('span', label)));
+    art.append(rail);
+    const text = element('span', '', 'resource-card-body');
+    text.append(meta, name, summary);
+    if (entry.examples?.length) text.append(element('span', entry.examples.length + ' 个用例', 'skill-index-meta'));
+    const foot = element('span', '', 'resource-card-foot');
+    foot.append(element('span', entry.tags.slice(0, 2).join(' · ')), element('span', archive.detail + ' →'));
+    open.append(art, text, foot);
+    row.append(open);
+  } else {
+    open.append(name, summary, meta);
+    row.append(resourceGlyph(kind), open);
+  }
+  return row;
+}
+
+
+function showResourcePanel(panel) {
+  resourcePanel = panel === 'examples' ? 'examples' : 'guide';
+  const examples = resourcePanel === 'examples';
+  get('resource-guide-tab').setAttribute('aria-pressed', String(!examples));
+  get('resource-examples-tab').setAttribute('aria-pressed', String(examples));
+  get('resource-guide').hidden = examples;
+  get('resource-examples').hidden = !examples;
+}
+
+function renderResourceExamples(entry) {
+  const items = entry.examples ?? [];
+  const list = get('resource-example-list');
+  list.replaceChildren(...items.map(item => {
+    const disclosure = element('details', '', 'resource-example');
+    const summary = element('summary', item.title);
+    const body = element('div', '', 'resource-example-body guide reader-body');
+    const content = element('div');
+    content.innerHTML = item.html;
+    const copy = action('复制此用例', () => {
+      void copyText('# ' + item.title + '\n\n' + item.body, '已复制此用例', '可粘贴给 Agent，按实际项目替换示例');
+    }, 'button small');
+    body.append(content, copy);
+    disclosure.append(summary, body);
+    return disclosure;
+  }));
+  get('resource-examples-tab').textContent = '用例与示例' + (items.length ? ' · ' + items.length : '');
+  get('resource-example-empty').hidden = Boolean(items.length);
+  get('resource-example-empty').textContent = archiveCurrent ? '这个条目还没有收录用例。' : '旧版服务无法读取这些用例，请打开新版技能库。';
+}
+
+function openResources(kind, id = null, tab = 'guide') {
+  navigate(() => {
+    const archive = archives[kind];
+    const entry = archive.entries.find(item => item.id === id);
+    resourceId = id;
+    search.value = '';
+    category = null;
+    showView(kind);
+    const library = get('resource-library');
+    library.dataset.kind = kind;
+    get('resource-heading').textContent = archive.title;
+    get('resource-moment').textContent = archive.moment;
+    get('resource-lead').textContent = archive.lead;
+    get('resource-count').textContent = archive.entries.length + ' 项';
+    get('resource-count').hidden = !archiveCurrent && archive.entries.length === 0;
+    get('resource-stale').hidden = archiveCurrent;
+    const list = get('resource-list');
+    list.hidden = Boolean(entry);
+    list.replaceChildren(...(entry ? [] : archive.entries.map(item => resourceRow(item, kind, true))));
+    const message = get('resource-message');
+    message.hidden = !archiveCurrent || Boolean(entry) || (id === null && archive.entries.length > 0);
+    message.textContent = id !== null ? '找不到这条记录，可以从列表重新选择。' : '这里还没有收录条目。';
+    get('resource-detail').hidden = !entry;
+    if (entry) {
+      get('resource-back').textContent = '返回' + archive.title;
+      get('resource-name').textContent = entry.name;
+      get('resource-summary').textContent = entry.summary;
+      get('resource-glyph').replaceChildren(resourceGlyph(kind, 'detail-icon-tile'));
+      get('resource-version').textContent = entry.version
+        ? '核对版本 ' + entry.version + ' · ' + entry.checkedAt : '核对日期 ' + entry.checkedAt;
+      get('resource-repo').href = entry.repository;
+      get('resource-install').href = entry.installGuide;
+      get('resource-install').textContent = entry.commands ? '安装指南' : '在线资料';
+      get('resource-copy').textContent = archive.copy;
+      get('resource-copy').hidden = !entry.commands;
+      get('resource-guide').innerHTML = entry.guideHtml;
+      renderResourceExamples(entry);
+    }
+    showResourcePanel(entry ? tab : 'guide');
+    focusPage(entry ? 'resource-name' : 'resource-heading');
+  });
+}
+
 function openProjectControls(path) {
   navigate(() => {
     search.value = '';
@@ -714,6 +863,7 @@ function openProjectControls(path) {
 
 get('home-open').addEventListener('click', openHome);
 get('browse-open').addEventListener('click', openHome);
+get('skills-section-open').addEventListener('click', openHome);
 get('directory-open').addEventListener('click', () => openDirectory(null));
 get('home-pinned-open').addEventListener('click', () => openDirectory(pinnedCategory));
 get('skip-main').addEventListener('click', event => {
@@ -729,6 +879,15 @@ get('collection-open').addEventListener('click', () => {
   if (entry) openSkill(entry);
 });
 get('project-controls-open').addEventListener('click', () => openProjectControls());
+for (const kind of Object.keys(archives)) get(kind + '-open').addEventListener('click', () => openResources(kind));
+get('resource-back').addEventListener('click', () => openResources(view));
+get('resource-guide-tab').addEventListener('click', () => navigate(() => showResourcePanel('guide')));
+get('resource-examples-tab').addEventListener('click', () => navigate(() => showResourcePanel('examples')));
+get('resource-copy').addEventListener('click', () => {
+  const archive = archives[view];
+  const entry = archive?.entries.find(item => item.id === resourceId);
+  if (entry?.commands) void copyText(entry.commands, archive.copy.replace('复制', '已复制'), archive.copyHint);
+});
 window.addEventListener('open-project-controls', event => openProjectControls(event.detail));
 for (const id of ['gallery-skill', 'gallery-origin', 'gallery-format']) {
   get(id).addEventListener('change', () => navigate(() => {
@@ -1396,7 +1555,10 @@ document.addEventListener('keydown', (event) => {
 try {
   const response = await fetch('/api/catalog');
   if (!response.ok) throw new Error(await response.text());
-  const { skills, errors, pinned } = await response.json();
+  const catalog = await response.json();
+  archiveCurrent = catalog.archiveFormat === 1;
+  const { skills, errors, pinned } = catalog;
+  for (const [kind, archive] of Object.entries(archives)) if (Array.isArray(catalog[kind])) archive.entries.push(...catalog[kind]);
   allSkills.push(...skills);
   if (Array.isArray(pinned)) pinnedIds = pinned;
   if (catalogCount) {

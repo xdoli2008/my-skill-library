@@ -213,6 +213,64 @@ function officialLink(value) {
   return url.href;
 }
 
+
+
+async function resourceExamples(folder, errors, label) {
+  const base = await realpath(join(folder, 'examples')).catch(error => { if (missing(error)) return null; throw error; });
+  if (!base) return [];
+  if (!inside(folder, base)) throw new Error('用例目录必须在该条目内。');
+  const entries = (await directoryEntries(base)).filter(entry => entry.isFile() && /^[a-z0-9][a-z0-9-]*\.md$/.test(entry.name))
+    .sort((a, b) => order.compare(a.name, b.name));
+  const records = await Promise.allSettled(entries.map(async ({ name }) => {
+    const file = await realpath(join(base, name));
+    if (!inside(base, file)) throw new Error('用例必须在该用例目录内。');
+    const raw = (await readFile(file, 'utf8')).trim();
+    const heading = /^#\s+([^\r\n]+)(?:\r?\n|$)/.exec(raw);
+    const body = heading ? raw.slice(heading[0].length).trim() : '';
+    if (!body) throw new Error('用例需要一级标题和正文。');
+    return { id: name.slice(0, -3), title: heading[1], body, html: renderMarkdown(body) };
+  }));
+  return records.flatMap((record, index) => {
+    if (record.status === 'fulfilled') return [record.value];
+    errors.push(label + ' / ' + entries[index].name + '：' + record.reason.message);
+    return [];
+  });
+}
+
+async function resourceRecords(kind, errors) {
+  const config = kind === 'workflows' ? { file: 'workflow.json', label: '工作流' } : { file: 'tool.json', label: '工具' };
+  const directory = join(root, kind);
+  const base = await realpath(directory).catch((error) => { if (missing(error)) return null; throw error; });
+  if (!base) return [];
+  if (!inside(await realpath(root), base)) throw new Error('档案目录必须在技能库中。');
+  const entries = (await directoryEntries(base)).filter((entry) => entry.isDirectory() && /^[a-z0-9][a-z0-9-]*$/.test(entry.name))
+    .sort((a, b) => order.compare(a.name, b.name));
+  const records = await Promise.allSettled(entries.map(async ({ name: id }) => {
+    const folder = join(base, id);
+    const read = async (file) => {
+      const path = await realpath(join(folder, file));
+      if (!inside(folder, path)) throw new Error('文件必须在该条目的目录内。');
+      return (await readFile(path, 'utf8')).replace(/^\uFEFF/, '');
+    };
+    const [raw, guide] = await Promise.all([read(config.file), read('GUIDE.md')]);
+    const { name, summary, tags, repository, installGuide, version = '', checkedAt, commands = '' } = JSON.parse(raw);
+    if (![name, summary, checkedAt, guide].every(value => typeof value === 'string' && value.trim()) ||
+        typeof version !== 'string' || typeof commands !== 'string' ||
+        !Array.isArray(tags) || tags.some(tag => typeof tag !== 'string')) throw new Error('档案缺少有效说明或版本。');
+    const examples = await resourceExamples(folder, errors, config.label + ' ' + id).catch(error => {
+      errors.push(config.label + ' ' + id + ' 的用例：' + error.message);
+      return [];
+    });
+    return { id, name, summary, tags, repository: officialLink(repository), installGuide: officialLink(installGuide),
+      version, checkedAt, commands, guideHtml: renderMarkdown(guide), examples };
+  }));
+  return records.flatMap((record, index) => {
+    if (record.status === 'fulfilled') return [record.value];
+    errors.push(config.label + ' ' + entries[index].name + '：' + record.reason.message);
+    return [];
+  });
+}
+
 async function catalog() {
   const folders = (await readdir(skillRoot, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
@@ -233,8 +291,14 @@ async function catalog() {
   } catch (error) {
     errors.push('飞书全家桶：' + error.message);
   }
-  const prefs = await preferences.read();
-  return { skills, errors, pinned: prefs.pinned };
+  const readResources = (kind, label) => resourceRecords(kind, errors).catch(error => {
+    errors.push(label + '目录：' + error.message);
+    return [];
+  });
+  const [workflows, tools, prefs] = await Promise.all([
+    readResources('workflows', '工作流'), readResources('tools', '工具'), preferences.read(),
+  ]);
+  return { skills, workflows, tools, errors, pinned: prefs.pinned, archiveFormat: 1 };
 }
 
 function inside(folder, path) {

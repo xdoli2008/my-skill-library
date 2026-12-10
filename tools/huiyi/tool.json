@@ -1,0 +1,18 @@
+{
+  "name": "会译 HuiYi · AI 会议助手",
+  "summary": "在 Windows 上看实时字幕和翻译，区分发言人，会后整理逐字稿、纪要和待办。",
+  "tags": [
+    "会议助手",
+    "会议纪要",
+    "实时字幕",
+    "语音转写",
+    "翻译",
+    "同声传译",
+    "发言人区分",
+    "Windows"
+  ],
+  "repository": "https://github.com/LingyiChen-AI/huiyi",
+  "installGuide": "https://github.com/LingyiChen-AI/huiyi/releases/tag/v0.6.21",
+  "version": "v0.6.21",
+  "checkedAt": "2026-12-10"
+}

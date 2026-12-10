@@ -1,0 +1,17 @@
+{
+  "name": "WinForge · Windows 系统工具",
+  "summary": "集中查看 WinGet 软件、资源管理器和系统设置，适合新电脑装机和日常维护。",
+  "tags": [
+    "Windows 10",
+    "Windows 11",
+    "WinGet",
+    "装机",
+    "系统维护",
+    "资源管理器",
+    "便携工具"
+  ],
+  "repository": "https://github.com/rodvay/WinForge",
+  "installGuide": "https://github.com/rodvay/WinForge/releases/tag/v2.0.5",
+  "version": "v2.0.5",
+  "checkedAt": "2026-12-10"
+}

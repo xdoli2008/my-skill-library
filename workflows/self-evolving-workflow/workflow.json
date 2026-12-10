@@ -1,0 +1,21 @@
+{
+  "name": "Self-Evolving Workflow",
+  "summary": "为需要多轮规划、执行、验收和恢复的代码项目，保存一套可重复初始化的工程流程。",
+  "tags": [
+    "自进化工作流",
+    "任务编排",
+    "断点续跑",
+    "项目记忆",
+    "代码图谱",
+    "Wiki",
+    "evolve",
+    "Codex",
+    "Claude Code",
+    "Antigravity"
+  ],
+  "repository": "https://github.com/catlog22/self-evolving-workflow",
+  "installGuide": "https://github.com/catlog22/self-evolving-workflow/blob/a45ad51f45a27f342c2be296361cc4c9585244cc/docs/install.md",
+  "version": "0.12.0",
+  "checkedAt": "2026-12-10",
+  "commands": "evolve skill install --scope project --host codex --yes\nevolve skill status --scope project --host codex"
+}

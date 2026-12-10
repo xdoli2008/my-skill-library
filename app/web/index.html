@@ -28,18 +28,18 @@
       </button>
     </div>
     <div class="top-main">
-      <nav class="top-view-nav" aria-label="主要页面">
-        <button id="browse-open" class="top-tab" type="button" aria-pressed="true">浏览技能</button>
-        <button id="directory-open" class="top-tab" type="button" aria-pressed="false">技能速查</button>
-        <button id="gallery-open" class="top-tab" type="button" aria-pressed="false">案例画廊</button>
+      <nav class="top-view-nav" aria-label="主要目录">
+        <button id="skills-section-open" class="top-tab" type="button" aria-pressed="true">技能</button>
+        <button id="workflows-open" class="top-tab" type="button" aria-pressed="false">工作流系统</button>
+        <button id="tools-open" class="top-tab" type="button" aria-pressed="false">工具</button>
       </nav>
       <label class="search">
         <svg class="icon search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
         </svg>
-        <span class="visually-hidden">搜索技能、说明或案例</span>
-        <input id="search" type="search" placeholder="搜索技能、案例或用途" autocomplete="off">
+        <span class="visually-hidden">搜索技能、工作流、工具或案例</span>
+        <input id="search" type="search" placeholder="搜索技能、工作流、工具或案例" autocomplete="off">
         <kbd class="keycap search-keycap" aria-hidden="true">/</kbd>
       </label>
     </div>
@@ -50,6 +50,38 @@
       <section class="nav-group" aria-labelledby="category-title">
         <h2 id="category-title" class="nav-label">技能分类</h2>
         <div id="categories" class="side-list"></div>
+      </section>
+      <section class="nav-group" aria-labelledby="online-manual-title">
+        <h2 id="online-manual-title" class="nav-label">在线手册</h2>
+        <div id="online-manuals" class="side-list">
+          <a id="ui-notes-bookmark" class="list-option nav-action" href="https://ui.im0o.top/" target="_blank" rel="noopener noreferrer">
+            <span class="option-row">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+              <span class="option-label">UI Notes 官网手册</span>
+            </span>
+            <span class="option-subtitle">界面设计案例与可复制的 AI 提示词</span>
+          </a>
+          <a id="style-atlas-bookmark" class="list-option nav-action" href="https://s.styleatlas.art/" target="_blank" rel="noopener noreferrer">
+            <span class="option-row">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+              <span class="option-label">风格谱 · Style Atlas</span>
+            </span>
+            <span class="option-subtitle">查艺术与设计风格，生成 AI 提示词</span>
+          </a>
+          <a id="awwwards-bookmark" class="list-option nav-action" href="https://www.awwwards.com/websites/sites_of_the_day/" target="_blank" rel="noopener noreferrer">
+            <span class="option-row">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+              <span class="option-label">Awwwards 每日获奖网站</span>
+            </span>
+            <span class="option-subtitle">看获奖网站的版式、动效和交互</span>
+          </a>
+        </div>
       </section>
       <section class="nav-group" aria-labelledby="skills-title">
         <h2 id="skills-title" class="nav-label">技能</h2>
@@ -71,9 +103,14 @@
     </aside>
 
     <main id="main" class="content" tabindex="-1">
+      <nav id="skill-views" class="skill-views" aria-label="技能区视图" hidden>
+        <button id="browse-open" class="top-tab" type="button" aria-pressed="true">浏览技能</button>
+        <button id="directory-open" class="top-tab" type="button" aria-pressed="false">技能速查</button>
+        <button id="gallery-open" class="top-tab" type="button" aria-pressed="false">案例画廊</button>
+      </nav>
       <p id="page-state" class="page-state" role="status">正在读取本地技能…</p>
       <details id="catalog-issues" class="issue" hidden>
-        <summary>有技能条目读取失败</summary>
+        <summary>有目录条目读取失败</summary>
         <ul></ul>
       </details>
 
@@ -136,7 +173,18 @@
             <span id="gallery-skills-count" class="folio-meta"></span>
           </div>
           <ul id="gallery-skills-list" class="skill-index-list"></ul>
-          <p id="gallery-skills-empty" class="index-empty" hidden>没有匹配的技能，可继续看下方案例或换个关键词。</p>
+          <p id="gallery-skills-empty" class="index-empty" hidden>没有匹配的技能。</p>
+        </section>
+
+        <section id="gallery-workflows" aria-labelledby="gallery-workflows-heading" hidden>
+          <div class="home-section-heading">
+            <h2 id="gallery-workflows-heading">匹配的工作流系统</h2>
+          </div>
+          <ul id="gallery-workflows-list" class="skill-index-list"></ul>
+        </section>
+        <section id="gallery-tools" aria-labelledby="gallery-tools-heading" hidden>
+          <div class="home-section-heading"><h2 id="gallery-tools-heading">匹配的工具</h2></div>
+          <ul id="gallery-tools-list" class="skill-index-list"></ul>
         </section>
         <h2 id="gallery-cases-heading" class="gallery-cases-heading" hidden>匹配的案例</h2>
         <div class="gallery-toolbar">
@@ -413,6 +461,49 @@
           <p id="collection-project-message" role="status"></p>
         </section>
       </article>
+
+
+      <section id="resource-library" aria-labelledby="resource-heading" hidden>
+        <header class="index-header resource-intro">
+          <p id="resource-moment" class="workbench-eyebrow"></p>
+          <div class="index-title-row">
+            <h1 id="resource-heading" tabindex="-1"></h1>
+            <span id="resource-count" class="catalog-count-pill"></span>
+          </div>
+          <p id="resource-lead" class="index-intro"></p>
+        </header>
+        <p id="resource-stale" class="resource-notice" role="status" hidden>当前页面连的是旧版技能库，无法读取新版档案。请打开新版启动窗口显示的地址；只刷新这页不会更新后台。</p>
+        <p id="resource-message" class="index-empty" role="status" hidden></p>
+        <ul id="resource-list" class="resource-grid"></ul>
+        <article id="resource-detail" hidden>
+          <button id="resource-back" class="button small" type="button"></button>
+          <header class="resource-detail-header">
+            <div class="resource-identity">
+              <span id="resource-glyph"></span>
+              <div>
+                <p id="resource-version" class="workbench-eyebrow"></p>
+                <h2 id="resource-name" tabindex="-1"></h2>
+                <p id="resource-summary"></p>
+              </div>
+            </div>
+            <div class="skill-actions">
+              <button id="resource-copy" class="button primary" type="button"></button>
+              <a id="resource-repo" class="button" target="_blank" rel="noopener noreferrer">官方仓库</a>
+              <a id="resource-install" class="button" target="_blank" rel="noopener noreferrer">安装指南</a>
+            </div>
+          </header>
+          <div class="panels" role="group" aria-label="档案内容">
+            <button id="resource-guide-tab" class="panel-tab" type="button" aria-pressed="true" aria-controls="resource-guide">使用说明</button>
+            <button id="resource-examples-tab" class="panel-tab" type="button" aria-pressed="false" aria-controls="resource-examples">用例与示例</button>
+          </div>
+          <section id="resource-guide" class="guide reader-body" aria-label="使用说明"></section>
+          <section id="resource-examples" aria-label="用例与示例" hidden>
+            <p class="resource-example-note">以下为本地可读的示例与预期结果。复制不会安装或执行工具。</p>
+            <p id="resource-example-empty" class="index-empty" hidden></p>
+            <div id="resource-example-list"></div>
+          </section>
+        </article>
+      </section>
 
       <article id="project-controls" hidden>
         <div class="collection-header">

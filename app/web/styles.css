@@ -2406,6 +2406,7 @@ body { line-height: 1.65; }
 .sidebar .nav-group + .nav-group { margin-block-start: 24px; }
 .gallery-nav > .icon { width: 16px; height: 16px; color: currentColor; }
 .sidebar .option-subtitle { color: var(--text-secondary); }
+.sidebar #online-manuals .option-subtitle { display: block; }
 .sidebar .list-option, .button, .gallery-toolbar select, .path-input { border-radius: var(--radius-sm); }
 .button:not(.primary) { color: var(--text); }
 .button.primary .icon { color: currentColor; }
@@ -2848,6 +2849,60 @@ body { line-height: 1.65; }
   .panels { width: 100%; border-radius: 10px; }
   .panels .panel-tab { border-radius: 7px; }
 }
+/* Three entry points; the skill sub-navigation never appears in auxiliary sections. */
+.skill-views { display: flex; flex-wrap: wrap; gap: 4px; margin-block-end: 16px; }
+.skill-views .top-tab { min-height: 30px; }
+.top-view-nav #skills-section-open { color: var(--text); font-weight: 700; }
+body.archive-view .workspace { grid-template-columns: minmax(0, 1fr); }
+#resource-library { max-width: 1140px; margin-inline: auto; }
+.resource-intro { max-width: none; }
+#resource-heading:focus, #resource-name:focus { outline: none; }
+#resource-heading { margin: 0; font: 700 clamp(27px,3vw,40px)/1.2 var(--font-sans); }
+#gallery-workflows, #gallery-tools { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.resource-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,300px),1fr)); gap: 16px; }
+.resource-grid > li { min-width: 0; display: flex; }
+.resource-card {
+  font: inherit; text-align: start; color: var(--text); background: var(--surface);
+  padding: 0; border: 1px solid var(--line); border-radius: 12px;
+  display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: hidden;
+}
+.resource-card:hover { border-color: var(--line-strong); }
+.resource-card:focus-visible { outline-offset: 3px; }
+.resource-art {
+  min-height: 112px; width: 100%; padding: 16px; display: grid; align-content: center; justify-items: start; gap: 12px;
+  background: var(--surface-subtle); border-bottom: 1px solid var(--line);
+}
+#resource-library[data-kind="workflows"] .resource-art { background: #fbf5ee; }
+.resource-art-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); }
+.resource-art-mark svg { width: 22px; height: 22px; }
+.resource-art-steps { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+.resource-art-steps > span + span::before { content: '→'; padding-inline-end: 5px; color: var(--text-muted); }
+.resource-card-body { flex: 1; display: grid; gap: 4px; padding: 14px 16px; overflow-wrap: anywhere; }
+.resource-card-body strong { font-size: 17px; line-height: 1.35; }
+.resource-card-foot {
+  align-self: stretch; display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding: 10px 16px; color: var(--text-muted); font-size: 12px;
+}
+.resource-card-foot span:last-child { color: var(--text); font-weight: 650; }
+.resource-detail-header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin: 16px 0; }
+.resource-identity { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.resource-detail-header h2 { margin: 0 0 6px; font-size: clamp(24px,3vw,36px); overflow-wrap: anywhere; }
+.resource-detail-header p:not(.workbench-eyebrow) { color: var(--text-secondary); margin: 0; }
+#resource-guide { max-width: none; width: 100%; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  .skill-views { margin-block-end: 12px; }
+  .resource-intro { margin-block-end: 16px; }
+  .resource-art { min-height: 96px; }
+}
+
+.resource-notice { padding: 12px 14px; border: 1px solid var(--warning-line); border-radius: 10px; color: var(--warning-ink); background: var(--warning-bg); }
+.resource-example-note { margin: 0 0 12px; color: var(--text-secondary); }
+.resource-example { margin-block: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.resource-example summary { padding: 12px 14px; font-weight: 650; cursor: pointer; overflow-wrap: anywhere; }
+.resource-example[open] summary { border-bottom: 1px solid var(--line); }
+.resource-example-body { max-width: none; min-width: 0; padding: 14px; overflow-wrap: anywhere; }
+.resource-example-body > .button { margin-top: 10px; }
+
 @media (max-width: 346px) {
   .home-skill-list, .gallery-grid { grid-template-columns: minmax(0,1fr); }
 }

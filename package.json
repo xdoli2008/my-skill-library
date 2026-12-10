@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node app/server.mjs",
-    "test": "node --test test/lark-collection.test.mjs test/project-controls.test.mjs test/show-me-updates.test.mjs test/launcher.test.mjs test/diagram-updates.test.mjs test/diagram-gallery.test.mjs test/website-rebuild-updates.test.mjs test/ponytail-updates.test.mjs test/preferences.test.mjs"
+    "test": "node --test test/lark-collection.test.mjs test/project-controls.test.mjs test/show-me-updates.test.mjs test/launcher.test.mjs test/diagram-updates.test.mjs test/diagram-gallery.test.mjs test/website-rebuild-updates.test.mjs test/ponytail-updates.test.mjs test/preferences.test.mjs test/workflow-catalog.test.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.4",
