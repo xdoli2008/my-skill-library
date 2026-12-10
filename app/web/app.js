@@ -16,12 +16,12 @@ const clipboardDialog = get('clipboard-dialog');
 const allSkills = [];
 const archives = {
   workflows: {
-    entries: [], key: 'workflow', title: '工作流系统', moment: '新建项目时', lead: '找回已经选好的工程流程，拿到初始化方法，再去目标项目使用。',
+    entries: [], key: 'workflow', title: '工作流系统',
     detail: '查看初始化', copy: '复制项目初始化', copyHint: '请在目标项目 Git 根目录核对后执行',
     ribbon: ['准备项目', '初始化', '继续工作'],
   },
   tools: {
-    entries: [], key: 'tool', title: '工具', moment: '换环境或挑工具时', lead: '按用途找回独立工具，看看适用场景、官方来源和新环境的第一步。',
+    entries: [], key: 'tool', title: '工具',
     detail: '查看用法', copy: '复制安装命令', copyHint: '请核对目标环境后手动执行',
     ribbon: ['核对用途', '安装', '验证'],
   },
@@ -29,6 +29,9 @@ const archives = {
 let resourceId = null;
 let resourcePanel = 'guide';
 let archiveCurrent = false;
+let fullCatalogReady = false;
+let fullCatalogRequest;
+let navigationTicket = 0;
 const releaseDate = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' });
 let category = null;
 let skill;
@@ -183,14 +186,14 @@ function renderCategories() {
   );
 }
 
-const taskShortcuts = ['架构图', '流程图', '网站复刻', '界面优化'];
-const galleryPageSize = 24;
+const galleryPageSize = 18;
 let view = 'home';
 let shownCases = galleryPageSize;
 
 function showView(next) {
   if (view === 'skill' && next !== 'skill') get('demo').replaceChildren();
   view = next;
+  document.body.dataset.view = next;
   get('browse-open').setAttribute('aria-pressed', String(next === 'home'));
   get('directory-open').setAttribute('aria-pressed', String(next === 'directory'));
   get('showcase').hidden = next !== 'home';
@@ -267,6 +270,8 @@ function saveScroll() {
 }
 
 function navigate(render, { replace = false, typing = false } = {}) {
+  navigationTicket++;
+  get('catalog-pending').hidden = true;
   if (scrollRequest !== undefined) {
     cancelAnimationFrame(scrollRequest);
     scrollRequest = undefined;
@@ -354,6 +359,7 @@ function openDirectory(group) {
 }
 
 function openGallery(query = '', { skillId = '', origin = '', format = '', limit } = {}) {
+  if (!fullCatalogReady) return waitForCatalog(() => openGallery(query, { skillId, origin, format, limit }));
   navigate(() => {
     search.value = query;
     category = null;
@@ -366,6 +372,14 @@ function openGallery(query = '', { skillId = '', origin = '', format = '', limit
 }
 
 function openSkill(entry, chosen, { tab = 'cases', file = 'SKILL.md', variant = null } = {}) {
+  if (!fullCatalogReady) return waitForCatalog(() => openSkill(entry, chosen, { tab, file, variant }));
+  const active = allSkills.find(item => item.id === entry.id);
+  if (!active) {
+    toast('这个技能已不可用', '刷新可重新读取目录');
+    return;
+  }
+  entry = active;
+  chosen = chosen && entry.cases.find(item => item.id === chosen.id);
   navigate(() => {
     const changed = skill !== entry || view !== 'skill' || restoring;
     category = null;
@@ -451,7 +465,7 @@ function projectCard(entry, item, index) {
   if (poster) {
     const image = element('img');
     image.alt = '';
-    image.loading = index < 6 ? 'eager' : 'lazy';
+    image.loading = index < 3 ? 'eager' : 'lazy';
     image.decoding = 'async';
     image.addEventListener('error', noPoster, { once: true });
     image.src = poster;
@@ -467,6 +481,8 @@ function projectCard(entry, item, index) {
 }
 
 
+const caseCount = entry => entry.caseCount ?? entry.cases.length;
+
 function homeSkillCard(entry, index) {
   const card = element('article', '', 'home-skill-card');
   card.dataset.skill = entry.id;
@@ -481,24 +497,24 @@ function homeSkillCard(entry, index) {
   }
   const open = action('', () => openSkill(entry, coverCase), 'home-skill-open');
   const art = element('span', '', 'home-skill-art');
-  const caption = entry.kind === 'collection' ? '技能集合' : entry.category;
   function noCover() {
     art.classList.add('home-skill-art-text');
-    art.replaceChildren(skillGlyph(entry, 'folio-emblem'),
-      element('span', entry.kind === 'collection' ? '按项目安装' : '查看技能说明'));
+    art.replaceChildren(skillGlyph(entry, 'folio-emblem'));
+    if (entry.kind === 'collection') art.append(element('span', '技能集合'));
   }
   if (cover) {
     const img = element('img');
     img.alt = '';
-    img.loading = index < 6 ? 'eager' : 'lazy';
+    img.loading = index < 3 ? 'eager' : 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', noCover, { once: true });
     img.src = cover;
-    art.append(img, element('span', caption, 'thumb-tag'));
+    art.append(img);
   } else noCover();
   const text = element('span', '', 'home-skill-text');
-  text.append(element('span', entry.name, 'home-skill-name'),
-    element('span', entry.summary, 'home-skill-use'));
+  const heading = element('span', '', 'home-card-heading');
+  heading.append(element('span', entry.name, 'home-skill-name'), interfaceIcon('arrow'));
+  text.append(heading, element('span', entry.summary, 'home-skill-use'));
   open.append(art, text);
   const footer = element('div', '', 'home-skill-footer');
   const pin = action('', event => {
@@ -508,9 +524,13 @@ function homeSkillCard(entry, index) {
   pin.setAttribute('aria-label', (pinned ? '取消置顶 ' : '置顶 ') + entry.name);
   pin.setAttribute('aria-pressed', String(pinned));
   pin.disabled = pinningIds.has(entry.id);
-  pin.append(createPinIcon(), element('span', pinned ? '已置顶' : '置顶'));
-  footer.append(element('span', entry.kind === 'collection' ? (entry.count ? entry.count + ' 项可选技能' : '技能集合')
-    : entry.cases.length + ' 个案例', 'folio-meta'), pin);
+  pin.title = pinned ? '取消置顶' : '置顶';
+  pin.append(createPinIcon());
+  const controls = element('div', '', 'home-card-controls');
+  controls.append(pin);
+  if (entry.kind !== 'collection') controls.append(skillCopyButton(entry, 'button home-card-copy'));
+  const caption = entry.kind === 'collection' ? '项目安装' : entry.category + ' · ' + caseCount(entry) + ' 个案例';
+  footer.append(element('span', caption, 'folio-meta home-card-meta'), controls);
   card.append(open, footer);
   return card;
 }
@@ -521,17 +541,14 @@ function renderHome() {
   const sorted = [...allSkills].sort((a, b) =>
     (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
   const pinnedCount = sorted.filter(entry => isPinned(entry.id)).length;
-  get('home-skill-count').textContent = (sorted.length - collections) + ' 项技能'
-    + (collections ? ' · ' + collections + ' 个集合' : '')
-    + (pinnedCount ? ' · 置顶 ' + pinnedCount + ' 项' : '');
+  get('home-skill-count').textContent = (sorted.length - collections) + ' 项'
+    + (collections ? ' + ' + collections + ' 个集合' : '');
+  get('home-pinned-open').classList.toggle('has-pins', pinnedCount > 0);
   const list = get('home-skill-list');
   list.replaceChildren(...sorted.map(homeSkillCard));
   if (!sorted.length) list.append(element('p', '本机还没有可展示的技能。', 'muted'));
-  get('showcase-shortcuts').replaceChildren(...taskShortcuts.map(label =>
-    action(label, () => openGallery(label), 'workbench-chip')));
-  const count = allSkills.reduce((sum, entry) => sum + entry.cases.length, 0);
-  get('home-case-badge').textContent = tokenFormat.format(count) + ' 个案例';
-  get('showcase-count').textContent = '全部案例 · ' + count + ' 个 · 本地浏览';
+  const count = allSkills.reduce((sum, entry) => sum + caseCount(entry), 0);
+  get('home-case-badge').textContent = tokenFormat.format(count);
 }
 
 function skillRow(entry) {
@@ -539,14 +556,11 @@ function skillRow(entry) {
   row.dataset.skill = entry.id;
   const open = action('', () => openSkill(entry), 'skill-index-open');
   open.append(element('strong', entry.name), element('span', entry.summary, 'skill-index-summary'),
-    element('span', entry.kind === 'collection' ? '技能集合' : entry.category + ' · ' + entry.cases.length + ' 个案例', 'skill-index-meta'));
-  const label = entry.kind === 'collection' ? '打开集合' : '复制技能指令';
-  const control = action(label, () => entry.kind === 'collection' ? openSkill(entry) : copySkillInstruction(entry), 'button small skill-index-action');
-  control.setAttribute('aria-label', label + ' · ' + entry.name);
-  if (entry.kind !== 'collection') {
-    control.disabled = !entry.source.path;
-    control.title = entry.source.path ? '复制后粘贴到本机 Agent' : (entry.source.issue ?? '技能原件不可用');
-  }
+    element('span', entry.kind === 'collection' ? '技能集合' : entry.category + ' · ' + caseCount(entry) + ' 个案例', 'skill-index-meta'));
+  const control = entry.kind === 'collection'
+    ? action('打开集合', () => openSkill(entry), 'button small skill-index-action')
+    : skillCopyButton(entry, 'button small skill-index-action');
+  if (entry.kind === 'collection') control.setAttribute('aria-label', '打开集合 · ' + entry.name);
   row.append(skillGlyph(entry), open, control);
   return row;
 }
@@ -556,8 +570,6 @@ function renderDirectory() {
   const entries = findSkills([]).map(({ entry }) => entry);
   get('directory-heading').textContent = pinned ? '常用置顶' : (category ?? '全部技能');
   get('directory-count').textContent = entries.length + ' 项';
-  get('directory-summary').textContent = pinned ? '只显示你亲手置顶的技能。可以直接复制指令，点技能名称再看案例。'
-    : '按用途找技能，可以直接复制指令。点技能名称再看案例和用法。';
   get('directory-list').replaceChildren(...entries.map(skillRow));
   get('directory-empty').hidden = entries.length > 0;
   get('directory-empty-text').textContent = pinned ? '还没有置顶技能。到首页找到你常用的技能，点「置顶」。' : '这个分类暂时没有技能。';
@@ -570,24 +582,28 @@ function renderGallery(skillId) {
   const pick = get('gallery-skill');
   const selected = skillId ?? pick.value;
   const candidates = allSkills.filter(entry => entry.cases.length);
-  pick.replaceChildren(new Option('全部技能', ''), ...candidates.map(e => new Option(e.name, e.id)));
-  if (candidates.some(e => e.id === selected)) pick.value = selected;
+  const optionsKey = candidates.map(entry => entry.id + ':' + entry.name).join('|');
+  if (pick.dataset.options !== optionsKey) {
+    pick.replaceChildren(new Option('全部技能', ''), ...candidates.map(e => new Option(e.name, e.id)));
+    pick.dataset.options = optionsKey;
+  }
+  pick.value = candidates.some(e => e.id === selected) ? selected : '';
   const browseAcrossSkills = !terms.length && !pick.value;
   const matches = candidates.filter(e => !pick.value || e.id === pick.value).flatMap(entry => {
-    const { label, about, cases } = searchRecord(entry);
+    const indexed = terms.length ? searchRecord(entry) : null;
+    const cases = indexed?.cases ?? entry.cases.map((item, order) => ({ item, order }));
     return cases.flatMap(({ item, order, heading, content }) => {
       if (origin && Boolean(item.officialUrl) !== (origin === 'official')) return [];
       if (format && !item.demos.some(asset => asset.kind === format)) return [];
       // A shared skill tag must not make every case look relevant to a specific search.
       if (terms.length && !terms.some(term => hasTerm(heading, term) || hasTerm(content, term))) return [];
-      const weight = score(terms, [[heading, 9], [content, 4], [label, 2], [about, 1]]);
+      const weight = indexed ? score(terms, [[heading, 9], [content, 4], [indexed.label, 2], [indexed.about, 1]]) : 0;
       return weight >= 0 ? [{ entry, item, weight, order }] : [];
     });
   }).sort((a, b) => browseAcrossSkills ? a.order - b.order : b.weight - a.weight);
   const searching = Boolean(terms.length);
   const skills = searching ? findSkills(terms).map(({ entry }) => entry) : [];
   get('gallery-heading').textContent = searching ? '搜索结果' : '案例画廊';
-  get('gallery-intro').textContent = searching ? '技能、工作流系统、工具和案例分开显示。' : '跨技能看成品。先显示静态预览，打开案例后才加载演示。';
   get('gallery-skills').hidden = !searching;
   get('gallery-skills-count').textContent = skills.length + ' 项';
   get('gallery-skills-list').replaceChildren(...skills.map(skillRow));
@@ -602,7 +618,7 @@ function renderGallery(skillId) {
   const cards = matches.slice(0, shownCases).map(({ entry, item }, index) => projectCard(entry, item, index));
   const grid = get('gallery-grid');
   grid.replaceChildren(...cards);
-  if (!cards.length) grid.append(element('p', '没有找到匹配的案例。试试更短的关键词，或放宽筛选。', 'gallery-empty'));
+  if (!cards.length) grid.append(element('p', '没有匹配的案例', 'gallery-empty'));
   get('gallery-count').textContent = matches.length + ' 个案例' + (matches.length > shownCases ? ' · 已显示 ' + shownCases + ' 个' : '');
   get('gallery-more').hidden = matches.length <= shownCases;
 }
@@ -614,6 +630,9 @@ const catalogCount = get('catalog-count');
 function setNavOpen(open) {
   document.body.classList.toggle('nav-open', open);
   if (navToggle) navToggle.setAttribute('aria-expanded', String(open));
+  get('nav-dismiss').hidden = !open;
+  get('main').inert = open;
+  document.querySelector('.top').inert = open;
   if (navToggleLabel) navToggleLabel.textContent = open ? '收起目录' : '浏览目录';
 }
 
@@ -623,8 +642,19 @@ function setLinkLabel(node, text) {
 }
 
 if (navToggle) {
-  navToggle.addEventListener('click', () => setNavOpen(!document.body.classList.contains('nav-open')));
+  navToggle.addEventListener('click', () => {
+    const open = navToggle.getAttribute('aria-expanded') !== 'true';
+    setNavOpen(open);
+    if (open) get('sidebar-close').focus();
+  });
 }
+window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
+  if (!event.matches) setNavOpen(false);
+});
+for (const id of ['nav-dismiss', 'sidebar-close']) get(id).addEventListener('click', () => {
+  setNavOpen(false);
+  navToggle.focus();
+});
 
 function syncPinButtons() {
   const pinned = Boolean(skill && isPinned(skill.id));
@@ -806,6 +836,7 @@ function renderResourceExamples(entry) {
 }
 
 function openResources(kind, id = null, tab = 'guide') {
+  if (!fullCatalogReady) return waitForCatalog(() => openResources(kind, id, tab));
   navigate(() => {
     const archive = archives[kind];
     const entry = archive.entries.find(item => item.id === id);
@@ -816,8 +847,6 @@ function openResources(kind, id = null, tab = 'guide') {
     const library = get('resource-library');
     library.dataset.kind = kind;
     get('resource-heading').textContent = archive.title;
-    get('resource-moment').textContent = archive.moment;
-    get('resource-lead').textContent = archive.lead;
     get('resource-count').textContent = archive.entries.length + ' 项';
     get('resource-count').hidden = !archiveCurrent && archive.entries.length === 0;
     get('resource-stale').hidden = archiveCurrent;
@@ -1356,8 +1385,32 @@ function preview(asset, title) {
 
 function renderDemo() {
   get('demo-title').textContent = example?.title ?? '本地演示';
-  get('demo').replaceChildren(preview(demo, example?.title));
-  get('demo').dataset.kind = demo?.kind ?? 'empty';
+  const stage = get('demo');
+  if (stage.dataset.asset === (demo?.url ?? '') && stage.childElementCount) {
+    // An unchanged stage can keep a running demo instead of starting over.
+  } else if (demo?.kind === 'html') {
+    const poster = element('div', '', 'demo-poster');
+    if (demo.preview) {
+      const thumbnail = element('img');
+      thumbnail.alt = '';
+      thumbnail.decoding = 'async';
+      thumbnail.addEventListener('error', () => thumbnail.remove(), { once: true });
+      thumbnail.src = demo.preview;
+      poster.append(thumbnail);
+    }
+    const launch = action('', () => {
+      const frame = preview(demo, example.title);
+      stage.replaceChildren(frame);
+      frame.focus();
+    }, 'button demo-launch');
+    launch.append(interfaceIcon('play'), element('span', '运行演示'));
+    poster.append(launch);
+    stage.replaceChildren(poster);
+  } else {
+    stage.replaceChildren(preview(demo, example?.title));
+  }
+  stage.dataset.asset = demo?.url ?? '';
+  stage.dataset.kind = demo?.kind ?? 'empty';
   get('demo-format').textContent = demo?.format ?? '';
   const source = get('demo-origin');
   source.hidden = !example?.officialUrl;
@@ -1424,15 +1477,54 @@ function toast(title, subtitle = '已写入剪贴板') {
   }, 3600);
 }
 
+function interfaceIcon(name) {
+  const icons = {
+    copy: 'M9 5H6a2 2 0 0 0-2 2v11m7-12h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z',
+    check: 'm5 12 4 4L19 6',
+    arrow: 'm9 6 6 6-6 6',
+    play: 'm9 5 11 7-11 7z',
+  };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  for (const [key, value] of Object.entries({ class: 'icon', viewBox: '0 0 24 24', width: '16', height: '16',
+    fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) {
+    svg.setAttribute(key, value);
+  }
+  path.setAttribute('d', icons[name]);
+  svg.append(path);
+  return svg;
+}
+
+function skillCopyButton(entry, className) {
+  let timer;
+  const button = action('', async () => {
+    const active = allSkills.find(item => item.id === entry.id) ?? entry;
+    if (!await copySkillInstruction(active, false)) return;
+    get('copy-announcement').textContent = '已复制技能指令：' + active.name;
+    clearTimeout(timer);
+    button.dataset.copied = 'true';
+    button.replaceChildren(interfaceIcon('check'), element('span', '已复制'));
+    timer = setTimeout(() => {
+      delete button.dataset.copied;
+      button.replaceChildren(interfaceIcon('copy'), element('span', '复制'));
+    }, 1600);
+  }, className);
+  button.setAttribute('aria-label', '复制技能指令 · ' + entry.name);
+  button.disabled = !entry.source.path;
+  button.title = entry.source.path ? '复制技能指令' : (entry.source.issue ?? '技能原件不可用');
+  button.append(interfaceIcon('copy'), element('span', '复制'));
+  return button;
+}
+
 function skillInstruction(entry) {
   const path = entry?.source.path;
   if (!path) return '';
   return `请先读取本机文件“${path}”，按该技能的说明完成本次任务。需要配套脚本或参考资料时，从 SKILL.md 所在目录读取。`;
 }
 
-function copySkillInstruction(entry) {
+function copySkillInstruction(entry, showToast = true) {
   const instruction = skillInstruction(entry);
-  if (instruction) return copyText(instruction, '已复制技能指令', '可粘贴到本机 Agent 对话');
+  if (instruction) return copyText(instruction, '已复制技能指令', '可粘贴到本机 Agent 对话', showToast);
 }
 
 function copyCurrentCase() {
@@ -1442,11 +1534,12 @@ function copyCurrentCase() {
   return copyText(`${instruction}${input}\n\n${example.prompt}`, '已复制此案例', '可粘贴到本机 Agent 对话');
 }
 
-async function copyText(text, title, subtitle) {
+async function copyText(text, title, subtitle, showToast = true) {
   try {
     if (!navigator.clipboard) throw new Error('当前浏览器未提供剪贴板接口。');
     await navigator.clipboard.writeText(text);
-    toast(title, subtitle);
+    if (showToast) toast(title, subtitle);
+    return true;
   } catch (error) {
     get('clipboard-issue').textContent = `浏览器未能写入剪贴板（${error.message}）。下方指令已选中，可按 Ctrl+C 复制。`;
     const field = get('clipboard-text');
@@ -1457,9 +1550,10 @@ async function copyText(text, title, subtitle) {
 }
 
 function updateSearch() {
+  if (!fullCatalogReady) return waitForCatalog(updateSearch);
   const replace = view === 'gallery' && history.state?.typing === true;
   navigate(() => {
-    if (view !== 'gallery') resetGalleryFilters();
+    if (!replace) resetGalleryFilters();
     category = null;
     renderResults();
     window.scrollTo(0, 0);
@@ -1542,6 +1636,11 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     setNavOpen(false);
     navToggle.focus();
+  } else if (event.key === 'Escape' && view === 'skill' && panel === 'cases'
+    && !get('case-directory').hidden && !document.querySelector('dialog[open]')) {
+    event.preventDefault();
+    setCaseDirectory(false);
+    get('case-directory-toggle').focus();
   } else if (event.key === 'Escape' && document.activeElement === search) {
     if (search.value) {
       search.value = '';
@@ -1552,29 +1651,59 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-try {
-  const response = await fetch('/api/catalog');
-  if (!response.ok) throw new Error(await response.text());
-  const catalog = await response.json();
-  archiveCurrent = catalog.archiveFormat === 1;
-  const { skills, errors, pinned } = catalog;
-  for (const [kind, archive] of Object.entries(archives)) if (Array.isArray(catalog[kind])) archive.entries.push(...catalog[kind]);
-  allSkills.push(...skills);
-  if (Array.isArray(pinned)) pinnedIds = pinned;
+function acceptCatalog(data) {
+  if (!data.homeOnly) {
+    archiveCurrent = data.archiveFormat === 1;
+    for (const [kind, archive] of Object.entries(archives)) archive.entries = data[kind] ?? [];
+    fullCatalogReady = true;
+  }
+  allSkills.splice(0, allSkills.length, ...data.skills);
+  if (!routeReady && Array.isArray(data.pinned)) pinnedIds = data.pinned;
   if (catalogCount) {
-    catalogCount.textContent = `${allSkills.length} 项`;
-    catalogCount.hidden = !allSkills.length;
+    catalogCount.textContent = allSkills.length + ' 项';
+    catalogCount.hidden = !allSkills.length || Object.hasOwn(archives, view);
   }
   const issues = get('catalog-issues');
-  issues.hidden = !errors.length;
-  issues.querySelector('ul').append(...errors.map((error) => element('li', error)));
+  issues.hidden = !data.errors.length;
+  issues.querySelector('ul').replaceChildren(...data.errors.map(error => element('li', error)));
   get('collection-open').hidden = !allSkills.some(entry => entry.kind === 'collection');
+}
+
+function loadFullCatalog() {
+  if (fullCatalogReady) return Promise.resolve();
+  fullCatalogRequest ??= readJson('/api/catalog').then(acceptCatalog).finally(() => { fullCatalogRequest = undefined; });
+  return fullCatalogRequest;
+}
+
+function waitForCatalog(open) {
+  const ticket = ++navigationTicket;
+  const status = get('catalog-pending');
+  status.textContent = '载入中…';
+  status.hidden = false;
+  void loadFullCatalog().then(() => {
+    if (ticket !== navigationTicket) return;
+    status.hidden = true;
+    open();
+  }).catch(() => {
+    if (ticket === navigationTicket) status.textContent = '载入失败，请重试';
+  });
+}
+
+try {
+  // A deep link needs complete data; the default view can paint and copy from the index.
+  const url = location.search ? '/api/catalog' : '/api/catalog?mode=home';
+  acceptCatalog(await readJson(url));
   history.scrollRestoration = 'manual';
   routeReady = true;
   restoreLocation();
+  if (!fullCatalogReady) requestAnimationFrame(() => requestAnimationFrame(() => {
+    const warm = () => void loadFullCatalog().catch(() => {});
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warm, { timeout: 550 });
+    else setTimeout(warm, 150);
+  }));
   window.addEventListener('popstate', event => restoreLocation(event.state));
   window.addEventListener('scrollend', saveScroll);
   window.addEventListener('pagehide', saveScroll);
 } catch (error) {
-  get('page-state').textContent = `无法读取技能库。请确认本地服务已启动后刷新。原因：${error.message}`;
+  get('page-state').textContent = '无法读取技能库：' + error.message;
 }

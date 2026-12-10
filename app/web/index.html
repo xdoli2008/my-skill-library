@@ -29,9 +29,9 @@
     </div>
     <div class="top-main">
       <nav class="top-view-nav" aria-label="主要目录">
-        <button id="skills-section-open" class="top-tab" type="button" aria-pressed="true">技能</button>
-        <button id="workflows-open" class="top-tab" type="button" aria-pressed="false">工作流系统</button>
-        <button id="tools-open" class="top-tab" type="button" aria-pressed="false">工具</button>
+        <button id="skills-section-open" class="top-tab" type="button" aria-pressed="true" aria-label="技能"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z m0 5 9 4 9-4 M3 17l9 4 9-4"/></svg><span>技能</span></button>
+        <button id="workflows-open" class="top-tab" type="button" aria-pressed="false" aria-label="工作流系统"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg><span>工作流系统</span></button>
+        <button id="tools-open" class="top-tab" type="button" aria-pressed="false" aria-label="工具"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16a1 1 0 0 1 1 1v12H3V8a1 1 0 0 1 1-1Zm4 0V4h8v3M3 12h18m-11 0v2h4v-2"/></svg><span>工具</span></button>
       </nav>
       <label class="search">
         <svg class="icon search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -39,14 +39,19 @@
           <path d="m20 20-3.5-3.5"/>
         </svg>
         <span class="visually-hidden">搜索技能、工作流、工具或案例</span>
-        <input id="search" type="search" placeholder="搜索技能、工作流、工具或案例" autocomplete="off">
+        <input id="search" type="search" placeholder="搜索" autocomplete="off">
         <kbd class="keycap search-keycap" aria-hidden="true">/</kbd>
       </label>
     </div>
   </header>
 
+  <button id="nav-dismiss" class="nav-dismiss" type="button" tabindex="-1" aria-label="关闭目录" hidden></button>
   <div class="workspace">
     <aside id="sidebar" class="sidebar" aria-label="浏览技能">
+      <div class="drawer-heading">
+        <span>目录</span>
+        <button id="sidebar-close" class="button" type="button" aria-label="关闭目录"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
       <section class="nav-group" aria-labelledby="category-title">
         <h2 id="category-title" class="nav-label">技能分类</h2>
         <div id="categories" class="side-list"></div>
@@ -104,11 +109,13 @@
 
     <main id="main" class="content" tabindex="-1">
       <nav id="skill-views" class="skill-views" aria-label="技能区视图" hidden>
-        <button id="browse-open" class="top-tab" type="button" aria-pressed="true">浏览技能</button>
-        <button id="directory-open" class="top-tab" type="button" aria-pressed="false">技能速查</button>
-        <button id="gallery-open" class="top-tab" type="button" aria-pressed="false">案例画廊</button>
+        <button id="browse-open" class="top-tab" type="button" aria-pressed="true" aria-label="浏览技能"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg><span>总览</span></button>
+        <button id="directory-open" class="top-tab" type="button" aria-pressed="false" aria-label="技能速查"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>速查</span></button>
+        <button id="gallery-open" class="top-tab" type="button" aria-pressed="false" aria-label="案例画廊"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h.01 M4 17l5-5 4 4 3-3 4 4"/></svg><span>案例</span></button>
       </nav>
       <p id="page-state" class="page-state" role="status">正在读取本地技能…</p>
+      <p id="catalog-pending" class="catalog-pending" role="status" hidden>载入中…</p>
+      <p id="copy-announcement" class="visually-hidden" role="status"></p>
       <details id="catalog-issues" class="issue" hidden>
         <summary>有目录条目读取失败</summary>
         <ul></ul>
@@ -116,43 +123,25 @@
 
       <section id="showcase" aria-labelledby="showcase-title" hidden>
         <header class="catalog-lead">
-          <div>
-            <div class="catalog-title-row">
-              <h1 id="showcase-title" tabindex="-1">浏览技能</h1>
-              <span id="home-case-badge" class="catalog-count-pill"></span>
-            </div>
-            <p>先看真实案例，找到合适的技能，再复制指令给你的 Agent。</p>
-          </div>
-          <div class="catalog-lead-actions">
-            <button id="explore-cases" class="button market-primary" type="button">浏览案例 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-            <button id="home-pinned-open" class="button" type="button">常用置顶</button>
-          </div>
-        </header>
-        <div class="catalog-tools">
-          <div id="showcase-shortcuts" class="workbench-chips" aria-label="按任务找案例"></div>
-          <p class="catalog-tools-label">按用途找案例</p>
-        </div>
-        <section class="home-skills" aria-labelledby="home-skills-title">
-          <div class="home-section-heading">
-            <h2 id="home-skills-title">全部技能</h2>
+          <div class="catalog-title-row">
+            <h1 id="showcase-title" tabindex="-1">全部技能</h1>
             <span id="home-skill-count" class="folio-meta"></span>
           </div>
-          <div id="home-skill-list" class="home-skill-list"></div>
-        </section>
-        <div class="showcase-footer">
-          <span id="showcase-count" class="folio-meta"></span>
-        </div>
+          <div class="catalog-lead-actions">
+            <button id="home-pinned-open" class="button" type="button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5M8 3h8l-1 7 3 4v2H6v-2l3-4z"/></svg><span>常用置顶</span></button>
+            <button id="explore-cases" class="button market-primary" type="button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h.01 M4 17l5-5 4 4 3-3 4 4"/></svg><span>浏览案例</span><span id="home-case-badge" class="case-total"></span></button>
+          </div>
+        </header>
+        <div id="home-skill-list" class="home-skill-list"></div>
       </section>
 
 
       <section id="skill-directory" aria-labelledby="directory-heading" hidden>
         <header class="index-header">
-          <p class="workbench-eyebrow">技能工作台</p>
           <div class="index-title-row">
             <h1 id="directory-heading" tabindex="-1">全部技能</h1>
             <span id="directory-count" class="folio-meta" aria-live="polite"></span>
           </div>
-          <p id="directory-summary" class="index-intro"></p>
         </header>
         <ul id="directory-list" class="skill-index-list"></ul>
         <div id="directory-empty" class="index-empty" hidden>
@@ -164,7 +153,6 @@
       <section id="gallery" aria-labelledby="gallery-heading" hidden>
         <header class="gallery-header">
           <h1 id="gallery-heading" tabindex="-1">案例画廊</h1>
-          <p id="gallery-intro">跨技能看成品。先显示静态预览，打开案例后才加载演示。</p>
         </header>
 
         <section id="gallery-skills" aria-labelledby="gallery-skills-heading" hidden>
@@ -267,10 +255,10 @@
         </div>
 
         <div class="panels" aria-label="技能详情">
-          <button class="panel-tab" id="show-guide" type="button" aria-pressed="false" aria-controls="guide">使用说明</button>
-          <button class="panel-tab" id="show-cases" type="button" aria-pressed="true" aria-controls="case-demo">案例与演示</button>
+          <button class="panel-tab" id="show-guide" type="button" aria-pressed="false" aria-controls="guide"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-1 15h14M8 8h6m-6 4h6"/></svg><span>使用说明</span></button>
+          <button class="panel-tab" id="show-cases" type="button" aria-pressed="true" aria-controls="case-demo"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h.01 M4 17l5-5 4 4 3-3 4 4"/></svg><span>案例与演示</span></button>
           <button class="panel-tab" id="show-guide-tool" type="button" aria-pressed="false" aria-controls="guide-tool" hidden>官方选图指南</button>
-          <button class="panel-tab" id="show-original" type="button" aria-pressed="false" aria-controls="original">原始 SKILL.md</button>
+          <button class="panel-tab" id="show-original" type="button" aria-pressed="false" aria-controls="original"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span>原始 SKILL.md</span></button>
         </div>
 
         <section id="guide" class="guide" aria-label="使用说明" hidden>
@@ -465,12 +453,10 @@
 
       <section id="resource-library" aria-labelledby="resource-heading" hidden>
         <header class="index-header resource-intro">
-          <p id="resource-moment" class="workbench-eyebrow"></p>
           <div class="index-title-row">
             <h1 id="resource-heading" tabindex="-1"></h1>
             <span id="resource-count" class="catalog-count-pill"></span>
           </div>
-          <p id="resource-lead" class="index-intro"></p>
         </header>
         <p id="resource-stale" class="resource-notice" role="status" hidden>当前页面连的是旧版技能库，无法读取新版档案。请打开新版启动窗口显示的地址；只刷新这页不会更新后台。</p>
         <p id="resource-message" class="index-empty" role="status" hidden></p>
@@ -498,7 +484,6 @@
           </div>
           <section id="resource-guide" class="guide reader-body" aria-label="使用说明"></section>
           <section id="resource-examples" aria-label="用例与示例" hidden>
-            <p class="resource-example-note">以下为本地可读的示例与预期结果。复制不会安装或执行工具。</p>
             <p id="resource-example-empty" class="index-empty" hidden></p>
             <div id="resource-example-list"></div>
           </section>

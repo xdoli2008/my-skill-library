@@ -87,7 +87,7 @@ async function sourceFile(folder) {
   }
 }
 
-async function readCases(folder, skillId) {
+async function readCases(folder, skillId, homeOnly) {
   const [entries, demoEntries] = await Promise.all([
     directoryEntries(join(folder, 'examples')), directoryEntries(join(folder, 'demos')),
   ]);
@@ -95,8 +95,21 @@ async function readCases(folder, skillId) {
   const demos = demoEntries.filter((entry) => entry.isFile() && demoKinds.has(extname(entry.name).toLowerCase()));
   const demoFiles = new Set(demos.map(({ name }) => name));
   const demoUrl = (name) => `/demos/${encodeURIComponent(skillId)}/${encodeURIComponent(name)}`;
+  const demosByCase = new Map();
+  for (const { name: filename } of demos.sort((a, b) => order.compare(a.name, b.name))) {
+    const ext = extname(filename);
+    const id = filename.slice(0, -ext.length);
+    const kind = demoKinds.get(ext.toLowerCase());
+    const poster = id + '.preview.png';
+    const assets = demosByCase.get(id) ?? [];
+    assets.push({ filename, kind, format: ext.slice(1).toUpperCase(), url: demoUrl(filename),
+      preview: kind === 'html' && demoFiles.has(poster) ? demoUrl(poster) : undefined });
+    demosByCase.set(id, assets);
+  }
   return Promise.all(files.sort((a, b) => order.compare(a.name, b.name)).map(async ({ name }) => {
     const id = name.slice(0, -3);
+    const assets = demosByCase.get(id) ?? [];
+    if (homeOnly) return { id, demos: assets };
     const text = (await readFile(join(folder, 'examples', name), 'utf8')).trim();
     const heading = /^#\s+([^\r\n]+)(?:\r?\n|$)/.exec(text);
     if (!heading || !text.slice(heading[0].length).trim()) {
@@ -106,33 +119,29 @@ async function readCases(folder, skillId) {
       id,
       title: heading[1].trim(),
       prompt: text.slice(heading[0].length).trim(),
-      demos: demos
-        .filter(({ name: filename }) => filename.slice(0, -extname(filename).length) === id)
-        .sort((a, b) => order.compare(a.name, b.name))
-        .map(({ name: filename }) => {
-          const kind = demoKinds.get(extname(filename).toLowerCase());
-          const poster = `${id}.preview.png`;
-          return {
-            filename, kind, format: extname(filename).slice(1).toUpperCase(), url: demoUrl(filename),
-            preview: kind === 'html' && demoFiles.has(poster) ? demoUrl(poster) : undefined,
-          };
-        }),
+      demos: assets,
     };
   }));
 }
 
-async function readSkill(id) {
+async function readSkill(id, homeOnly = false) {
   const folder = join(skillRoot, id);
   const [raw, guide, source, cases] = await Promise.all([
     readFile(join(folder, 'skill.json'), 'utf8'),
-    readFile(join(folder, 'GUIDE.md'), 'utf8'),
+    homeOnly ? null : readFile(join(folder, 'GUIDE.md'), 'utf8'),
     sourceFile(folder),
-    readCases(folder, id),
+    readCases(folder, id, homeOnly),
   ]);
   const { name, summary, category, tags = [], officialCases = {}, officialGuide, caseTypes = {}, caseInputs = {}, caseDemos = {}, demoLabels = {}, attribution } = JSON.parse(raw.replace(/^\uFEFF/, ''));
   if (![name, summary, category].every((value) => typeof value === 'string' && value.trim())
     || !Array.isArray(tags) || tags.some((tag) => typeof tag !== 'string' || !tag.trim())) {
     throw new Error('skill.json 需要 name、summary、category 和有效的 tags。');
+  }
+  if (homeOnly) {
+    const cover = cases.find(item => item.demos.some(asset => asset.preview || asset.kind === 'image'));
+    const asset = cover?.demos.find(item => item.preview) ?? cover?.demos.find(item => item.kind === 'image');
+    const cards = asset ? [{ id: cover.id, demos: [{ kind: asset.kind, url: asset.url, preview: asset.preview }] }] : [];
+    return { id, name, summary, category, tags, source, cases: cards, caseCount: cases.length };
   }
   let credit;
   if (attribution) {
@@ -271,11 +280,11 @@ async function resourceRecords(kind, errors) {
   });
 }
 
-async function catalog() {
+async function catalog(homeOnly = false) {
   const folders = (await readdir(skillRoot, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
     .sort((a, b) => order.compare(a.name, b.name));
-  const records = await Promise.allSettled(folders.map(({ name }) => readSkill(name)));
+  const records = await Promise.allSettled(folders.map(({ name }) => readSkill(name, homeOnly)));
   const skills = [];
   const errors = [];
   records.forEach((record, index) => {
@@ -284,13 +293,14 @@ async function catalog() {
   });
   try {
     const meta = JSON.parse(await readFile(join(root, 'collections', 'lark', 'collection.json'), 'utf8'));
-    const collection = await lark.active().catch((error) => { if (error.status === 404) return null; throw error; });
+    const collection = homeOnly ? null : await lark.active().catch((error) => { if (error.status === 404) return null; throw error; });
     skills.push({ id: meta.id, kind: 'collection', name: meta.name, summary: meta.summary, category: meta.category,
       tags: meta.tags, guide: (collection?.skills ?? []).map((item) => [item.id, item.name, item.description].join(' ')).join('\n'),
       cases: [], source: {}, count: collection?.skills.length ?? 0 });
   } catch (error) {
     errors.push('飞书全家桶：' + error.message);
   }
+  if (homeOnly) return { skills, errors, pinned: (await preferences.read()).pinned, homeOnly: true };
   const readResources = (kind, label) => resourceRecords(kind, errors).catch(error => {
     errors.push(label + '目录：' + error.message);
     return [];
@@ -581,7 +591,7 @@ async function handle(request, response) {
     return reply(response, 200, request.method === 'HEAD' ? undefined : JSON.stringify(identity), 'application/json; charset=utf-8');
   }
   if (pathname === '/api/catalog') {
-    const data = JSON.stringify(await catalog());
+    const data = JSON.stringify(await catalog(searchParams.get('mode') === 'home'));
     return reply(response, 200, request.method === 'HEAD' ? undefined : data, 'application/json; charset=utf-8');
   }
   if (pathname === '/api/source') {
