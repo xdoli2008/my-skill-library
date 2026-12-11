@@ -1,0 +1,22 @@
+{
+  "name": "Slipwing · Windows 后台操作",
+  "summary": "让 AI 在后台操作 Windows 软件和浏览器，把网页读取和桌面步骤接在一起。",
+  "category": "桌面与浏览器自动化",
+  "tags": [
+    "Windows",
+    "后台操作",
+    "桌面自动化",
+    "浏览器自动化",
+    "不抢焦点",
+    "计算机操作",
+    "AI Agent",
+    "MCP",
+    "UI Automation",
+    "Chrome",
+    "Codex"
+  ],
+  "repository": "https://github.com/narmi924/slipwing",
+  "installGuide": "https://github.com/narmi924/slipwing/blob/v0.5.1/README.zh-CN.md#快速开始",
+  "version": "v0.5.1",
+  "checkedAt": "2026-12-11"
+}

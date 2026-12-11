@@ -1817,7 +1817,7 @@ function acceptCatalog(data) {
   }
   allSkills.splice(0, allSkills.length, ...data.skills);
   if (!routeReady && Array.isArray(data.pinned)) pinnedIds = data.pinned;
-  for (const id of ['ui-notes', 'style-atlas', 'awwwards']) {
+  for (const id of ['ui-notes', 'style-atlas', 'awwwards', 'vllm-recipes']) {
     applyOfficialIcon(get(id + '-bookmark').querySelector('.option-row'), data.manualIcons?.[id]);
   }
   if (catalogCount) {

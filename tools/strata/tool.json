@@ -1,0 +1,21 @@
+{
+  "name": "Strata · 本地模型推理",
+  "summary": "在自己电脑上运行兼容的 AI 模型，用桌面应用聊天，或提供本机 API 给编程工具。",
+  "category": "本地 AI 与模型部署",
+  "tags": [
+    "本地大模型",
+    "本地推理",
+    "Windows",
+    "显卡",
+    "显存",
+    "量化",
+    "GGUF",
+    "Qwen",
+    "OpenAI 兼容 API",
+    "Codex"
+  ],
+  "repository": "https://github.com/Niko1221/Strata",
+  "installGuide": "https://github.com/Niko1221/Strata/releases/tag/v0.2.29",
+  "version": "v0.2.29",
+  "checkedAt": "2026-12-11"
+}
