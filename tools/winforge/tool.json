@@ -1,6 +1,7 @@
 {
   "name": "WinForge · Windows 系统工具",
   "summary": "集中查看 WinGet 软件、资源管理器和系统设置，适合新电脑装机和日常维护。",
+  "category": "系统维护",
   "tags": [
     "Windows 10",
     "Windows 11",

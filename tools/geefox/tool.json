@@ -1,0 +1,19 @@
+{
+  "name": "GeeFox · 可视化网页采集",
+  "summary": "用 AI 起草采集流程，在可视化画布上逐步试跑，把网页条目整理为结构化数据。",
+  "category": "数据采集",
+  "tags": [
+    "网页采集",
+    "无代码",
+    "可视化爬虫",
+    "浏览器自动化",
+    "数据提取",
+    "AI Agent",
+    "回归检查",
+    "Windows"
+  ],
+  "repository": "https://github.com/gee-fox/geefox",
+  "installGuide": "https://github.com/gee-fox/geefox/releases/tag/v0.0.5",
+  "version": "v0.0.5",
+  "checkedAt": "2026-12-11"
+}

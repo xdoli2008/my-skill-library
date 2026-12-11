@@ -1,5 +1,7 @@
 node_modules/
 /.playwright-cli/
+/.local-icons/
+/.local-screenshots/
 /skills/archify/source/
 /skills/archify/.installed/
 /skills/archify/source.lock.json

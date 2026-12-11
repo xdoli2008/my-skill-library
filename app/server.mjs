@@ -18,9 +18,11 @@ import { migrateLark } from './lark-migration.mjs';
 import { createProjectControls } from './project-controls.mjs';
 import { createPreferences } from './preferences.mjs';
 import { instanceInfo } from './instance-info.mjs';
+import { createScreenshotCache } from './local-screenshots.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const identity = await instanceInfo(root);
+const screenshotCache = createScreenshotCache(identity.root);
 const skillRoot = join(root, 'skills');
 const archifyEntry = join(skillRoot, 'archify');
 const showMeEntry = join(skillRoot, 'show-me');
@@ -42,6 +44,7 @@ const preferences = createPreferences(root);
 let globalMigrationBusy = false;
 const webRoot = join(root, 'app', 'web');
 const markdown = new MarkdownIt({ html: false });
+const introMarkdown = new MarkdownIt({ html: false }).disable('image');
 const order = new Intl.Collator('zh-CN', { numeric: true });
 const tokenOptions = { disallowedSpecial: new Set() };
 const execFileAsync = promisify(execFile);
@@ -57,7 +60,7 @@ const mediaTypes = new Map([
   ['.html', 'text/html; charset=utf-8'], ['.css', 'text/css; charset=utf-8'],
   ['.js', 'text/javascript; charset=utf-8'], ['.json', 'application/json; charset=utf-8'],
   ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'],
-  ['.webp', 'image/webp'], ['.gif', 'image/gif'], ['.svg', 'image/svg+xml'],
+  ['.webp', 'image/webp'], ['.gif', 'image/gif'], ['.svg', 'image/svg+xml'], ['.ico', 'image/x-icon'],
   ['.mp4', 'video/mp4'], ['.webm', 'video/webm'], ['.woff2', 'font/woff2'],
 ]);
 
@@ -247,7 +250,11 @@ async function resourceExamples(folder, errors, label) {
 }
 
 async function resourceRecords(kind, errors) {
-  const config = kind === 'workflows' ? { file: 'workflow.json', label: '工作流' } : { file: 'tool.json', label: '工具' };
+  const config = {
+    workflows: { file: 'workflow.json', label: '工作流' },
+    tools: { file: 'tool.json', label: '工具', other: '其他工具' },
+    services: { file: 'service.json', label: '服务与资源', other: '其他服务与资源' },
+  }[kind];
   const directory = join(root, kind);
   const base = await realpath(directory).catch((error) => { if (missing(error)) return null; throw error; });
   if (!base) return [];
@@ -261,8 +268,15 @@ async function resourceRecords(kind, errors) {
       if (!inside(folder, path)) throw new Error('文件必须在该条目的目录内。');
       return (await readFile(path, 'utf8')).replace(/^\uFEFF/, '');
     };
-    const [raw, guide] = await Promise.all([read(config.file), read('GUIDE.md')]);
-    const { name, summary, tags, repository, installGuide, version = '', checkedAt, commands = '' } = JSON.parse(raw);
+    const [raw, guide, intro] = await Promise.all([
+      read(config.file), read('GUIDE.md'),
+      config.other ? read('INTRO.md').catch(error => {
+        if (!missing(error)) errors.push(config.label + ' ' + id + ' 的介绍：' + error.message);
+        return '';
+      }) : '',
+    ]);
+    const { name, summary, category, tags, repository, installGuide, website, documentation, version = '', checkedAt, commands = '' } = JSON.parse(raw);
+    const service = kind === 'services';
     if (![name, summary, checkedAt, guide].every(value => typeof value === 'string' && value.trim()) ||
         typeof version !== 'string' || typeof commands !== 'string' ||
         !Array.isArray(tags) || tags.some(tag => typeof tag !== 'string')) throw new Error('档案缺少有效说明或版本。');
@@ -270,8 +284,16 @@ async function resourceRecords(kind, errors) {
       errors.push(config.label + ' ' + id + ' 的用例：' + error.message);
       return [];
     });
-    return { id, name, summary, tags, repository: officialLink(repository), installGuide: officialLink(installGuide),
-      version, checkedAt, commands, guideHtml: renderMarkdown(guide), examples };
+    const links = service ? {
+      type: 'service', website: officialLink(website),
+      ...(documentation ? { documentation: officialLink(documentation) } : {}),
+    } : { repository: officialLink(repository), installGuide: officialLink(installGuide) };
+    const screenshots = kind === 'tools' ? await screenshotCache.list(id) : [];
+    return { id, name, summary, tags, ...links,
+      ...(screenshots.length ? { screenshots } : {}),
+      ...(config.other ? { category: (typeof category === 'string' && category.trim()) || config.other } : {}),
+      version, checkedAt, commands: service ? '' : commands, guideHtml: renderMarkdown(guide), examples,
+      ...(intro.trim() ? { introHtml: introMarkdown.render(intro) } : {}) };
   }));
   return records.flatMap((record, index) => {
     if (record.status === 'fulfilled') return [record.value];
@@ -280,7 +302,35 @@ async function resourceRecords(kind, errors) {
   });
 }
 
+const localIconDir = join(identity.root, '.local-icons');
+const validIconName = /^(skills|tools|workflows|services|manuals)--([a-z0-9][a-z0-9-]*)\.(png|ico|svg|webp)$/;
+
+async function readIconCatalog() {
+  try {
+    if (await realpath(localIconDir) !== localIconDir) return new Map();
+    const list = await readdir(localIconDir, { withFileTypes: true });
+    const icons = new Map();
+    for (const item of list.sort((a, b) => a.name.localeCompare(b.name))) {
+      const match = item.isFile() && validIconName.exec(item.name);
+      if (match) icons.set(match[1] + '--' + match[2], '/icons/' + item.name);
+    }
+    return icons;
+  } catch (error) {
+    if (!missing(error) && error.code !== 'EACCES' && error.code !== 'EPERM') throw error;
+    return new Map();
+  }
+}
+
 async function catalog(homeOnly = false) {
+  const icons = await readIconCatalog();
+  const attachIcons = (kind, records) => {
+    for (const entry of records) {
+      const url = icons.get(kind + '--' + entry.id);
+      if (url) entry.iconUrl = url;
+    }
+  };
+  const manualIcons = Object.fromEntries([...icons].filter(([key]) => key.startsWith('manuals--'))
+    .map(([key, url]) => [key.slice('manuals--'.length), url]));
   const folders = (await readdir(skillRoot, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
     .sort((a, b) => order.compare(a.name, b.name));
@@ -300,15 +350,19 @@ async function catalog(homeOnly = false) {
   } catch (error) {
     errors.push('飞书全家桶：' + error.message);
   }
-  if (homeOnly) return { skills, errors, pinned: (await preferences.read()).pinned, homeOnly: true };
+  attachIcons('skills', skills);
+  if (homeOnly) return { skills, manualIcons, errors, pinned: (await preferences.read()).pinned, homeOnly: true };
   const readResources = (kind, label) => resourceRecords(kind, errors).catch(error => {
     errors.push(label + '目录：' + error.message);
     return [];
   });
-  const [workflows, tools, prefs] = await Promise.all([
-    readResources('workflows', '工作流'), readResources('tools', '工具'), preferences.read(),
+  const [workflows, tools, services, prefs] = await Promise.all([
+    readResources('workflows', '工作流'), readResources('tools', '工具'), readResources('services', '服务与资源'), preferences.read(),
   ]);
-  return { skills, workflows, tools, errors, pinned: prefs.pinned, archiveFormat: 1 };
+  attachIcons('workflows', workflows);
+  attachIcons('tools', tools);
+  attachIcons('services', services);
+  return { skills, workflows, tools, services, manualIcons, errors, pinned: prefs.pinned, archiveFormat: 1 };
 }
 
 function inside(folder, path) {
@@ -604,6 +658,19 @@ async function handle(request, response) {
     const original = await originalPath(searchParams.get('skill'), searchParams.get('file') || 'SKILL.md');
     if (!original || !sourceImages.has(extname(original.path).toLowerCase())) return reply(response, 404, '找不到此技能的图片。');
     return serve(request, response, original.path, "default-src 'none'; sandbox");
+  }
+  if (pathname.startsWith('/screenshots/')) {
+    const match = /^\/screenshots\/([a-z0-9][a-z0-9-]*)\/([^/]+)$/.exec(pathname);
+    const file = match && await screenshotCache.file(match[1], match[2]);
+    return serve(request, response, file, "default-src 'none'; base-uri 'none'; sandbox");
+  }
+  if (pathname.startsWith('/icons/')) {
+    const name = pathname.slice('/icons/'.length);
+    if (!validIconName.test(name)) return reply(response, 404, '图标不存在。');
+    const expected = join(localIconDir, name);
+    const path = await realpath(expected);
+    if (path !== expected || (await stat(path)).size > 640000) return reply(response, 404, '图标不存在。');
+    return serve(request, response, path, "default-src 'none'; base-uri 'none'; sandbox");
   }
   if (appFiles.has(pathname)) return serve(request, response, join(webRoot, appFiles.get(pathname)), appPolicy);
   if (pathname.startsWith('/demos/')) {

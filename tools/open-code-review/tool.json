@@ -1,6 +1,7 @@
 {
   "name": "Open Code Review",
   "summary": "审查提交或分支差异，把值得人工核实的问题按文件和行号列出来。",
+  "category": "开发与测试",
   "tags": [
     "代码审查",
     "Git 差异",

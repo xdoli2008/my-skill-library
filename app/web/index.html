@@ -32,13 +32,14 @@
         <button id="skills-section-open" class="top-tab" type="button" aria-pressed="true" aria-label="技能"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z m0 5 9 4 9-4 M3 17l9 4 9-4"/></svg><span>技能</span></button>
         <button id="workflows-open" class="top-tab" type="button" aria-pressed="false" aria-label="工作流系统"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg><span>工作流系统</span></button>
         <button id="tools-open" class="top-tab" type="button" aria-pressed="false" aria-label="工具"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16a1 1 0 0 1 1 1v12H3V8a1 1 0 0 1 1-1Zm4 0V4h8v3M3 12h18m-11 0v2h4v-2"/></svg><span>工具</span></button>
+        <button id="services-open" class="top-tab" type="button" aria-pressed="false" aria-label="服务与资源"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a4 4 0 0 1-1-7.9A6 6 0 0 1 15.5 8 5 5 0 0 1 18 18H5Z"/></svg><span class="service-nav-full">服务与资源</span><span class="service-nav-short">服务</span></button>
       </nav>
       <label class="search">
         <svg class="icon search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
         </svg>
-        <span class="visually-hidden">搜索技能、工作流、工具或案例</span>
+        <span class="visually-hidden">搜索技能、工作流、工具、服务与资源或案例</span>
         <input id="search" type="search" placeholder="搜索" autocomplete="off">
         <kbd class="keycap search-keycap" aria-hidden="true">/</kbd>
       </label>
@@ -173,6 +174,10 @@
         <section id="gallery-tools" aria-labelledby="gallery-tools-heading" hidden>
           <div class="home-section-heading"><h2 id="gallery-tools-heading">匹配的工具</h2></div>
           <ul id="gallery-tools-list" class="skill-index-list"></ul>
+        </section>
+        <section id="gallery-services" aria-labelledby="gallery-services-heading" hidden>
+          <div class="home-section-heading"><h2 id="gallery-services-heading">匹配的服务与资源</h2></div>
+          <ul id="gallery-services-list" class="skill-index-list"></ul>
         </section>
         <h2 id="gallery-cases-heading" class="gallery-cases-heading" hidden>匹配的案例</h2>
         <div class="gallery-toolbar">
@@ -455,11 +460,12 @@
         <header class="index-header resource-intro">
           <div class="index-title-row">
             <h1 id="resource-heading" tabindex="-1"></h1>
-            <span id="resource-count" class="catalog-count-pill"></span>
+            <span id="resource-count" class="catalog-count-pill" aria-live="polite"></span>
           </div>
         </header>
         <p id="resource-stale" class="resource-notice" role="status" hidden>当前页面连的是旧版技能库，无法读取新版档案。请打开新版启动窗口显示的地址；只刷新这页不会更新后台。</p>
         <p id="resource-message" class="index-empty" role="status" hidden></p>
+        <nav id="resource-filters" class="resource-filters" aria-label="分类" hidden></nav>
         <ul id="resource-list" class="resource-grid"></ul>
         <article id="resource-detail" hidden>
           <button id="resource-back" class="button small" type="button"></button>
@@ -479,9 +485,17 @@
             </div>
           </header>
           <div class="panels" role="group" aria-label="档案内容">
+            <button id="resource-intro-tab" class="panel-tab" type="button" aria-pressed="false" aria-controls="resource-intro" hidden>工具介绍</button>
             <button id="resource-guide-tab" class="panel-tab" type="button" aria-pressed="true" aria-controls="resource-guide">使用说明</button>
             <button id="resource-examples-tab" class="panel-tab" type="button" aria-pressed="false" aria-controls="resource-examples">用例与示例</button>
           </div>
+          <section id="resource-intro" aria-label="工具介绍" hidden>
+            <div id="resource-intro-body" class="guide reader-body"></div>
+            <section id="resource-screenshot-section" aria-labelledby="resource-screenshot-heading" hidden>
+              <div class="home-section-heading"><h2 id="resource-screenshot-heading">官方截图</h2><span id="resource-screenshot-count" class="catalog-count-pill"></span></div>
+              <ul id="resource-screenshot-list" class="resource-screenshot-grid"></ul>
+            </section>
+          </section>
           <section id="resource-guide" class="guide reader-body" aria-label="使用说明"></section>
           <section id="resource-examples" aria-label="用例与示例" hidden>
             <p id="resource-example-empty" class="index-empty" hidden></p>
@@ -527,6 +541,26 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="resource-screenshot-dialog" class="dialog resource-screenshot-dialog" aria-labelledby="resource-screenshot-title">
+    <header class="resource-screenshot-header">
+      <h2 id="resource-screenshot-title"></h2>
+      <div class="resource-screenshot-actions">
+        <a id="resource-screenshot-source" class="button small" target="_blank" rel="noopener noreferrer">官方原图</a>
+        <form method="dialog"><button type="submit" class="button small" autofocus>关闭</button></form>
+      </div>
+    </header>
+    <img id="resource-screenshot-image" alt="">
+    <div id="resource-screenshot-pager" class="resource-screenshot-pager" hidden>
+      <button id="resource-screenshot-prev" type="button" class="button" aria-label="上一张" aria-keyshortcuts="ArrowLeft">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+      </button>
+      <span id="resource-screenshot-position" role="status"></span>
+      <button id="resource-screenshot-next" type="button" class="button" aria-label="下一张" aria-keyshortcuts="ArrowRight">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </dialog>
 
   <dialog id="demo-dialog" class="dialog demo-dialog" aria-labelledby="expanded-title">
     <div class="dialog-header">
