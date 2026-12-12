@@ -1,0 +1,21 @@
+{
+  "name": "SenseNova-Realita · 实时数字人",
+  "summary": "用一张角色参考图生成连续音视频，让角色按文本或音频说话，并分段切换动作。",
+  "category": "本地 AI 与模型部署",
+  "tags": [
+    "互动数字人",
+    "音视频生成",
+    "音频驱动",
+    "文本驱动",
+    "口型同步",
+    "动作切换",
+    "本地部署",
+    "LightX2V",
+    "FP8",
+    "RTX 5090"
+  ],
+  "repository": "https://github.com/OpenSenseNova/SenseNova-Realita",
+  "installGuide": "https://github.com/OpenSenseNova/SenseNova-Realita/blob/main/README_zh-CN.md",
+  "version": "V1.0",
+  "checkedAt": "2026-12-11"
+}
