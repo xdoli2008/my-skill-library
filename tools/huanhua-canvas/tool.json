@@ -1,0 +1,23 @@
+{
+  "name": "幻画画布 · 本地 AI 创作画布",
+  "summary": "把文字、图片、视频和音频铺在同一张本地画布，用节点接 ComfyUI 或 RunningHub 生成，再比较结果、合成视频。",
+  "category": "设计与素材",
+  "tags": [
+    "无限画布",
+    "节点工作流",
+    "ComfyUI",
+    "RunningHub",
+    "图像生成",
+    "视频合成",
+    "素材整理",
+    "本地应用",
+    "Windows",
+    "macOS",
+    "WebView2",
+    "Ollama"
+  ],
+  "repository": "https://github.com/VisualLex/HuanHua-Canvas",
+  "installGuide": "https://github.com/VisualLex/HuanHua-Canvas/blob/v0.3.0/README.md#下载与安装",
+  "version": "v0.3.0",
+  "checkedAt": "2026-12-13"
+}
